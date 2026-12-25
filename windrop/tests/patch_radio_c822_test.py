@@ -23,7 +23,7 @@ import shutil
 sys.path.insert(0, os.path.dirname(__file__))
 
 PATCH_SCRIPT = os.path.join(os.path.dirname(__file__), '..', 'scripts', 'patch-radio-c822.py')
-SOURCE_DIR = os.path.join(os.path.dirname(__file__), '..', 'third_party', 'devourer')
+SOURCE_DIR = os.path.join(os.path.dirname(__file__), '..', 'third_party', 'winawdl', 'upstream', 'devourer')
 
 
 def get_test_dir():
@@ -33,10 +33,9 @@ def get_test_dir():
 
 def copy_source(test_dir, source_dir):
     """Copy the devourer source to the test directory."""
-    dev_dir = pathlib.Path(source_dir) / 'upstream' / 'devourer'
     test_dev = pathlib.Path(test_dir) / 'devourer'
-    if dev_dir.exists():
-        shutil.copytree(dev_dir, test_dev)
+    if pathlib.Path(source_dir).exists():
+        shutil.copytree(source_dir, test_dev)
     return test_dev
 
 

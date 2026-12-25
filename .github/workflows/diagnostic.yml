@@ -1,0 +1,72 @@
+name: RTL8822CE Diagnostic
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_sha:
+        description: 'Devourer commit SHA to test'
+        required: false
+        default: ''
+
+jobs:
+  diagnostic:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Windrop
+        uses: actions/checkout@v4
+        with:
+          path: windrop
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pytest
+        working-directory: windrop
+
+      - name: Run fetch-deps
+        run: powershell -ExecutionPolicy Bypass -File scripts\fetch-deps.ps1
+        working-directory: windrop
+
+      - name: Verify Devourer source location and commit
+        run: |
+          $devourerPath = Join-Path $env:GITHUB_WORKSPACE 'windrop\third_party\winawdl\upstream\devourer'
+          if (-not (Test-Path "$devourerPath\.git")) {
+            Write-Error "Devourer source not found at $devourerPath"
+            exit 1
+          }
+          $commit = git -C $devourerPath rev-parse HEAD
+          Write-Host "Devourer commit: $commit"
+          if ($commit -ne '5392cec53545c352c12bdf42880c4941c844d592') {
+            Write-Error "Expected commit 5392cec53545c352c12bdf42880c4941c844d592, got $commit"
+            exit 1
+          }
+
+      - name: Print PcieTransportWin.cpp relevant lines
+        run: |
+          $devourerPath = Join-Path $env:GITHUB_WORKSPACE 'windrop\third_party\winawdl\upstream\devourer'
+          $filePath = Join-Path $devourerPath 'src\PcieTransportWin.cpp'
+          Get-Content $filePath | Select-Object -Index 194..204
+
+      - name: Calculate PcieTransportWin.cpp SHA256
+        run: |
+          $devourerPath = Join-Path $env:GITHUB_WORKSPACE 'windrop\third_party\winawdl\upstream\devourer'
+          $filePath = Join-Path $devourerPath 'src\PcieTransportWin.cpp'
+          Get-FileHash $filePath -Algorithm SHA256
+
+      - name: Run patch regression tests
+        run: |
+          python tests\patch_radio_c822_test.py
+        working-directory: windrop
+
+      - name: Upload diagnostic artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtl8822ce-diagnostic
+          path: |
+            windrop\third_party\winawdl\upstream\devourer\src\PcieTransportWin.cpp
+            windrop\scripts\patch-radio-c822.py
+            windrop\tests\patch_radio_c822_test.py
+          retention-days: 1
