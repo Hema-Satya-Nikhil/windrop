@@ -113,7 +113,7 @@ mod tests {
     async fn cancellation_during_waiter_registration() {
         tokio::time::timeout(Duration::from_secs(5), async {
             for _ in 0..256 {
-                let token = "REDACTED_FOR_WINDPROPUBLIC"::new();
+                let token = TransferCancellation::new();
                 let other = token.clone();
                 let barrier = Arc::new(tokio::sync::Barrier::new(2));
                 let ready = barrier.clone();
