@@ -239,19 +239,19 @@ impl Popup {
             L::t("tray.open"),
             format!(
                 "{} {}",
-                if s.discoverable { "âœ" } else { "  " },
+                if s.discoverable { "✓" } else { "  " },
                 L::t("tray.receive")
             ),
             format!(
                 "{} {}",
                 if s.auto_accept_mode != "off" {
-                    "âœ"
+                    "✓"
                 } else {
                     "  "
                 },
                 L::t("tray.autoAccept")
             ),
-            L::t("tray.mode") + "   â€¹",
+            L::t("tray.mode") + "   ›",
             L::t("wifi.tray"),
             L::t("tray.settings"),
             L::t("tray.report"),
@@ -264,7 +264,7 @@ impl Popup {
                 .map(|mode| {
                     format!(
                         "{} {}",
-                        if snap.mode == *mode { "âœ" } else { "  " },
+                        if snap.mode == *mode { "✓" } else { "  " },
                         L::t(&format!("mode.{mode}.short"))
                     )
                 })
@@ -280,7 +280,7 @@ impl Popup {
                         5 + extra.len(),
                         format!(
                             "{}{} Â· {}",
-                            if item.checked { "âœ " } else { "" },
+                            if item.checked { "✓ " } else { "" },
                             group.display_name,
                             item.label
                         ),
@@ -574,7 +574,7 @@ impl Popup {
                         fill(0., 94., 234., 108., 9., bg);
                         for (i, row) in self.rows.iter().enumerate() {
                             let y = 100. + i as f32 * 32.;
-                            let checked = row.contains('âœ');
+                            let checked = row.contains('✓');
                             if checked || self.hover == Some(i) {
                                 fill(
                                     6.,
@@ -592,7 +592,7 @@ impl Popup {
                                 if checked { accent } else { muted },
                             );
                             label(
-                                row.trim_start_matches('âœ').trim(),
+                                row.trim_start_matches('✓').trim(),
                                 60.,
                                 y,
                                 170.,
@@ -626,7 +626,7 @@ impl Popup {
                         } else {
                             glyph(
                                 match ix {
-                                    1 | 2 if row.contains('âœ') => "\u{E73E}",
+                                    1 | 2 if row.contains('✓') => "\u{E73E}",
                                     3 => "\u{E774}",
                                     4 => "\u{E701}",
                                     5 => "\u{E713}",
@@ -641,7 +641,7 @@ impl Popup {
                         }
                         draw_text(
                             rt,
-                            row.trim_start_matches('âœ').trim(),
+                            row.trim_start_matches('✓').trim(),
                             if i == 0 { &bold } else { &fmt },
                             rect_f(dx + 42., y, 168., 32.),
                             fg,
