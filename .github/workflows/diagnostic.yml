@@ -26,9 +26,17 @@ jobs:
         run: pip install pytest
         working-directory: windrop
 
+      - name: Verify fetch-deps script exists
+        run: |
+          $scriptPath = Join-Path $env:GITHUB_WORKSPACE 'windrop\scripts\fetch-deps.ps1'
+          if (-not (Test-Path $scriptPath)) {
+            Write-Error "fetch-deps.ps1 not found at $scriptPath"
+            exit 1
+          }
+          Write-Host "Found fetch-deps.ps1 at $scriptPath"
+
       - name: Run fetch-deps
-        run: powershell -ExecutionPolicy Bypass -File scripts\fetch-deps.ps1
-        working-directory: windrop
+        run: powershell -ExecutionPolicy Bypass -File "$env:GITHUB_WORKSPACE\windrop\scripts\fetch-deps.ps1"
 
       - name: Verify Devourer source location and commit
         run: |
@@ -56,9 +64,49 @@ jobs:
           $filePath = Join-Path $devourerPath 'src\PcieTransportWin.cpp'
           Get-FileHash $filePath -Algorithm SHA256
 
-      - name: Run patch regression tests
+      - name: Verify patch script exists
         run: |
-          python tests\patch_radio_c822_test.py
+          $patchPath = Join-Path $env:GITHUB_WORKSPACE 'windrop\scripts\patch-radio-c822.py'
+          if (-not (Test-Path $patchPath)) {
+            Write-Error "patch-radio-c822.py not found at $patchPath"
+            exit 1
+          }
+          Write-Host "Found patch script at $patchPath"
+
+      - name: Verify test script exists
+        run: |
+          $testPath = Join-Path $env:GITHUB_WORKSPACE 'windrop\tests\patch_radio_c822_test.py'
+          if (-not (Test-Path $testPath)) {
+            Write-Error "patch_radio_c822_test.py not found at $testPath"
+            exit 1
+          }
+          Write-Host "Found test script at $testPath"
+
+      - name: Run patch regression tests
+        run: python "$env:GITHUB_WORKSPACE\windrop\tests\patch_radio_c822_test.py"
+
+      - name: Apply RTL8822CE patch
+        run: python "$env:GITHUB_WORKSPACE\windrop\scripts\patch-radio-c822.py" "$env:GITHUB_WORKSPACE\windrop\third_party\winawdl"
+
+      - name: Compile native RTL8822CE component
+        run: |
+          $buildDir = Join-Path $env:GITHUB_WORKSPACE 'windrop\build\rtlradio'
+          New-Item -ItemType Directory -Force $buildDir | Out-Null
+          & "$env:GITHUB_WORKSPACE\windrop\scripts\build-radio-rtl.ps1"
+        working-directory: windrop
+
+      - name: Run Rust workspace build
+        run: cargo build --release
+        working-directory: windrop\rust
+
+      - name: Build Windows installer
+        run: |
+          $issPath = Join-Path $env:GITHUB_WORKSPACE 'windrop\installer\Windrop.iss'
+          if (-not (Test-Path $issPath)) {
+            Write-Error "Installer script not found at $issPath"
+            exit 1
+          }
+          Write-Host "Found installer script at $issPath"
         working-directory: windrop
 
       - name: Upload diagnostic artifacts
@@ -69,4 +117,6 @@ jobs:
             windrop\third_party\winawdl\upstream\devourer\src\PcieTransportWin.cpp
             windrop\scripts\patch-radio-c822.py
             windrop\tests\patch_radio_c822_test.py
+            windrop\build\rtlradio\**\*.exe
+            windrop\build\rtlradio\**\*.log
           retention-days: 1
