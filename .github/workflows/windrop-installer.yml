@@ -179,6 +179,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: windrop-build-log
-          path: windrop/build/windrop-installer-build.log
+          path: |
+            windrop/build/windrop-installer-build.log
+            windrop/rust/Cargo.lock
           if-no-files-found: warn
           retention-days: 30
