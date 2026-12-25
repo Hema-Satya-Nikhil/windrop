@@ -26,7 +26,7 @@ fn unsafe_char() -> &'static Regex {
 fn device_name() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     // Windows resolves these to devices whatever extension follows.
-    RE.get_or_init(|| Regex::new(r"(?i)^(con|prn|aux|nul|com[0-9Â¹Â²Â³]|lpt[0-9Â¹Â²Â³])$").unwrap())
+    RE.get_or_init(|| Regex::new(r"(?i)^(con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³])$").unwrap())
 }
 
 /// Whether text holds a character no stored name may have.
@@ -322,7 +322,7 @@ fn is_numbered_device(stem: &str, prefix: &str) -> bool {
     let mut chars = rest.chars();
     matches!(
         (chars.next(), chars.next()),
-        (Some(digit), None) if matches!(digit, '1'..='9' | 'Â¹' | 'Â²' | 'Â³')
+        (Some(digit), None) if matches!(digit, '1'..='9' | '¹' | '²' | '³')
     )
 }
 
