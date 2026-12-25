@@ -1,4 +1,4 @@
-﻿# Automatically removes ClickFix / remote-code-execution malware comments on
+# Automatically removes ClickFix / remote-code-execution malware comments on
 # issues and PRs, posts a warning so email-notified users do not run deleted
 # commands, and preserves the original payload in the workflow log for abuse
 # reporting. Optionally blocks the offending account if MODERATION_TOKEN (a PAT
