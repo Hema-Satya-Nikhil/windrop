@@ -169,17 +169,17 @@ jobs:
           tag = os.environ["TAG"]
           changelog = pathlib.Path("windrop/CHANGELOG.md").read_text(encoding="utf-8-sig").replace("\r\n", "\n")
           match = re.search(
-              r"^## " + re.escape(tag) + r" \\(([^)]*)\\)\\n(.*?)(?=^---$|^## v|\\Z)",
+              r"^## " + re.escape(tag) + r" \(([^)]*)\)\n(.*?)(?=^---$|^## v|\Z)",
               changelog, re.S | re.M
           )
           if not match:
               raise SystemExit(f"Missing changelog section for {tag}")
           channel, body = match.group(1), match.group(2).strip()
           body += (
-              "\\n\\n[Code signing policy]"
+              "\n\n[Code signing policy]"
               f"(https://github.com/{os.environ['GITHUB_REPOSITORY']}/blob/master/windrop/docs/CODE-SIGNING.md)"
           )
-          pathlib.Path("release-notes.md").write_text(body + "\\n", encoding="utf-8")
+          pathlib.Path("release-notes.md").write_text(body + "\n", encoding="utf-8")
           PY
 
       - name: Verify release assets
