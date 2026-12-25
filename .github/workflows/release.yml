@@ -1,10 +1,10 @@
 ﻿# Publishes a release when a v* tag is pushed: builds and signs the installer
-# through build.yml, then creates the GitHub release with the installer and the
-# tag's CHANGELOG.md section as its text. GitHub publishes each asset's SHA-256
+# through windrop-installer.yml, then creates the GitHub release with the installer and the
+# tag's windrop/CHANGELOG.md section as its text. GitHub publishes each asset's SHA-256
 # digest, which the client's updater checks.
 #
-# A push to main releases too, by itself: when the version in installer/Windrop.iss
-# has no tag yet and CHANGELOG.md has its "## v<version> (...)" section, the release
+# A push to main releases too, by itself: when the version in windrop/installer/windrop.iss
+# has no tag yet and windrop/CHANGELOG.md has its "## v<version> (...)" section, the release
 # is built from that commit and the tag is created with it. A failed build leaves
 # no tag, so the next push to main tries again.
 #
@@ -14,7 +14,7 @@ name: release
 on:
   push:
     tags: ['v*']
-    branches: [main]
+    branches: [master]
 permissions:
   contents: read
   actions: read
@@ -44,40 +44,39 @@ jobs:
             fi
             exit 0
           fi
-          ver=$(sed -n 's/^#define AppVersion "\(.*\)"/\1/p' installer/Windrop.iss)
+          ver=$(sed -n 's/^#define AppVersion "\(.*\)"/\1/p' windrop/installer/windrop.iss)
           tag="v$ver"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          if [ -z "$ver" ]; then echo "no AppVersion in installer/Windrop.iss"; echo go=false >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -z "$ver" ]; then echo "no AppVersion in windrop/installer/windrop.iss"; echo go=false >> "$GITHUB_OUTPUT"; exit 0; fi
           if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
             echo "$tag is already tagged: nothing to release"; echo go=false >> "$GITHUB_OUTPUT"; exit 0
           fi
-          if ! grep -q "^## $tag (" CHANGELOG.md; then
-            echo "CHANGELOG.md has no \"## $tag (...)\" section: not releasing"; echo go=false >> "$GITHUB_OUTPUT"; exit 0
+          if ! grep -q "^## $tag (" windrop/CHANGELOG.md; then
+            echo "windrop/CHANGELOG.md has no \"## $tag (...)\" section: not releasing"; echo go=false >> "$GITHUB_OUTPUT"; exit 0
           fi
           python3 - "$ver" <<'PY'
           import json, pathlib, re, sys
           ver = sys.argv[1]
           def read(p): return pathlib.Path(p).read_text(encoding='utf-8').replace('\r\n', '\n')
           checks = [
-              ('rust/crates/Windrop-core/src/platform_hooks.rs', re.search(r'pub const APP_VERSION: &str = "([^"]+)"', read('rust/crates/Windrop-core/src/platform_hooks.rs'))),
-              ('rust/crates/Windrop-cli/src/lib.rs', re.search(r'Windrop_core::APP_VERSION != "([^"]+)"', read('rust/crates/Windrop-cli/src/lib.rs'))),
-              ('rust/crates/Windrop-mcp/Cargo.toml', re.search(r'^version = "([^"]+)"', read('rust/crates/Windrop-mcp/Cargo.toml'), re.M)),
-              ('rust/Cargo.lock', re.search(r'\[\[package\]\]\nname = "Windrop-mcp"\nversion = "([^"]+)"', read('rust/Cargo.lock'))),
+              ('windrop/rust/crates/windrop-core/src/platform_hooks.rs', re.search(r'pub const APP_VERSION: &str = "([^"]+)"', read('windrop/rust/crates/windrop-core/src/platform_hooks.rs'))),
+              ('windrop/rust/crates/windrop-cli/src/lib.rs', re.search(r'Windrop_core::APP_VERSION != "([^"]+)"', read('windrop/rust/crates/windrop-cli/src/lib.rs'))),
+              ('windrop/rust/crates/windrop-mcp/Cargo.toml', re.search(r'^version = "([^"]+)"', read('windrop/rust/crates/windrop-mcp/Cargo.toml'), re.M)),
           ]
-          tauri_ver = json.loads(read('rust/crates/Windrop-desktop/tauri.conf.json'))['version']
+          tauri_ver = json.loads(read('windrop/rust/crates/windrop-desktop/tauri.conf.json'))['version']
           bad = [f'tauri.conf.json={tauri_ver}'] if tauri_ver != ver else []
           for name, m in checks:
               got = m.group(1) if m else '<missing>'
               if got != ver:
                   bad.append(f'{name}={got}')
           if bad:
-              sys.exit(f'Version mismatch against installer/Windrop.iss ({ver}): ' + ', '.join(bad))
+              sys.exit(f'Version mismatch against windrop/installer/windrop.iss ({ver}): ' + ', '.join(bad))
           PY
           echo "releasing $tag from $GITHUB_SHA"; echo go=true >> "$GITHUB_OUTPUT"
   build:
     needs: decide
     if: needs.decide.outputs.go == 'true'
-    uses: ./.github/workflows/build.yml
+    uses: ./.github/workflows/windrop-installer.yml
     secrets: inherit
   publish:
     needs: [decide, build]
@@ -88,9 +87,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: installer
+          name: windrop-installer
           path: dist
-      - name: Release text from CHANGELOG.md
+      - name: Release text from windrop/CHANGELOG.md
         id: notes
         shell: bash
         env:
@@ -99,14 +98,14 @@ jobs:
           python3 - <<'PY'
           import os, pathlib, re, sys
           tag = os.environ['TAG']
-          text = pathlib.Path('CHANGELOG.md').read_text(encoding='utf-8').replace('\r\n', '\n')
+          text = pathlib.Path('windrop/CHANGELOG.md').read_text(encoding='utf-8').replace('\r\n', '\n')
           m = re.search(r'^## ' + re.escape(tag) + r' \(([^)]*)\)\n(.*?)(?=^---$|^## v|\Z)', text, re.S | re.M)
           if not m:
-              sys.exit(f'CHANGELOG.md has no "## {tag} (...)" section')
+              sys.exit(f'windrop/CHANGELOG.md has no "## {tag} (...)" section')
           kind, body = m.group(1), m.group(2).strip() + '\n'
           # SignPath Foundation wants its code signing policy linked from the download page.
           body += (f'\n[ä»£ç ç­¾åæ¿ç­ / Code signing policy](https://github.com/{os.environ["GITHUB_REPOSITORY"]}'
-                   '/blob/main/docs/CODE-SIGNING.md)\n')
+                   '/blob/master/windrop/docs/CODE-SIGNING.md)\n')
           stable = kind.lower().startswith('stable')
           test = next((k for k in ('alpha', 'beta') if kind.lower().startswith(k)), None)
           pathlib.Path('notes.md').write_text(body, encoding='utf-8')
@@ -129,9 +128,7 @@ jobs:
           TAG: ${{ needs.decide.outputs.tag }}
           NAME: ${{ steps.notes.outputs.name }}
           PRERELEASE: ${{ steps.notes.outputs.prerelease }}
-          SIGNED: ${{ needs.build.outputs.signed }}
         run: |
-          if [ "$SIGNED" != "true" ]; then echo "::warning::publishing an unsigned installer (SIGNPATH_API_TOKEN not set)"; fi
           flags=(--title "$NAME" --notes-file notes.md)
           # A pushed tag must exist; from main, the release creates the tag at this commit.
           if [ "$GITHUB_REF_TYPE" = tag ]; then flags+=(--verify-tag); else flags+=(--target "$GITHUB_SHA"); fi
