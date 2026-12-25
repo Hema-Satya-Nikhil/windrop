@@ -22,8 +22,8 @@ jobs:
     outputs:
       tag: ${{ steps.meta.outputs.tag }}
       go: ${{ steps.meta.outputs.go }}
-      name: ${{ steps.meta.outputs.name }}
-      prerelease: ${{ steps.meta.outputs.prerelease }}
+      name: ${{ steps.notes.outputs.title }}
+      prerelease: ${{ steps.notes.outputs.prerelease }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -72,7 +72,7 @@ jobs:
           version = sys.argv[1]
 
           def read(path):
-              return pathlib.Path(path).read_text(encoding="utf-8").replace("\r\n", "\n")
+              return pathlib.Path(path).read_text(encoding="utf-8-sig").replace("\r\n", "\n")
 
           checks = [
               ("windrop/rust/crates/windrop-core/src/platform_hooks.rs",
@@ -149,11 +149,38 @@ jobs:
       contents: write
       actions: read
     steps:
+      - name: Checkout release metadata
+        uses: actions/checkout@v4
+
       - name: Download verified installer
         uses: actions/download-artifact@v4
         with:
           name: windrop-installer
           path: dist
+
+      - name: Prepare release notes
+        shell: bash
+        env:
+          TAG: ${{ needs.decide.outputs.tag }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re, sys
+          tag = os.environ["TAG"]
+          changelog = pathlib.Path("windrop/CHANGELOG.md").read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+          match = re.search(
+              r"^## " + re.escape(tag) + r" \\(([^)]*)\\)\\n(.*?)(?=^---$|^## v|\\Z)",
+              changelog, re.S | re.M
+          )
+          if not match:
+              raise SystemExit(f"Missing changelog section for {tag}")
+          channel, body = match.group(1), match.group(2).strip()
+          body += (
+              "\\n\\n[Code signing policy]"
+              f"(https://github.com/{os.environ['GITHUB_REPOSITORY']}/blob/master/windrop/docs/CODE-SIGNING.md)"
+          )
+          pathlib.Path("release-notes.md").write_text(body + "\\n", encoding="utf-8")
+          PY
 
       - name: Verify release assets
         shell: bash
