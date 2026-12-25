@@ -1,143 +1,159 @@
 name: RTL8822CE Diagnostic
 
 on:
+  push:
+    branches:
+      - master
   workflow_dispatch:
-    inputs:
-      commit_sha:
-        description: 'Devourer commit SHA to test'
-        required: false
-        default: ''
+
+permissions:
+  contents: read
 
 jobs:
   diagnostic:
-    runs-on: windows-latest
+    runs-on: windows-2025
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: windrop
+
     steps:
       - name: Checkout Windrop
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
-        run: pip install pytest
-        working-directory: windrop
-
-      - name: Verify fetch-deps script exists
+      - name: Install Rust stable
         run: |
-          $scriptPath = Join-Path $env:GITHUB_WORKSPACE 'windrop\scripts\fetch-deps.ps1'
-          if (-not (Test-Path $scriptPath)) {
-            Write-Error "fetch-deps.ps1 not found at $scriptPath"
-            exit 1
+          rustup toolchain install stable --profile minimal --target x86_64-pc-windows-msvc,i686-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) {
+            throw "Rust installation failed: $LASTEXITCODE"
           }
-          Write-Host "Found fetch-deps.ps1 at $scriptPath"
+          rustup default stable
+          if ($LASTEXITCODE -ne 0) {
+            throw "Rust default setup failed: $LASTEXITCODE"
+          }
+          cargo --version
+          rustc --version
 
-      - name: Run fetch-deps
-        run: powershell -ExecutionPolicy Bypass -File "$env:GITHUB_WORKSPACE\windrop\scripts\fetch-deps.ps1"
-
-      - name: Verify Devourer source location and commit
+      - name: Verify MSVC and vcpkg
         run: |
-          $devourerPath = Join-Path $env:GITHUB_WORKSPACE 'windrop\third_party\winawdl\upstream\devourer'
-          if (-not (Test-Path "$devourerPath\.git")) {
-            Write-Error "Devourer source not found at $devourerPath"
-            exit 1
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          if (-not (Test-Path -LiteralPath $vswhere)) {
+            throw "vswhere.exe not found: $vswhere"
           }
-          $commit = git -C $devourerPath rev-parse HEAD
+
+          $vsRoot = & $vswhere -products '*' -latest -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vsRoot) {
+            throw "Visual Studio with the MSVC x64 toolset was not found."
+          }
+
+          $msvcRoot = Join-Path $vsRoot 'VC\Tools\MSVC'
+          $msvcVersion = Get-ChildItem -LiteralPath $msvcRoot -Directory |
+            Sort-Object Name -Descending | Select-Object -First 1
+          if (-not $msvcVersion) {
+            throw "MSVC toolset directory not found under $msvcRoot"
+          }
+
+          $cl = Join-Path $msvcVersion.FullName 'bin\Hostx64\x64\cl.exe'
+          if (-not (Test-Path -LiteralPath $cl)) {
+            throw "MSVC compiler missing: $cl"
+          }
+
+          $vcpkgCandidates = @((Join-Path $vsRoot 'VC\vcpkg'), 'C:\vcpkg')
+          $vcpkgRoot = $vcpkgCandidates | Where-Object {
+            (Test-Path (Join-Path $_ 'vcpkg.exe')) -and
+            (Test-Path (Join-Path $_ 'scripts\buildsystems\vcpkg.cmake'))
+          } | Select-Object -First 1
+          if (-not $vcpkgRoot) {
+            throw "vcpkg was not found in: $($vcpkgCandidates -join ', ')"
+          }
+
+          "VSINSTALLDIR=$vsRoot" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "VCPKG_ROOT=$vcpkgRoot" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Visual Studio: $vsRoot"
+          Write-Host "MSVC compiler: $cl"
+          Write-Host "vcpkg: $vcpkgRoot"
+
+      - name: Fetch pinned build dependencies
+        run: .\scripts\fetch-deps.ps1
+
+      - name: Verify pinned Devourer commit
+        run: |
+          $devourer = '.\third_party\winawdl\upstream\devourer'
+          if (-not (Test-Path -LiteralPath "$devourer\.git")) {
+            throw "Devourer git checkout missing at $devourer"
+          }
+          $commit = (git -C $devourer rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not read Devourer HEAD."
+          }
           Write-Host "Devourer commit: $commit"
           if ($commit -ne '5392cec53545c352c12bdf42880c4941c844d592') {
-            Write-Error "Expected commit 5392cec53545c352c12bdf42880c4941c844d592, got $commit"
-            exit 1
+            throw "Expected Devourer 5392cec53545c352c12bdf42880c4941c844d592, got $commit"
+          }
+          Get-FileHash "$devourer\src\PcieTransportWin.cpp" -Algorithm SHA256
+
+      - name: Run RTL8822CE patch regression tests
+        run: python .\tests\patch_radio_c822_test.py
+
+      - name: Build and test native RTL radio
+        run: |
+          New-Item -ItemType Directory -Force .\build | Out-Null
+          Start-Transcript -Path .\build\rtl8822ce-diagnostic.log -Force
+          try {
+            .\scripts\build-radio-rtl.ps1
+            if ($LASTEXITCODE -ne 0 -and $null -ne $LASTEXITCODE) {
+              throw "Native RTL radio build failed: $LASTEXITCODE"
+            }
+          }
+          finally {
+            Stop-Transcript | Out-Null
           }
 
-      - name: Print PcieTransportWin.cpp relevant lines
-        run: |
-          $devourerPath = Join-Path $env:GITHUB_WORKSPACE 'windrop\third_party\winawdl\upstream\devourer'
-          $filePath = Join-Path $devourerPath 'src\PcieTransportWin.cpp'
-          Get-Content $filePath | Select-Object -Index 194..204
-
-      - name: Calculate PcieTransportWin.cpp SHA256
-        run: |
-          $devourerPath = Join-Path $env:GITHUB_WORKSPACE 'windrop\third_party\winawdl\upstream\devourer'
-          $filePath = Join-Path $devourerPath 'src\PcieTransportWin.cpp'
-          Get-FileHash $filePath -Algorithm SHA256
-
-      - name: Verify patch script exists
-        run: |
-          $patchPath = Join-Path $env:GITHUB_WORKSPACE 'windrop\scripts\patch-radio-c822.py'
-          if (-not (Test-Path $patchPath)) {
-            Write-Error "patch-radio-c822.py not found at $patchPath"
-            exit 1
+          $radio = '.\build\rtlradio\winawdl_radio.exe'
+          if (-not (Test-Path -LiteralPath $radio -PathType Leaf)) {
+            throw "Native radio output not found: $radio"
           }
-          Write-Host "Found patch script at $patchPath"
+          Get-Item $radio | Select-Object FullName, Length
+          Get-FileHash $radio -Algorithm SHA256
 
-      - name: Verify test script exists
+      - name: Build Rust desktop and service binaries
         run: |
-          $testPath = Join-Path $env:GITHUB_WORKSPACE 'windrop\tests\patch_radio_c822_test.py'
-          if (-not (Test-Path $testPath)) {
-            Write-Error "patch_radio_c822_test.py not found at $testPath"
-            exit 1
+          .\scripts\build-rust-client.ps1
+          if ($LASTEXITCODE -ne 0 -and $null -ne $LASTEXITCODE) {
+            throw "Rust build failed: $LASTEXITCODE"
           }
-          Write-Host "Found test script at $testPath"
-
-      - name: Run patch regression tests
-        run: python "$env:GITHUB_WORKSPACE\windrop\tests\patch_radio_c822_test.py"
-
-      - name: Apply RTL8822CE patch
-        run: python "$env:GITHUB_WORKSPACE\windrop\scripts\patch-radio-c822.py" "$env:GITHUB_WORKSPACE\windrop\third_party\winawdl"
-
-      - name: Compile native RTL8822CE component
-        run: |
-          $buildDir = Join-Path $env:GITHUB_WORKSPACE 'windrop\build\rtlradio'
-          New-Item -ItemType Directory -Force $buildDir | Out-Null
-          & "$env:GITHUB_WORKSPACE\windrop\scripts\build-radio-rtl.ps1"
-        working-directory: windrop
-
-      - name: Run Rust workspace build
-        run: cargo build --release
-        working-directory: windrop\rust
-
-      - name: Build Windows installer
-        run: |
-          & "$env:GITHUB_WORKSPACE\windrop\scripts\build-installer.ps1"
-        working-directory: windrop
-
-      - name: Verify installer output and calculate SHA256
-        run: |
-          $installer = Get-ChildItem "$env:GITHUB_WORKSPACE\windrop\build\Windrop-*-setup.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $installer) {
-            Write-Error "No Windrop-*-setup.exe found in build directory"
-            Get-ChildItem "$env:GITHUB_WORKSPACE\windrop\build\*" | Select-Object Name, Length
-            exit 1
+          $expected = @(
+            '..\rust\target\release\Windrop-gpui.exe',
+            '..\rust\target\release\Windrop-engine.exe',
+            '..\rust\target\release\Windrop-mcp.exe'
+          )
+          foreach ($path in $expected) {
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+              throw "Rust build output missing: $path"
+            }
           }
-          Write-Host "Installer: $($installer.Name)"
-          Write-Host "Size: $($installer.Length) bytes"
-          if ($installer.Length -eq 0) {
-            Write-Error "Installer file is empty"
-            exit 1
-          }
-          Get-FileHash $installer.FullName -Algorithm SHA256
-          $installer.FullName | Out-File "$env:GITHUB_WORKSPACE\installer-path.txt"
-          $installer.Length | Out-File "$env:GITHUB_WORKSPACE\installer-size.txt"
 
-      - name: Upload installer as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: windrop-installer
-          path: ${{ github.workspace }}\windrop\build\Windrop-*-setup.exe
-          retention-days: 30
-
-      - name: Upload diagnostic artifacts (always)
+      - name: Upload native and Rust diagnostic binaries
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rtl8822ce-diagnostic-${{ github.run_attempt }}
+          name: windrop-diagnostic-${{ github.run_attempt }}
           path: |
-            windrop\third_party\winawdl\upstream\devourer\src\PcieTransportWin.cpp
-            windrop\scripts\patch-radio-c822.py
-            windrop\tests\patch_radio_c822_test.py
-            windrop\build\rtlradio\**\*.exe
-            windrop\build\rtlradio\**\*.log
-            windrop\installer-path.txt
-            windrop\installer-size.txt
+            windrop/build/rtlradio/*.exe
+            windrop/build/rtl8822ce-diagnostic.log
+            windrop/rust/target/release/Windrop-gpui.exe
+            windrop/rust/target/release/Windrop-engine.exe
+            windrop/rust/target/release/Windrop-mcp.exe
+            windrop/third_party/winawdl/upstream/devourer/src/PcieTransportWin.cpp
+            windrop/scripts/patch-radio-c822.py
+            windrop/tests/patch_radio_c822_test.py
+          if-no-files-found: warn
           retention-days: 30
