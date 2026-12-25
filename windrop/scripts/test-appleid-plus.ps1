@@ -81,7 +81,7 @@ try {
     if (-not $proc.Start()) { throw 'Could not start the helper.' }
     $stderr = $proc.StandardError.ReadToEndAsync()
     $inputWriter = [IO.StreamWriter]::new($proc.StandardInput.BaseStream, [Text.UTF8Encoding]::new($false))
-    $json = @{ email = $email.Trim(); password = "REDACTED_FOR_WINDPROPUBLIC"; model = 'MacPro7,1' } | ConvertTo-Json -Compress
+    $json = @{ email = $email.Trim(); password = $password; model = 'MacPro7,1' } | ConvertTo-Json -Compress
     $inputWriter.WriteLine($json)
     $inputWriter.Flush()
     $password = $null

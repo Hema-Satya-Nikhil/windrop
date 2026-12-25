@@ -792,10 +792,10 @@ if ($SelfTest) {
     if ($got -ne $c[1]) { $fail += "device name: '$($c[0])' -> '$got'" }
   }
   $secretCases = @(
-    @('X-Apple-GS-Token = "REDACTED_FOR_WINDPROPUBLIC", 'X-Apple-GS-Token: <redacted>'),
+    @('X-Apple-GS-Token: abc123secret', 'X-Apple-GS-Token: <redacted>'),
     @('X-Apple-I-MD-M: mtoken== X-Apple-I-MD: dtoken==', 'X-Apple-I-MD-M: <redacted> X-Apple-I-MD: <redacted>'),
     @('Authorization: Bearer eyJsecret.jwt.token', 'Authorization: <redacted>'),
-    @('password = "REDACTED_FOR_WINDPROPUBLIC", 'password=<redacted>')
+    @('password=mysecretpass', 'password=<redacted>')
   )
   foreach ($c in $secretCases) {
     $got = Hide-SecretHeaders $c[0]
