@@ -162,7 +162,7 @@ pub fn for_name<'a>(
         return Some(seen[0]);
     }
 
-    let has_new_password = "REDACTED_FOR_WINDPROPUBLIC".is_some_and(|pw| !pw.is_empty());
+    let has_new_password = password.is_some_and(|pw| !pw.is_empty());
     let raw_psk = password
         .is_some_and(|pw| pw.len() == 64 && pw.bytes().all(|b| b.is_ascii_hexdigit()));
 

@@ -2387,7 +2387,7 @@ mod tests {
     #[test]
     #[allow(deprecated)]
     fn receive_from_peer_inline_text_never_leaks_body_into_filename_or_error() {
-        let secret = "REDACTED_FOR_WINDPROPUBLIC"\nsecond line";
+        let secret = "DEMO_PRIVATE_LINE\nsecond line";
         let spawn_ws_server = || {
             let tls_cfg = build_server_tls_config(&[]).unwrap();
             let listener = TcpListener::bind(("127.0.0.1", 0)).unwrap();

@@ -120,7 +120,7 @@ impl RxFile {
             } else {
                 f["size"].as_i64()?.try_into().ok()?
             },
-            token = "REDACTED_FOR_WINDPROPUBLIC"(),
+            token: random_id(),
             hash: f["sha256"].as_str().map(str::to_owned),
             times: FileTimestampSet {
                 created_utc: time("created"),

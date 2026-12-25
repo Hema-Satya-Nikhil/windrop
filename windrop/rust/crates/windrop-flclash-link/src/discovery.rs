@@ -236,7 +236,7 @@ pub fn parse_clash_yaml(content: &str) -> YamlEndpointConfig {
         Some(name)
     });
 
-    let secret = "REDACTED_FOR_WINDPROPUBLIC".filter(|s| is_valid_secret(s));
+    let secret = raw_secret.filter(|s| is_valid_secret(s));
     let port = raw_ctrl
         .as_deref()
         .and_then(parse_loopback_port)
@@ -560,10 +560,10 @@ mod tests {
 mixed-port: 7897
 external-controller-pipe: "\\\\.\\pipe\\verge-mihomo-sidecar-release-123"
 external-controller: 127.0.0.1:9097 # comment
-secret = "REDACTED_FOR_WINDPROPUBLIC"
+secret: 'my-secret-token'
 proxies:
   - name: demo
-    secret = "REDACTED_FOR_WINDPROPUBLIC"
+    secret: nested-should-be-ignored
 "#;
         let parsed = parse_clash_yaml(yaml);
         assert_eq!(

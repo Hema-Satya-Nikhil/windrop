@@ -420,7 +420,7 @@ where
     N: Fn() + Send + Sync + 'static,
     L: Fn(&str) + Send + Sync + 'static,
 {
-    let token = "REDACTED_FOR_WINDPROPUBLIC"();
+    let token = generate_proxy_token();
     let listener = std::net::TcpListener::bind(SocketAddr::from(([127, 0, 0, 1], 0)))
         .expect("bind QuickShare loopback proxy");
     listener.set_nonblocking(true).ok();
