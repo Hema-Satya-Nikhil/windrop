@@ -152,6 +152,7 @@ jobs:
             windrop/rust/target/release/Windrop-gpui.exe
             windrop/rust/target/release/Windrop-engine.exe
             windrop/rust/target/release/Windrop-mcp.exe
+            windrop/rust/Cargo.lock
             windrop/third_party/winawdl/upstream/devourer/src/PcieTransportWin.cpp
             windrop/scripts/patch-radio-c822.py
             windrop/tests/patch_radio_c822_test.py
