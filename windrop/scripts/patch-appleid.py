@@ -588,7 +588,7 @@ if ACL_MARK not in text:
     if text.count(old) != 1:
         sys.exit('aidc.rs: identity icacls call moved; update patch-appleid.py')
     text = text.replace(old, new, 1)
-    old = '/// ì ì ì˜ì˜ status.json'
+    old = '/// 신원 옆의 status.json: 모델, 그리고 인증서와 기록이 끝나는 때 (Unix 초). --refresh가 이것으로'
     new = '''/// The signed-in user's SID as icacls takes it ("*S-1-5-21-..."), from whoami.
 fn current_user_sid() -> Option<String> {
     use std::os::windows::process::CommandExt;
