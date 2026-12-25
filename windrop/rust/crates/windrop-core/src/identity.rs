@@ -1127,7 +1127,7 @@ mod tests {
 
     // Same throwaway 2048-bit RSA test fixtures from AppleIdImportFixtures.cs.
     const TEST_PKCS1: &str = "\
-${1} = "REDACTED_FOR_WINDPROPUBLIC"
+-----BEGIN RSA PRIVATE KEY-----
 MIIEowIBAAKCAQEA0UiRgXGyZ19d5bUrFpJSivtTeNWBkd2KJhV7+JDYvbd2B7Wx
 uJ1iMlaaOttuwHbeFnH0wbLZvMvwV2HU19FHdvbRZ/DgWA5i2H26ApvgXpipl5+B
 dlOAfH0GgZ76kd8SsZPKAxZDeDbYqio49yNmddxlDWuGJ5Jhmodf79lC9kl5GwH0
@@ -1186,7 +1186,7 @@ Fyw/sPOVfFs/wm44dUx288U=
 -----END PRIVATE KEY-----";
 
     const TEST_ENCRYPTED_PKCS8: &str = "\
-${1} = "REDACTED_FOR_WINDPROPUBLIC"
+-----BEGIN ENCRYPTED PRIVATE KEY-----
 MIIFNTBfBgkqhkiG9w0BBQ0wUjAxBgkqhkiG9w0BBQwwJAQQvDM2rqU7YYAmK15q
 HLdaSQICCAAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEC25iz48YVTZmjaR
 cv4r5m8EggTQn6xswpCpHJqVG+CW+NXctQ15YjVUh69NOc0lvHVdFNrr8Jwbkmci
@@ -1218,7 +1218,7 @@ ndk8+bGPQHtnxFwYpjFznO75doOPzqII1QWEq2jps6nURMueGVRx1ps=
 -----END ENCRYPTED PRIVATE KEY-----";
 
     const TEST_TRADITIONAL_3DES: &str = "\
-${1} = "REDACTED_FOR_WINDPROPUBLIC"
+-----BEGIN RSA PRIVATE KEY-----
 Proc-Type: 4,ENCRYPTED
 DEK-Info: DES-EDE3-CBC,B241A00FE99DE233
 
@@ -1227,7 +1227,7 @@ g1/4FxL1o+wcei+iCXOHlz29bfl0GnlMMu+GDfFPHepSivjo8azCm5naam5ABfCA
 -----END RSA PRIVATE KEY-----";
 
     const TEST_TRADITIONAL_AES256: &str = "\
-${1} = "REDACTED_FOR_WINDPROPUBLIC"
+-----BEGIN RSA PRIVATE KEY-----
 Proc-Type: 4,ENCRYPTED
 DEK-Info: AES-256-CBC,A895D35C7E0B7961364FBF43687B2D18
 
@@ -1409,7 +1409,7 @@ cQ+AqXiXJedm8IsArr8jLAHAoB0y/NfWGojj+y/AwUbWa882LFxVb3r0qzrnyf8R
             validate_private_key_pem(TEST_ENCRYPTED_PKCS8, None),
             Err(PemKeyError::NeedsPassphrase)
         );
-        let enc8 = validate_private_key_pem(TEST_ENCRYPTED_PKCS8, Some("Windrop-test")).unwrap();
+        let enc8 = validate_private_key_pem(TEST_ENCRYPTED_PKCS8, Some("nekodrop-test")).unwrap();
         assert_eq!(enc8.kind, PemKeyKind::EncryptedPkcs8PrivateKey);
 
         // Traditional 3DES requires passphrase and parses 8-byte IV.

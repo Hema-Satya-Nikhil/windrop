@@ -763,10 +763,10 @@ fn replace_ascii_case_insensitive(haystack: &str, needle: &str, replacement: &st
 mod tests {
     use super::*;
 
-    const PASSPHRASE: &str = "Windrop-test";
+    const PASSPHRASE: &str = "nekodrop-test";
 
     const TRADITIONAL_3DES: &str = "\
-${1} = "REDACTED_FOR_WINDPROPUBLIC"
+-----BEGIN RSA PRIVATE KEY-----
 Proc-Type: 4,ENCRYPTED
 DEK-Info: DES-EDE3-CBC,B241A00FE99DE233
 
@@ -798,7 +798,7 @@ HtZDi0Q4Xerq5WJNIol+slbrBuLdO3kbx97WMgOLKTIO4D3i4wnXsg==
 -----END RSA PRIVATE KEY-----";
 
     const TRADITIONAL_AES256: &str = "\
-${1} = "REDACTED_FOR_WINDPROPUBLIC"
+-----BEGIN RSA PRIVATE KEY-----
 Proc-Type: 4,ENCRYPTED
 DEK-Info: AES-256-CBC,A895D35C7E0B7961364FBF43687B2D18
 
@@ -830,7 +830,7 @@ ZOTJQWTbaAtVmseSgl1jbNQVoh/IJXJ1QWFUwUDZVFtCzOI9KwhFwiO47b9v0HKg
 -----END RSA PRIVATE KEY-----";
 
     const ENCRYPTED_PKCS8: &str = "\
-${1} = "REDACTED_FOR_WINDPROPUBLIC"
+-----BEGIN ENCRYPTED PRIVATE KEY-----
 MIIFNTBfBgkqhkiG9w0BBQ0wUjAxBgkqhkiG9w0BBQwwJAQQvDM2rqU7YYAmK15q
 HLdaSQICCAAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEC25iz48YVTZmjaR
 cv4r5m8EggTQn6xswpCpHJqVG+CW+NXctQ15YjVUh69NOc0lvHVdFNrr8Jwbkmci
@@ -862,7 +862,7 @@ ndk8+bGPQHtnxFwYpjFznO75doOPzqII1QWEq2jps6nURMueGVRx1ps=
 -----END ENCRYPTED PRIVATE KEY-----";
 
     const PKCS1: &str = "\
-${1} = "REDACTED_FOR_WINDPROPUBLIC"
+-----BEGIN RSA PRIVATE KEY-----
 MIIEowIBAAKCAQEA0UiRgXGyZ19d5bUrFpJSivtTeNWBkd2KJhV7+JDYvbd2B7Wx
 uJ1iMlaaOttuwHbeFnH0wbLZvMvwV2HU19FHdvbRZ/DgWA5i2H26ApvgXpipl5+B
 dlOAfH0GgZ76kd8SsZPKAxZDeDbYqio49yNmddxlDWuGJ5Jhmodf79lC9kl5GwH0
@@ -961,10 +961,10 @@ Fyw/sPOVfFs/wm44dUx288U=
         assert!(MacImport::has_record_hashes(xml_data.as_bytes()));
 
         let log =
-            r"2026-01-01 alice@example.com C:\Users\alice\Desktop X-Apple-GS-Token = "REDACTED_FOR_WINDPROPUBLIC";
+            r#"2026-01-01 alice@example.com C:\Users\alice\Desktop X-Apple-GS-Token: test-fixture-token"#;
         let red = AppleIdSession::redact_log(log);
         assert!(!red.contains("alice@example.com"));
-        assert!(!red.contains("supersecret123"));
+        assert!(!red.contains("test-fixture-token"));
         assert!(red.contains("<email>"));
         assert!(red.contains("<redacted>"));
 
