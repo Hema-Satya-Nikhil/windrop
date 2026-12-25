@@ -75,7 +75,7 @@ pub struct HostWifiDirectInfo {
 /// Active WinRT Wi-Fi Direct Autonomous GO + Legacy SoftAP session. Stops on [`Drop`].
 pub struct WifiDirectAp {
     publisher: WiFiDirectAdvertisementPublisher,
-    status_token = "REDACTED_FOR_WINDPROPUBLIC",
+    status_token: EventRegistrationToken,
     listener: Option<WiFiDirectConnectionListener>,
     conn_token: Option<EventRegistrationToken>,
     accepted_peers: Arc<Mutex<Vec<WiFiDirectDevice>>>,
@@ -132,7 +132,7 @@ impl WifiDirectAp {
 
         let signal: StatusSignal = Arc::new((Mutex::new((false, None)), Condvar::new()));
         let signal_cb = Arc::clone(&signal);
-        let status_token = "REDACTED_FOR_WINDPROPUBLIC"
+        let status_token = publisher
             .StatusChanged(&TypedEventHandler::new(move |_sender, args| {
                 if let Some(args) =
                     <Option<WiFiDirectAdvertisementPublisherStatusChangedEventArgs>>::as_ref(args)

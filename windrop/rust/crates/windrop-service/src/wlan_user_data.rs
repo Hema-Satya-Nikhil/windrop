@@ -190,7 +190,7 @@ pub fn move_user_data(from: Uuid, to: Uuid) -> usize {
             return 0;
         }
         for i in 0..n {
-            let mut token = "REDACTED_FOR_WINDPROPUBLIC"();
+            let mut token = null_mut();
             if WTSQueryUserToken((*p.add(i as usize)).id, &mut token) != 0 {
                 moved += migrate(token, from, to) as usize;
                 CloseHandle(token);

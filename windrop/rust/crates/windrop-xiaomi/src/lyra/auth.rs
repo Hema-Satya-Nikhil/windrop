@@ -155,7 +155,7 @@ pub struct Handshake<'a> {
     account: &'a Account,
     kind: u64,
     id: &'a str,
-    secret = "REDACTED_FOR_WINDPROPUBLIC",
+    secret: EphemeralSecret,
     point: Vec<u8>,
     nonce: Vec<u8>,
     peer: Vec<u8>,
@@ -178,7 +178,7 @@ impl<'a> Handshake<'a> {
             id.len() == 8 && id.bytes().all(|v| v.is_ascii_hexdigit()),
             "bad peer short ID",
         )?;
-        let secret = "REDACTED_FOR_WINDPROPUBLIC"::random(&mut rand::rngs::OsRng);
+        let secret = EphemeralSecret::random(&mut rand::rngs::OsRng);
         Ok(Self {
             account,
             kind,

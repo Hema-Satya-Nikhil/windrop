@@ -114,7 +114,7 @@ fn unwrap(raw: &[u8], kind: i32) -> Result<Vec<u8>> {
 
 /// Receiver side: built from the peer's ClientInit, finished with ClientFinished.
 pub struct Server {
-    secret = "REDACTED_FOR_WINDPROPUBLIC",
+    secret: EphemeralSecret,
     commitment: Vec<u8>,
     transcript: Vec<u8>,
     pub server_init: Vec<u8>,
@@ -136,7 +136,7 @@ impl Server {
             .find(|c| c.handshake_cipher == Some(P256_SHA512))
             .and_then(|c| c.commitment)
             .ok_or("ClientInit has no P256_SHA512 commitment")?;
-        let secret = "REDACTED_FOR_WINDPROPUBLIC"::random(&mut OsRng);
+        let secret = EphemeralSecret::random(&mut OsRng);
         let server_init = wrap(
             SERVER_INIT,
             ServerInit {
@@ -168,14 +168,14 @@ impl Server {
 
 /// Sender side. ClientFinished is fixed first: ClientInit commits to its hash.
 pub struct Client {
-    secret = "REDACTED_FOR_WINDPROPUBLIC",
+    secret: EphemeralSecret,
     pub client_init: Vec<u8>,
     pub client_finished: Vec<u8>,
 }
 
 impl Default for Client {
     fn default() -> Self {
-        let secret = "REDACTED_FOR_WINDPROPUBLIC"::random(&mut OsRng);
+        let secret = EphemeralSecret::random(&mut OsRng);
         let client_finished = wrap(
             CLIENT_FINISH,
             ClientFinished {
@@ -221,7 +221,7 @@ impl Client {
 }
 
 fn agree(
-    secret = "REDACTED_FOR_WINDPROPUBLIC",
+    secret: &EphemeralSecret,
     peer: &PublicKey,
     transcript: &[u8],
     server: bool,
