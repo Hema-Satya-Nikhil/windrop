@@ -5,6 +5,16 @@ $repo = Split-Path $PSScriptRoot -Parent
 $cargo = (Get-Command cargo -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source)
 if (-not $cargo -and (Test-Path "$env:USERPROFILE\.cargo\bin\cargo.exe")) { $cargo = "$env:USERPROFILE\.cargo\bin\cargo.exe" }
 if (-not $cargo) { throw 'cargo not found: Rust toolchain is required to build the Rust backend workspace' }
+
+# Cargo.lock is excluded from this source tree. Resolve it once on a clean
+# checkout, then keep the release build itself --locked so dependencies cannot
+# drift between lock generation and compilation.
+$lockFile = Join-Path $repo 'rust\Cargo.lock'
+if (-not (Test-Path -LiteralPath $lockFile -PathType Leaf)) {
+  Write-Host 'Cargo.lock is missing; generating the workspace lockfile before the locked build.'
+  & $cargo generate-lockfile --manifest-path "$repo\rust\Cargo.toml"
+  if ($LASTEXITCODE -ne 0) { throw "cargo generate-lockfile failed ($LASTEXITCODE)" }
+}
 Push-Location "$repo\rust"
 try {
   $buildArgs = @('build','--release','--locked','--workspace')

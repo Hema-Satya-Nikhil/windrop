@@ -31,7 +31,7 @@ pub const CATSHARE_COMPAT_VERSION: i32 = 1;
 
 /// Ephemeral per-session ECDH P-256 keypair.
 pub struct BleSecurity {
-    secret = "REDACTED_FOR_WINDPROPUBLIC",
+    secret: SecretKey,
     public: PublicKey,
 }
 
@@ -44,7 +44,7 @@ impl Default for BleSecurity {
 impl BleSecurity {
     #[must_use]
     pub fn new() -> Self {
-        let secret = "REDACTED_FOR_WINDPROPUBLIC"::random(&mut OsRng);
+        let secret = SecretKey::random(&mut OsRng);
         let public = secret.public_key();
         Self { secret, public }
     }

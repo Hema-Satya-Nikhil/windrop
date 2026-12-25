@@ -183,7 +183,7 @@ impl XiaomiLyraAccount {
 
         verify_certificate_signature(&cert3, &cert2)?;
 
-        let secret = "REDACTED_FOR_WINDPROPUBLIC"::from_pkcs8_pem(&self.device_key_pem)
+        let secret = SecretKey::from_pkcs8_pem(&self.device_key_pem)
             .map_err(|e| format!("parse device-key.pem: {e}"))?;
         let expected_pub = secret.public_key();
         let cert_pub = p256::PublicKey::from_sec1_bytes(&cert3.public_key().subject_public_key.data)

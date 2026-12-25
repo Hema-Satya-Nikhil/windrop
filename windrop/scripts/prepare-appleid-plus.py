@@ -45,7 +45,7 @@ def prepare(source, destination):
     if text.count(start) != 1:
         raise ValueError("sign-in second-factor anchor changed")
     first = text.index(start)
-    end_marker = "    // ì½ëœê°€ í™ì¸ëœ ìƒíƒœë¡œ íœ ë²ˆ ë."
+    end_marker = "    // 코드가 확인된 상태로 한 번 더. 코드 직후에는 GrandSlam이 한동안 바쁠 수 있습니다."
     last = text.index(end_marker, first)
     text = text[:first] + '''    let mut fido_verified = false;
     match next {

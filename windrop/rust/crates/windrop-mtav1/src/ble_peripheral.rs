@@ -202,7 +202,7 @@ fn create_provider(label: &'static str, uuid: Uuid) -> Result<GattServiceProvide
 }
 
 fn wrap_provider(label: &'static str, provider: GattServiceProvider) -> AdvertisedProvider {
-    let status_token = "REDACTED_FOR_WINDPROPUBLIC"
+    let status_token = provider
         .AdvertisementStatusChanged(&TypedEventHandler::new(
             move |_sender,
                   args: &Option<

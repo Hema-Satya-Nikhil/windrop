@@ -9,10 +9,10 @@ namespace Windrop;
 // and pkcs8 -topk8 -v2 aes-256-cbc / -nocrypt.
 internal static class AppleIdImportFixtures
 {
-    internal const string Passphrase = "Windrop-test";
+    internal const string Passphrase = "nekodrop-test";
 
     internal const string Traditional3Des = """
-        ${1} = "REDACTED_FOR_WINDPROPUBLIC"
+        -----BEGIN RSA PRIVATE KEY-----
         Proc-Type: 4,ENCRYPTED
         DEK-Info: DES-EDE3-CBC,B241A00FE99DE233
 
@@ -45,7 +45,7 @@ internal static class AppleIdImportFixtures
         """;
 
     internal const string TraditionalAes256 = """
-        ${1} = "REDACTED_FOR_WINDPROPUBLIC"
+        -----BEGIN RSA PRIVATE KEY-----
         Proc-Type: 4,ENCRYPTED
         DEK-Info: AES-256-CBC,A895D35C7E0B7961364FBF43687B2D18
 
@@ -78,7 +78,7 @@ internal static class AppleIdImportFixtures
         """;
 
     internal const string EncryptedPkcs8 = """
-        ${1} = "REDACTED_FOR_WINDPROPUBLIC"
+        -----BEGIN ENCRYPTED PRIVATE KEY-----
         MIIFNTBfBgkqhkiG9w0BBQ0wUjAxBgkqhkiG9w0BBQwwJAQQvDM2rqU7YYAmK15q
         HLdaSQICCAAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEC25iz48YVTZmjaR
         cv4r5m8EggTQn6xswpCpHJqVG+CW+NXctQ15YjVUh69NOc0lvHVdFNrr8Jwbkmci
@@ -111,7 +111,7 @@ internal static class AppleIdImportFixtures
         """;
 
     internal const string Pkcs1 = """
-        ${1} = "REDACTED_FOR_WINDPROPUBLIC"
+        -----BEGIN RSA PRIVATE KEY-----
         MIIEowIBAAKCAQEA0UiRgXGyZ19d5bUrFpJSivtTeNWBkd2KJhV7+JDYvbd2B7Wx
         uJ1iMlaaOttuwHbeFnH0wbLZvMvwV2HU19FHdvbRZ/DgWA5i2H26ApvgXpipl5+B
         dlOAfH0GgZ76kd8SsZPKAxZDeDbYqio49yNmddxlDWuGJ5Jhmodf79lC9kl5GwH0

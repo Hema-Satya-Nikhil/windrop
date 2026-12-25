@@ -262,7 +262,7 @@ pub fn client_info() -> &'static str {
     let status = res.status();
     let bytes = res.bytes().await.map_err(|e| Fault::Unreachable(e.to_string()))?;
     let Ok(Value::Dictionary(mut reply)) = plist::from_bytes::<Value>(&bytes) else {
-        // plist ëŒ€ì  ì˜¤ë¥˜ íŽ˜ì´ì§€: GrandSlamì´ ë°ì¨(503) ê°™ì€ ê²ƒ.
+        // plist 대신 오류 페이지: GrandSlam이 바쁨(503) 같은 것.
         return Err(Fault::Busy(status.as_u16()));
     };'''
     new_call = '''async fn call(request: Dictionary) -> Result<Dictionary, Fault> {
@@ -588,7 +588,7 @@ if ACL_MARK not in text:
     if text.count(old) != 1:
         sys.exit('aidc.rs: identity icacls call moved; update patch-appleid.py')
     text = text.replace(old, new, 1)
-    old = '/// ì ì ì˜ì˜ status.json'
+    old = '/// 신원 옆의 status.json: 모델, 그리고 인증서와 기록이 끝나는 때 (Unix 초). --refresh가 이것으로'
     new = '''/// The signed-in user's SID as icacls takes it ("*S-1-5-21-..."), from whoami.
 fn current_user_sid() -> Option<String> {
     use std::os::windows::process::CommandExt;
@@ -603,7 +603,7 @@ fn current_user_sid() -> Option<String> {
         .then(|| format!("*{sid}"))
 }
 
-/// ì ì ì˜ì˜ status.json'''
+/// 신원 옆의 status.json: 모델, 그리고 인증서와 기록이 끝나는 때 (Unix 초). --refresh가 이것으로'''
     if text.count(old) != 1:
         sys.exit('aidc.rs: write_status moved; update patch-appleid.py')
     text = text.replace(old, new, 1)
@@ -835,7 +835,7 @@ path = pathlib.Path(sys.argv[1]) / 'crates' / 'appleid' / 'src' / 'aidc.rs'
 text = path.read_text(encoding='utf-8')
 AIDC_MARK = 'Windrop: distinguish AIDC transport failure from refusal'
 if AIDC_MARK not in text:
-    old = '/// ì´ AirDrop ì± í í°ì˜ Apple IDë¡œ ì°ëŠ aidc.apple.com.'
+    old = '/// 이 AirDrop 앱 토큰의 Apple ID로 쓰는 aidc.apple.com.'
     new = '''// Windrop: distinguish AIDC transport failure from refusal
 const AIDC_UNREACHABLE: &str = "cannot reach Apple's AirDrop certificate server";
 const AIDC_CONNECT_FAILED: &str = "connection failed";

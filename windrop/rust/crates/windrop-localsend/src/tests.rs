@@ -223,7 +223,7 @@ async fn transaction(case: Case) {
             let mut upload = None;
             if case != MissingFile {
                 let (mut w, target, bytes) = read_request(&server).await;
-                assert_eq!(target,format!("/api/localsend/v2/upload?sessionId=session%2Bid%261&fileId={id}&token = "REDACTED_FOR_WINDPROPUBLIC"));
+                assert_eq!(target,format!("/api/localsend/v2/upload?sessionId=session%2Bid%261&fileId={id}&token=tok%20en));
                 assert_eq!(
                     bytes,
                     if matches!(case, Partial | FileCancel) {

@@ -164,7 +164,7 @@ mod tests {
 
     #[test]
     fn never_serializes_secrets_or_unrecognized_fields() {
-        let secret = "REDACTED_FOR_WINDPROPUBLIC";
+        let secret = "SYNTHETIC-SECRET-do-not-output";
         let mut status = Dictionary::new();
         for key in [
             "em",

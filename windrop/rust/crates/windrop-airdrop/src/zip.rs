@@ -588,7 +588,7 @@ pub(crate) mod tests {
             let names: Vec<_> = got.iter().map(|(h, d)| (h.pathname.as_str(), h.is_file(), d.len())).collect();
             assert_eq!(
                 names,
-                [("empty", true, 0), ("ä¸­æ Ã©.txt", true, 2), ("link", true, 5), ("a.txt", true, 5), ("._a.txt", true, 159),
+                [("empty", true, 0), ("中文 é.txt", true, 2), ("link", true, 5), ("a.txt", true, 5), ("._a.txt", true, 159),
                  ("dir", false, 0), ("dir/b.txt", true, 6)]
             );
             assert_eq!(got[3].1, b"hello");
@@ -600,7 +600,7 @@ pub(crate) mod tests {
     fn writes_what_it_foretells_and_reads_it_back() {
         let big: Vec<u8> = (0..300_000u32).map(|i| (i * 7 / 3) as u8).collect();
         let exact = vec![5u8; STORED_BLOCK * 2];
-        let files: [(&str, &[u8], u64); 4] = [("ä¸€.bin", &big, 1_700_000_000), ("empty", b"", 9), ("exact", &exact, 0), ("z.txt", b"last", 1)];
+        let files: [(&str, &[u8], u64); 4] = [("一.bin", &big, 1_700_000_000), ("empty", b"", 9), ("exact", &exact, 0), ("z.txt", b"last", 1)];
         let whole = pack(&files, usize::MAX);
         assert_eq!(whole.len() as u64, archive_length(files.map(|(n, d, _)| (n, d.len() as u64))));
         for step in [1, 4096, STORED_BLOCK - 1, STORED_BLOCK, 100_000] {

@@ -288,13 +288,13 @@ fn wire_name(name: &str) -> String {
 // ---- public key agreement ----
 
 struct Agreement {
-    secret = "REDACTED_FOR_WINDPROPUBLIC",
+    secret: EphemeralSecret,
     nonce: [u8; 32],
 }
 impl Agreement {
     fn new() -> Self {
         Self {
-            secret = "REDACTED_FOR_WINDPROPUBLIC"::random(&mut rand::rngs::OsRng),
+            secret: EphemeralSecret::random(&mut rand::rngs::OsRng),
             nonce: rand::random::<[u8; 32]>(),
         }
     }

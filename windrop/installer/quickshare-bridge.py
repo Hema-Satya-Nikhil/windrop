@@ -2165,7 +2165,7 @@ def self_test():
         for ingress in ("bt-header", "bt-unauth", "bt-handshake", "lan-handshake"):
             client, worker_socket = socket.socketpair()
             with client, worker_socket, redirect_stderr(StringIO()) as log, patch(f"{__name__}.emit") as events:
-                transient = Worker("PC-RX", None, base, bt_proxy_token = "REDACTED_FOR_WINDPROPUBLIC" if ingress == "bt-unauth" else "",
+                transient = Worker("PC-RX", None, base, bt_proxy_token="secret-tok" if ingress == "bt-unauth" else "",
                                    local_addresses=set(), lans=[], endpoint_id=b"RECV")
                 if ingress == "bt-header":
                     client.sendall(b"not a bridge header\n")
@@ -2202,7 +2202,7 @@ def self_test():
         def transfer_bt_tunnel(outcome, try_lan=False, bwu=None):
             events, errors, trace, requests = [], [], [], []
             mac = "AA:BB:CC:DD:EE:FF"
-            token = "REDACTED_FOR_WINDPROPUBLIC"
+            token = "fixture-token"
             candidate_sockets = set()
             current = threading.local()
             send_sequences, receive_sequences = {}, {}
@@ -2276,7 +2276,7 @@ def self_test():
                                 ap.bind(("127.0.0.1", 0))
                                 ap.listen(1)
                                 proxy_reply(conn, state="ready", credentials=dict(
-                                    ssid="DIRECT-AB-Fixture", password = "REDACTED_FOR_WINDPROPUBLIC", frequency=-1,
+                                    ssid="DIRECT-AB-Fixture", password="12345678", frequency=-1,
                                     candidates=[dict(address="127.0.0.1", port=ap.getsockname()[1])]))
                                 readable = select.select([conn, ap], [], [], 6)[0]
                                 assert readable, "listener not released"
@@ -2543,7 +2543,7 @@ def self_test():
                     s.bind(("127.0.0.1", 0))
                     s.settimeout(5)
                     s.listen(2)
-                token = "REDACTED_FOR_WINDPROPUBLIC"
+                token = "lan-bwu-tok"
                 receiver = Worker("PC-RX", None, target, hotspot_proxy=HotspotProxy(rx_hs.getsockname()[1], token),
                                   local_addresses=set(), lans=[], endpoint_id=b"RECV")
                 receiver.bound_lan = [("127.0.0.1", lan_srv.getsockname()[1] if lan_mode == "lan-upgrade" else dead_port)]
@@ -2767,7 +2767,7 @@ if __name__ == "__main__":
         bt_token = os.environ.pop("Windrop_QUICKSHARE_BT_TOKEN", "")
         proxy = HotspotProxy(a.hotspot_proxy, token) if a.hotspot_proxy and token else None
         Worker(a.name, a.address, Path(a.folder).resolve(), bt_proxy_port=a.bt_proxy,
-               bt_proxy_token = "REDACTED_FOR_WINDPROPUBLIC", hotspot_proxy=proxy).run()
+               bt_proxy_token=bt_token, hotspot_proxy=proxy).run()
 
 
 

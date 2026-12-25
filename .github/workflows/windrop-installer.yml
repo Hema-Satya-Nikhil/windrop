@@ -1,8 +1,15 @@
-
 name: Windrop Installer Build
 
 on:
+  push:
+    branches:
+      - master
   workflow_dispatch:
+  workflow_call:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -27,6 +34,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -93,8 +105,26 @@ jobs:
           }
 
       - name: Fetch pinned build dependencies
+        run: .\scripts\fetch-deps.ps1
+
+      - name: Verify pinned Devourer and patch regression tests
         run: |
-          .\scripts\fetch-deps.ps1
+          $devourer = '.\third_party\winawdl\upstream\devourer'
+          if (-not (Test-Path -LiteralPath "$devourer\.git")) {
+            throw "Devourer git checkout missing at $devourer"
+          }
+
+          $commit = (git -C $devourer rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not read Devourer HEAD."
+          }
+
+          Write-Host "Devourer commit: $commit"
+          if ($commit -ne '5392cec53545c352c12bdf42880c4941c844d592') {
+            throw "Expected Devourer 5392cec53545c352c12bdf42880c4941c844d592, got $commit"
+          }
+
+          python .\tests\patch_radio_c822_test.py
 
       - name: Build complete Windrop installer
         run: |
@@ -117,7 +147,7 @@ jobs:
             Stop-Transcript | Out-Null
           }
 
-      - name: Verify installer
+      - name: Verify installer and write checksum
         run: |
           $files = @(
             Get-ChildItem -LiteralPath .\build -Filter 'Windrop-*-setup.exe' -File
@@ -132,6 +162,8 @@ jobs:
           }
 
           $hash = Get-FileHash -LiteralPath $files[0].FullName -Algorithm SHA256
+          $checksumPath = Join-Path $files[0].DirectoryName 'Windrop-setup.exe.sha256'
+          "$($hash.Hash)  $($files[0].Name)" | Out-File -LiteralPath $checksumPath -Encoding ascii
 
           Write-Host "Installer: $($files[0].FullName)"
           Write-Host "Size: $($files[0].Length) bytes"
@@ -141,15 +173,19 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: windrop-installer
-          path: windrop/build/Windrop-*-setup.exe
+          path: |
+            windrop/build/Windrop-*-setup.exe
+            windrop/build/Windrop-setup.exe.sha256
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
 
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: windrop-build-log
-          path: windrop/build/windrop-installer-build.log
+          path: |
+            windrop/build/windrop-installer-build.log
+            windrop/rust/Cargo.lock
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 30

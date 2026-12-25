@@ -270,7 +270,7 @@ impl Desktop {
         let (mut login, input) = if new {
             session.take();
             let email = required(a, "email")?.trim().to_owned();
-            let password = "REDACTED_FOR_WINDPROPUBLIC"(a, "password")?;
+            let password = required(a, "password")?;
             let mut child = self
                 .helper("--json")?
                 .stdin(Stdio::piped())
@@ -553,7 +553,7 @@ impl Desktop {
                 {
                     return Err(L::t("aid.plusContactKeyNeeded"));
                 }
-                let password = "REDACTED_FOR_WINDPROPUBLIC"(a["password"].as_str().unwrap_or_default())
+                let password = clean_app_password(a["password"].as_str().unwrap_or_default())
                     .ok_or_else(|| L::t("aid.plusContactKeyInvalid"))?;
                 self.save_saved_app_password(password)?;
                 Ok(Value::Null)
