@@ -1,0 +1,9 @@
+﻿[package]
+name = "Windrop-flclash-shim"
+description = "Tiny zero-dependency GUI-subsystem trampoline for Windrop-flclash-link.exe that delegates to Windrop-engine.exe flclash-link without flashing a console window."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+

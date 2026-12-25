@@ -1,0 +1,16 @@
+﻿[package]
+name = "Windrop-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+Windrop-contracts.workspace = true
+Windrop-core.workspace = true
+Windrop-media.workspace = true
+Windrop-transfer.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+

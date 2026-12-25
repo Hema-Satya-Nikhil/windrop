@@ -1,0 +1,15 @@
+F:\windrop\windrop\app\Windrop.Core\obj\Release\net8.0-windows10.0.19041.0\Windrop.Core.csproj.AssemblyReference.cache
+F:\windrop\windrop\app\Windrop.Core\obj\Release\net8.0-windows10.0.19041.0\Windrop.Core.GeneratedMSBuildEditorConfig.editorconfig
+F:\windrop\windrop\app\Windrop.Core\obj\Release\net8.0-windows10.0.19041.0\Windrop.Core.AssemblyInfoInputs.cache
+F:\windrop\windrop\app\Windrop.Core\obj\Release\net8.0-windows10.0.19041.0\Windrop.Core.AssemblyInfo.cs
+F:\windrop\windrop\app\Windrop.Core\obj\Release\net8.0-windows10.0.19041.0\Windrop.Core.csproj.CoreCompileInputs.cache
+F:\windrop\windrop\app\Windrop.Core\bin\Release\net8.0-windows10.0.19041.0\Windrop.Core.deps.json
+F:\windrop\windrop\app\Windrop.Core\bin\Release\net8.0-windows10.0.19041.0\Windrop.Core.dll
+F:\windrop\windrop\app\Windrop.Core\bin\Release\net8.0-windows10.0.19041.0\Windrop.Core.pdb
+F:\windrop\windrop\app\Windrop.Core\bin\Release\net8.0-windows10.0.19041.0\Windrop.Contracts.dll
+F:\windrop\windrop\app\Windrop.Core\bin\Release\net8.0-windows10.0.19041.0\Windrop.Contracts.pdb
+F:\windrop\windrop\app\Windrop.Core\obj\Release\net8.0-windows10.0.19041.0\Windrop..C4B3FDE8.Up2Date
+F:\windrop\windrop\app\Windrop.Core\obj\Release\net8.0-windows10.0.19041.0\Windrop.Core.dll
+F:\windrop\windrop\app\Windrop.Core\obj\Release\net8.0-windows10.0.19041.0\refint\Windrop.Core.dll
+F:\windrop\windrop\app\Windrop.Core\obj\Release\net8.0-windows10.0.19041.0\Windrop.Core.pdb
+F:\windrop\windrop\app\Windrop.Core\obj\Release\net8.0-windows10.0.19041.0\ref\Windrop.Core.dll

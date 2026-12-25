@@ -1,0 +1,21 @@
+﻿[package]
+name = "Windrop-engine"
+description = "Unified GPL-2.0-only multi-call binary combining Windrop's Rust protocol workers, service, CLI, and Clash watcher."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+Windrop-airdrop = { path = "../Windrop-airdrop" }
+Windrop-cli = { path = "../Windrop-cli" }
+Windrop-core.workspace = true
+Windrop-flclash-link = { path = "../Windrop-flclash-link" }
+Windrop-localsend = { path = "../Windrop-localsend" }
+Windrop-mta = { path = "../Windrop-mta" }
+Windrop-mtav1 = { path = "../Windrop-mtav1" }
+Windrop-quickshare = { path = "../Windrop-quickshare" }
+Windrop-service = { path = "../Windrop-service" }
+Windrop-xiaomi = { path = "../Windrop-xiaomi" }
+
+

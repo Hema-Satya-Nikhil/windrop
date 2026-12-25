@@ -1,0 +1,34 @@
+﻿{
+  "schemaVersion": 1,
+  "id": "colourful",
+  "order": 5,
+  "kind": "accent",
+  "name": {
+    "zh": "å¤šå½©",
+    "en": "Colourful"
+  },
+  "description": {
+    "zh": "è·Ÿéš Windows å¼ºè°ƒè‰²ï¼Œä¸åŒä¼ è¾“çŠ¶æ€ä½¿ç”¨å„è‡ªçš„é¢œè‰²",
+    "en": "Windows accent with each transfer state in its own colour"
+  },
+  "author": "HEMA SATYA NIKHIL",
+  "version": "1.0.0",
+  "base": "fluent",
+  "mode": "auto",
+  "colourful": true,
+  "accent": {
+    "system": true
+  },
+  "swatch": {
+    "type": "linear",
+    "start": [0, 0],
+    "end": [1, 1],
+    "stops": [
+      { "color": "#0067C0", "offset": 0.0 },
+      { "color": "#0F7B0F", "offset": 0.35 },
+      { "color": "#FCE100", "offset": 0.65 },
+      { "color": "#C42B1C", "offset": 1.0 }
+    ]
+  }
+}
+

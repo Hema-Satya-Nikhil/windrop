@@ -1,0 +1,22 @@
+﻿{
+  "schemaVersion": 1,
+  "id": "",
+  "order": 10,
+  "kind": "accent",
+  "name": {
+    "zh": "è·Ÿéšç³»ç»Ÿ",
+    "en": "Same as Windows"
+  },
+  "description": {
+    "zh": "è·Ÿéš Windows æµ…è‰²/æ·±è‰²æ¨¡å¼ä¸Žç³»ç»Ÿå¼ºè°ƒè‰²",
+    "en": "Follows Windows light/dark mode and system accent colour"
+  },
+  "author": "HEMA SATYA NIKHIL",
+  "version": "1.0.0",
+  "base": "fluent",
+  "mode": "auto",
+  "accent": {
+    "system": true
+  }
+}
+

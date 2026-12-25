@@ -1,0 +1,14 @@
+﻿{
+  "api": 3,
+  "builtin": true,
+  "id": "org.Windrop.themes",
+  "module": "themes",
+  "name": "@store.item.themes",
+  "description": "@store.item.themes.hint",
+  "version": "1.0.0",
+  "kind": "ui",
+  "category": "ui",
+  "publisher": "Windrop project"
+}
+
+

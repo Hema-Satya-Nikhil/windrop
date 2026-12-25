@@ -1,0 +1,14 @@
+﻿{
+  "api": 3,
+  "builtin": true,
+  "id": "org.Windrop.finder",
+  "module": "finder",
+  "name": "@store.item.finder",
+  "description": "@store.item.finder.hint",
+  "version": "1.0.0",
+  "kind": "ui",
+  "category": "ui",
+  "publisher": "Windrop project"
+}
+
+

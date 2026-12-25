@@ -1,0 +1,40 @@
+﻿---
+from: .ironbee/procedures/adapter-review/SKILL.md
+paths:
+- iwxradio/**
+- mtkradio/**
+- mtradio/**
+- rtw89radio/**
+- radiocommon/**
+- driver/**
+- rust/crates/Windrop-service/src/card*.rs
+- rust/crates/Windrop-service/src/config.rs
+- rust/crates/Windrop-service/src/process_runner.rs
+- rust/crates/Windrop-service/src/radio_*.rs
+- rust/crates/Windrop-service/src/supervisor*.rs
+- rust/crates/Windrop-service/src/tap_mac.rs
+- rust/crates/Windrop-contracts/src/radio_manifest.rs
+- rust/crates/Windrop-core/src/firmware.rs
+- sdk/protocol/npp-radio-v1.schema.json
+- rust/crates/Windrop-gpui/src/hardware.rs
+- scripts/build-radio*.ps1
+- scripts/patch-radio-*.py
+- scripts/patches/*8821cu*.patch
+- scripts/driver-settings.ps1
+- scripts/take-card.ps1
+- app/service/Card*.cs
+- app/service/Radio/**
+- app/service/RadioLaunchDump.cs
+- installer/install.ps1
+- installer/report.ps1
+- installer/restore.ps1
+- docs/COMPATIBILITY*.md
+- docs/ADDING-A-CARD.md
+- docs/CARDS*.md
+- docs/AX201-SOF.md
+- docs/BE200.md
+- docs/MT79*.md
+- docs/RTL8922AE.md
+---
+
+
