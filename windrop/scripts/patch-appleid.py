@@ -835,7 +835,7 @@ path = pathlib.Path(sys.argv[1]) / 'crates' / 'appleid' / 'src' / 'aidc.rs'
 text = path.read_text(encoding='utf-8')
 AIDC_MARK = 'Windrop: distinguish AIDC transport failure from refusal'
 if AIDC_MARK not in text:
-    old = '/// ì´ AirDrop ì± í í°ì˜ Apple IDë¡œ ì°ëŠ aidc.apple.com.'
+    old = '/// 이 AirDrop 앱 토큰의 Apple ID로 쓰는 aidc.apple.com.'
     new = '''// Windrop: distinguish AIDC transport failure from refusal
 const AIDC_UNREACHABLE: &str = "cannot reach Apple's AirDrop certificate server";
 const AIDC_CONNECT_FAILED: &str = "connection failed";
