@@ -161,7 +161,7 @@ fn clean_device_name(raw: &str) -> String {
         .collect();
     if cleaned.ends_with('\t') {
         cleaned.pop();
-        cleaned.push('â€¦');
+        cleaned.push('…');
     }
     cleaned.replace('\t', " ").trim().to_owned()
 }
