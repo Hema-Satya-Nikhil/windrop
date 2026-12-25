@@ -603,7 +603,7 @@ fn current_user_sid() -> Option<String> {
         .then(|| format!("*{sid}"))
 }
 
-/// ì ì ì˜ì˜ status.json'''
+/// 신원 옆의 status.json: 모델, 그리고 인증서와 기록이 끝나는 때 (Unix 초). --refresh가 이것으로'''
     if text.count(old) != 1:
         sys.exit('aidc.rs: write_status moved; update patch-appleid.py')
     text = text.replace(old, new, 1)
