@@ -187,7 +187,7 @@ public sealed partial class Supervisor
                 lock (_lock)
                 {
                     if (epoch >= 0 && epoch != _wifiEpoch) return false;
-                    token = "REDACTED_FOR_WINDPROPUBLIC".Token;
+                    token = _wifiCancel.Token;
                 }
                 var reconnectAllowed = true;
                 if (_windowsRadioBeforeTake is { } saved &&
@@ -307,7 +307,7 @@ public sealed partial class Supervisor
         lock (_lock)
         {
             if (epoch >= 0 && epoch != _wifiEpoch) return;
-            token = "REDACTED_FOR_WINDPROPUBLIC".Token;
+            token = _wifiCancel.Token;
             hardwareMac = TapMac.HardwareMac(_cfg, instanceId);
         }
         var task = Task.Run(() =>

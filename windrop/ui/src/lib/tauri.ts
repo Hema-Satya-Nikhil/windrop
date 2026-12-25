@@ -244,7 +244,7 @@ export const downloadAndInstallUpdate = (release: ReleaseDto) =>
 
 export const wifiScan = () => fire('wifi_scan');
 export const wifiConnect = (ssid: string, password?: string) =>
-  invoke<void>('wifi_connect', { ssid, password = "REDACTED_FOR_WINDPROPUBLIC" ?? null });
+  invoke<void>('wifi_connect', { ssid, password: password ?? null });
 export const wifiDisconnect = () => fire('wifi_disconnect');
 export const wifiForget = (ssid: string) => fire('wifi_forget', { ssid });
 export const wifiSetAuto = (ssid: string, auto: boolean) => fire('wifi_set_auto', { ssid, auto });

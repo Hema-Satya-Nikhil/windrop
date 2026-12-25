@@ -67,7 +67,7 @@ public partial class AppleIdWindow : Window
         }
         if (_signIn is not null) return;
         var email = EmailBox.Text.Trim();
-        var password = "REDACTED_FOR_WINDPROPUBLIC";
+        var password = PasswordBox.Password;
         if (email.Length == 0 || password.Length == 0) { Say(L.T("aid.fill"), true); return; }
         using var request = new CancellationTokenSource();
         _signIn = request;
