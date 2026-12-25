@@ -127,7 +127,7 @@ impl TransferHistory {
         }
         let path = if path.chars().count() > 28 {
             let mut shortened: String = path.chars().take(28).collect();
-            shortened.push('â€¦');
+            shortened.push('…');
             shortened
         } else {
             path.to_string()
@@ -440,7 +440,7 @@ mod tests {
         let long = format!("https://example.com/{}", "a".repeat(40));
         assert_eq!(
             TransferHistory::short_url_label(&long),
-            format!("example.com/{}â€¦", "a".repeat(27))
+            format!("example.com/{}…", "a".repeat(27))
         );
     }
 
