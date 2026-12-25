@@ -14,8 +14,6 @@ jobs:
     steps:
       - name: Checkout Windrop
         uses: actions/checkout@v4
-        with:
-          path: windrop
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -101,22 +99,47 @@ jobs:
 
       - name: Build Windows installer
         run: |
-          $issPath = Join-Path $env:GITHUB_WORKSPACE 'windrop\installer\Windrop.iss'
-          if (-not (Test-Path $issPath)) {
-            Write-Error "Installer script not found at $issPath"
-            exit 1
-          }
-          Write-Host "Found installer script at $issPath"
+          & "$env:GITHUB_WORKSPACE\windrop\scripts\build-installer.ps1" -CiRust
         working-directory: windrop
 
-      - name: Upload diagnostic artifacts
+      - name: Verify installer output and calculate SHA256
+        run: |
+          $installer = Get-ChildItem "$env:GITHUB_WORKSPACE\windrop\build\Windrop-*-setup.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $installer) {
+            Write-Error "No Windrop-*-setup.exe found in build directory"
+            Get-ChildItem "$env:GITHUB_WORKSPACE\windrop\build\*" | Select-Object Name, Length
+            exit 1
+          }
+          Write-Host "Installer: $($installer.Name)"
+          Write-Host "Size: $($installer.Length) bytes"
+          if ($installer.Length -eq 0) {
+            Write-Error "Installer file is empty"
+            exit 1
+          }
+          Get-FileHash $installer.FullName -Algorithm SHA256
+          # Write summary for subsequent steps
+          $installer.FullName | Out-File "$env:GITHUB_WORKSPACE\installer-path.txt"
+          $installer.Length | Out-File "$env:GITHUB_WORKSPACE\installer-size.txt"
+
+      - name: Upload installer as artifact
         uses: actions/upload-artifact@v4
         with:
-          name: rtl8822ce-diagnostic
+          name: windrop-installer
+          path: |
+            ${{ github.workspace }}\windrop\build\Windrop-*-setup.exe
+          retention-days: 30
+
+      - name: Upload diagnostic artifacts (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtl8822ce-diagnostic-${{ github.run_attempt }}
           path: |
             windrop\third_party\winawdl\upstream\devourer\src\PcieTransportWin.cpp
             windrop\scripts\patch-radio-c822.py
             windrop\tests\patch_radio_c822_test.py
             windrop\build\rtlradio\**\*.exe
             windrop\build\rtlradio\**\*.log
-          retention-days: 1
+            windrop\installer-path.txt
+            windrop\installer-size.txt
+          retention-days: 30
