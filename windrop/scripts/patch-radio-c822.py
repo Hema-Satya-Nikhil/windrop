@@ -638,7 +638,7 @@ DIFF = r'''--- a/CMakeLists.txt
 
 +   * RTK_PCI_CTRL + 3 (little-endian: bits 24..31 of the 32-bit word at 0x300).
 
-+   * Clearing that byte disarms TRX DMA â€ what the register proxy replays when a
++   * Clearing that byte disarms TRX DMA — what the register proxy replays when a
 
 +   * client dies without tearing its rings down, so the chip cannot keep writing
 
@@ -802,7 +802,7 @@ DIFF = r'''--- a/CMakeLists.txt
 
 -   * read pointer to consume the slot (timeout_ms); the BCN queue returns after
 
--   * the kick â€ its completion signal is the caller-polled bcn-valid latch
+-   * the kick — its completion signal is the caller-polled bcn-valid latch
 
 -   * (same contract as the USB DLFW path). Returns bytes submitted or <0. */
 
@@ -820,7 +820,7 @@ DIFF = r'''--- a/CMakeLists.txt
 
 +   * turns "one doorbell + one read-pointer poll per frame" into "one of each
 
-+   * per TX_SLOTS frames" â€ the difference between ~2 MB/s and this link's
++   * per TX_SLOTS frames" — the difference between ~2 MB/s and this link's
 
 +   * actual rate. The BCN queue keeps the old contract (one slot, its
 
@@ -1034,7 +1034,7 @@ DIFF = r'''--- a/CMakeLists.txt
 
      _logger->error("PcieTransport: register proxy speaks version {}, this "
 
-                    "build needs {} â€ reinstall the driver",
+                    "build needs {} — reinstall the driver",
 
                     info.version, REGPROXY_VERSION);
 
@@ -1058,7 +1058,7 @@ DIFF = r'''--- a/CMakeLists.txt
 
 +   * bus before any DMA: a cleared Bus Master makes the DMA engine silently
 
-+   * never fetch a descriptor â€ DLFW then times out waiting for bcn-valid. */
++   * never fetch a descriptor — DLFW then times out waiting for bcn-valid. */
 
 +  REGPROXY_PCI_CMD pci_cmd{};
 
@@ -1212,7 +1212,7 @@ DIFF = r'''--- a/CMakeLists.txt
 
 +   * path inherits whatever ring addresses a previous process left in the MAC
 
-+   * and the rsvd-page firmware download writes its BDs into a stale IOVA â€
++   * and the rsvd-page firmware download writes its BDs into a stale IOVA —
 
 +   * measured: DLFW "bcn valid" never latched with desa=0x16400000 while the
 
@@ -1230,7 +1230,7 @@ DIFF = r'''--- a/CMakeLists.txt
 
    timer.stage("pre_init_system_cfg");
 
-   power_on();                 /* mac_power_switch(on) â€ card_en_flow */
+   power_on();                 /* mac_power_switch(on) — card_en_flow */
 
 @@ -137,6 +148,22 @@
 
@@ -1244,7 +1244,7 @@ DIFF = r'''--- a/CMakeLists.txt
 
 +   * and nothing releases it. rtw88 clears it in rtw_pci_start(), which runs
 
-+   * after the firmware download and before any queue is used â€ releasing it
++   * after the firmware download and before any queue is used — releasing it
 
 +   * earlier is pointless because the FWDL path re-asserts it. Measured on the
 
@@ -1290,7 +1290,7 @@ DIFF = r'''--- a/CMakeLists.txt
 
 +   * bit0). With it on the 8822C OTP answers every read with 0xff, the header
 
-+   * walk stops at the first byte, and the whole map stays unprogrammed â€ which
++   * walk stops at the first byte, and the whole map stays unprogrammed — which
 
 +   * is exactly what an all-0xff MAC looks like. */
 
@@ -1404,7 +1404,7 @@ DIFF = r'''--- a/CMakeLists.txt
 
 + * first 0x0005 write must also clear bit7 (not just 3/4). The USB-only
 
-+ * 0x004A and 0xFF1A writes are omitted â€ 0xFF1A does not exist on this bus. */
++ * 0x004A and 0xFF1A writes are omitted — 0xFF1A does not exist on this bus. */
 
 +const PwrCfg kPwrOn8822cPcie[] = {
 
@@ -1586,7 +1586,7 @@ DIFF = r'''--- a/CMakeLists.txt
 
  private:
 
-   void power_off();           /* card-disable PWR_SEQ â€ reset from active state */
+   void power_off();           /* card-disable PWR_SEQ — reset from active state */
 
    void power_on();            /* card-enable PWR_SEQ */
 
@@ -1600,7 +1600,7 @@ DIFF = r'''--- a/CMakeLists.txt
 
 -  /* EFUSE MAC (see perm_mac). Logical 0x157 sits past _efuse_cache, so the
 
--   * 8822E capture decodes into a larger local buffer and copies both out â€
+-   * 8822E capture decodes into a larger local buffer and copies both out —
 
 -   * one OTP walk, and _efuse_cache keeps its size so the health probe's
 
@@ -1616,7 +1616,7 @@ DIFF = r'''--- a/CMakeLists.txt
 
 +   * sits past _efuse_cache, so the 8822E capture decodes into a larger local
 
-+   * buffer and copies both out â€ one OTP walk, and _efuse_cache keeps its size
++   * buffer and copies both out — one OTP walk, and _efuse_cache keeps its size
 
 +   * so the health probe's compare surface is unchanged. */
 
@@ -1658,13 +1658,13 @@ DIFF = r'''--- a/CMakeLists.txt
 
 +   * doorbell is accepted but the page never latches, so the bcn-valid poll
 
-+   * times out â€ the symptom seen on the first PCIe DLFW attempt. */
++   * times out — the symptom seen on the first PCIe DLFW attempt. */
 
 +  const uint8_t bcn_ctrl = r8(0x0550);
 
 +  w8(0x0550, static_cast<uint8_t>((bcn_ctrl & ~(1u << 3)) | (1u << 4)));
 
-   /* Clear BIT_EN_BCNQ_DL during the download â€ but rtw88 does this ONLY for PCIe
+   /* Clear BIT_EN_BCNQ_DL during the download — but rtw88 does this ONLY for PCIe
 
     * (rtw_fw_write_data_rsvd_page). On USB it leaves it set; clearing it here means
 
@@ -1748,7 +1748,7 @@ DIFF = r'''--- a/CMakeLists.txt
 
 @@ -425,6 +425,17 @@
 
-  * governs how the chip DMAs RX into the bulk-IN endpoint â€ without it the host's
+  * governs how the chip DMAs RX into the bulk-IN endpoint — without it the host's
 
   * bulk-IN reads time out (no frames delivered). */
 
@@ -1758,9 +1758,9 @@ DIFF = r'''--- a/CMakeLists.txt
 
 +   * only in the USB branch of halmac_init_interface_cfg (PCIe uses
 
-+   * init_pcie_cfg_88xx). Everything below is USB semantics â€ REG_RXDMA_MODE
++   * init_pcie_cfg_88xx). Everything below is USB semantics — REG_RXDMA_MODE
 
-+   * program the bulk-IN transfer size, RX aggregation into bulk-IN URBs â€ and
++   * program the bulk-IN transfer size, RX aggregation into bulk-IN URBs — and
 
 +   * writing it on PCIe would tell the RX-DMA engine to aggregate into an
 
