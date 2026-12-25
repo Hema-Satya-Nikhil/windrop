@@ -134,6 +134,12 @@ export function airDropMarkSvg(colorCss = 'currentColor', size = 20): string {
   return wrap(inner, size, '0 0 20 20', 'nd-airdrop-mark');
 }
 
+/** The cat mark (app/assets/windrop-mark.svg) on its 32 x 32 grid. Alias for
+ * windropMarkSvg so callers can use either name. */
+export function catMarkSvg(size = 32): string {
+  return windropMarkSvg(size);
+}
+
 /** The Windrop mark (app/assets/windrop-mark.svg) on its 32 x 32 grid. */
 export function windropMarkSvg(size = 32): string {
   const inner =
