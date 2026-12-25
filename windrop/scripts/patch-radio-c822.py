@@ -1894,7 +1894,27 @@ def parse(diff):
 
     out, i = [], 0
 
-    lines = [l for l in diff.split(NL) if l != '']
+    # DIFF is stored readably with one empty separator line between each
+    # logical patch line. A blank context line therefore appears as a run of
+    # three empty physical lines (separator + context + separator). Preserve
+    # those lines; dropping them shortens hunks and shifts exact source matching.
+    physical = diff.split(NL)
+    lines = []
+    j = 0
+    while j < len(physical):
+        if physical[j] != '':
+            lines.append(physical[j])
+            j += 1
+            continue
+        end = j
+        while end < len(physical) and physical[end] == '':
+            end += 1
+        run = end - j
+        if end < len(physical) and run > 1:
+            if run % 2 == 0:
+                sys.exit('patch-radio-c822.py: malformed blank-line encoding in DIFF')
+            lines.extend([' '] * ((run - 1) // 2))
+        j = end
 
     while i < len(lines):
 
