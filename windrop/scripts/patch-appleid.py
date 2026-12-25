@@ -262,7 +262,7 @@ pub fn client_info() -> &'static str {
     let status = res.status();
     let bytes = res.bytes().await.map_err(|e| Fault::Unreachable(e.to_string()))?;
     let Ok(Value::Dictionary(mut reply)) = plist::from_bytes::<Value>(&bytes) else {
-        // plist ëŒ€ì  ì˜¤ë¥˜ íŽ˜ì´ì§€: GrandSlamì´ ë°ì¨(503) ê°™ì€ ê²ƒ.
+        // plist 대신 오류 페이지: GrandSlam이 바쁨(503) 같은 것.
         return Err(Fault::Busy(status.as_u16()));
     };'''
     new_call = '''async fn call(request: Dictionary) -> Result<Dictionary, Fault> {
