@@ -1293,12 +1293,12 @@ mod tests {
         let url = "https://example.org/a(b)";
         let link = PlistValue::String(url.into());
         assert_eq!(classify(vec![link.clone(), link.clone()]), (vec![url.to_string()], None));
-        assert_eq!(classify(vec![PlistValue::String("æ é¢˜".into()), link]),
-            (vec![], Some(format!("æ é¢˜\n{url}"))));
+        assert_eq!(classify(vec![PlistValue::String("标题".into()), link]),
+            (vec![], Some(format!("标题\n{url}"))));
         let mut dict = plist::Dictionary::new();
         dict.insert("type".into(), PlistValue::String("public.text".into()));
-        dict.insert("value".into(), PlistValue::String(format!("{url} è¯´æ˜Ž")));
-        assert_eq!(classify(vec![PlistValue::Dictionary(dict)]), (vec![], Some(format!("{url} è¯´æ˜Ž"))));
+        dict.insert("value".into(), PlistValue::String(format!("{url} 说明")));
+        assert_eq!(classify(vec![PlistValue::Dictionary(dict)]), (vec![], Some(format!("{url} 说明"))));
     }
 
     #[tokio::test]
@@ -1379,7 +1379,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("nd-items-{}", rand::random::<u64>()));
         std::fs::create_dir(&dir).unwrap();
         inc.settings.lock().unwrap().dest = dir.clone();
-        let original = "  æ é¢˜\r\nhttps://example.com/a\r\nåŽè®°  ";
+        let original = "  标题\r\nhttps://example.com/a\r\n后记  ";
         for _ in 0..2 {
             let (_client, server) = tokio::io::duplex(65536);
             let (_tx, mut rx) = watch::channel(false);

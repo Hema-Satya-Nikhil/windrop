@@ -134,7 +134,7 @@ pub fn query(qs: &[(String, u16)]) -> Vec<u8> {
     build_query(qs, CLASS_IN)
 }
 
-/// RFC 6762 Â§5.4 unicast-response query (QU bit set). Apple AWDL responders
+/// RFC 6762 §5.4 unicast-response query (QU bit set). Apple AWDL responders
 /// answer QU queries with direct unicast replies while suppressing multicast
 /// replies to QM-only queries.
 pub fn query_qu(qs: &[(String, u16)]) -> Vec<u8> {
@@ -353,7 +353,7 @@ pub fn open_socket_on(index: u32, address: Option<Ipv6Addr>) -> std::io::Result<
     UdpSocket::from_std(s.into())
 }
 
-/// Private ephemeral-port IPv6 UDP socket for RFC 6762 Â§6.7 unicast replies,
+/// Private ephemeral-port IPv6 UDP socket for RFC 6762 §6.7 unicast replies,
 /// avoiding SO_REUSEPORT/SO_REUSEADDR hashing collisions with other UDP/5353 sockets.
 pub fn open_ephemeral_socket(index: u32) -> std::io::Result<UdpSocket> {
     open_ephemeral_socket_on(index, None)
@@ -1044,7 +1044,7 @@ mod tests {
         let resp = svc.response(true);
         assert!(is_response(&resp));
 
-        // Build an RFC 6762 Â§6.7 legacy unicast response containing qdcount=1.
+        // Build an RFC 6762 §6.7 legacy unicast response containing qdcount=1.
         let mut legacy = Vec::new();
         legacy.extend_from_slice(&[0, 0]);
         legacy.extend_from_slice(&RESPONSE_FLAGS.to_be_bytes());
