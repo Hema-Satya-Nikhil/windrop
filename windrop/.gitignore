@@ -15,7 +15,6 @@
 
 # Build artifacts (Rust)
 /rust/target/
-/rust/Cargo.lock
 
 # Installer outputs
 /build/
