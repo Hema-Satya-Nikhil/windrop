@@ -1,308 +1,133 @@
 #!/usr/bin/env python3
-"""
-Windrop RTL8822CE Patch Automated Tests.
+"""Regression tests for Windrop's RTL8822CE patch.
 
-Tests covering:
-1. Original supported source
-2. Already-patched source
-3. Repeated patch execution
-4. Incompatible source version
-5. Missing target code
-6. UTF-8 and line-ending variations
-7. All three modifications verified
+The patcher expects a winawdl root containing:
+  upstream/devourer/
+  radio/CMakeLists.txt
+
+These tests use isolated temporary copies and fail (rather than silently skip)
+when the pinned dependency checkout is missing.
 """
 
-import sys
+from __future__ import annotations
+
 import os
 import pathlib
-import subprocess
-import hashlib
-import tempfile
 import shutil
+import subprocess
+import sys
+import tempfile
 
-sys.path.insert(0, os.path.dirname(__file__))
-
-PATCH_SCRIPT = os.path.join(os.path.dirname(__file__), '..', 'scripts', 'patch-radio-c822.py')
-SOURCE_DIR = os.path.join(os.path.dirname(__file__), '..', 'third_party', 'winawdl', 'upstream', 'devourer')
-
-
-def get_test_dir():
-    """Get a temporary directory for tests."""
-    return tempfile.mkdtemp(prefix='windrop_test_')
-
-
-def copy_source(test_dir, source_dir):
-    """Copy the devourer source to the test directory."""
-    test_dev = pathlib.Path(test_dir) / 'devourer'
-    if pathlib.Path(source_dir).exists():
-        shutil.copytree(source_dir, test_dev)
-    return test_dev
+SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
+REPO_DIR = SCRIPT_DIR.parent
+PATCH_SCRIPT = REPO_DIR / "scripts" / "patch-radio-c822.py"
+SOURCE_DIR = REPO_DIR / "third_party" / "winawdl" / "upstream" / "devourer"
+RADIO_CMAKE = REPO_DIR / "third_party" / "winawdl" / "radio" / "CMakeLists.txt"
 
 
-def run_patch(patch_script, winawdl_dir):
-    """Run the patch script and return (returncode, stdout, stderr)."""
-    result = subprocess.run(
-        [sys.executable, patch_script, str(winawdl_dir)],
+def make_fixture(source_dir: pathlib.Path, line_ending: str | None = None) -> pathlib.Path:
+    """Create a disposable winawdl tree at the exact paths used by the patcher."""
+    if not source_dir.is_dir():
+        raise FileNotFoundError(f"Pinned Devourer source is missing: {source_dir}")
+    if not RADIO_CMAKE.is_file():
+        raise FileNotFoundError(f"winawdl radio CMakeLists.txt is missing: {RADIO_CMAKE}")
+    temp_root = pathlib.Path(tempfile.mkdtemp(prefix="windrop_rtl8822ce_"))
+    winawdl = temp_root / "winawdl"
+    devourer = winawdl / "upstream" / "devourer"
+    devourer.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(source_dir, devourer, ignore=shutil.ignore_patterns(".git"))
+    (winawdl / "radio").mkdir(parents=True)
+    shutil.copy2(RADIO_CMAKE, winawdl / "radio" / "CMakeLists.txt")
+
+    if line_ending is not None:
+        transport = devourer / "src" / "PcieTransportWin.cpp"
+        raw = transport.read_bytes()
+        normalized = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        transport.write_bytes(normalized.replace(b"\n", line_ending.encode("ascii")))
+    return winawdl
+
+
+def run_patch(winawdl: pathlib.Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(PATCH_SCRIPT), str(winawdl)],
+        cwd=REPO_DIR,
         capture_output=True,
         text=True,
-        cwd=os.path.dirname(patch_script)
+        encoding="utf-8",
+        errors="replace",
+        check=False,
     )
-    return result.returncode, result.stdout, result.stderr
 
 
-def read_file_lines(path):
-    """Read a file and return (lines, eol)."""
-    with open(path, 'rb') as f:
-        raw = f.read()
-    if raw.endswith(b'\r\n'):
-        eol = '\r\n'
-        text = raw.decode('utf-8-sig').rstrip('\r\n')
-    else:
-        eol = '\n'
-        text = raw.decode('utf-8').rstrip('\n')
-    lines = text.split(eol)
-    while lines and lines[-1] == '':
-        lines.pop()
-    return lines, eol
-
-
-def write_file(path, lines, eol):
-    """Write lines to file."""
-    with open(path, 'wb') as f:
-        if eol == '\r\n':
-            f.write(('\r\n'.join(lines) + '\r\n').encode('utf-8'))
-        else:
-            f.write(('\n'.join(lines) + '\n').encode('utf-8'))
-
-
-def test_already_patched_source():
-    """Test 1: Already-patched source should be detected."""
-    print("Test 1: Already-patched source detection")
-    test_dir = get_test_dir()
+def test_patch_applies_cleanly() -> None:
+    winawdl = make_fixture(SOURCE_DIR)
     try:
-        source_dir = SOURCE_DIR
-        if not os.path.exists(source_dir):
-            print(f"  SKIP: Source not found at {source_dir}")
-            return True
-        
-        winawdl_dir = pathlib.Path(test_dir) / 'winawdl'
-        winawdl_dir.mkdir(parents=True)
-        
-        dev_dir = copy_source(test_dir, source_dir)
-        
-        # Apply the patch once
-        patch_script = PATCH_SCRIPT
-        if not os.path.exists(patch_script):
-            print(f"  SKIP: Patch script not found at {patch_script}")
-            return True
-        
-        rc, stdout, stderr = run_patch(patch_script, winawdl_dir)
-        
-        # Run again - should detect already applied
-        rc2, stdout2, stderr2 = run_patch(patch_script, winawdl_dir)
-        
-        if rc2 == 0 and 'already applied' in stdout2.lower():
-            print("  PASS: Already-patched source detected on second run")
-            return True
-        else:
-            print(f"  FAIL: Second run returned rc={rc2}, stdout={stdout2[:200]}")
-            return False
+        result = run_patch(winawdl)
+        assert result.returncode == 0, result.stdout + "\n" + result.stderr
+        transport = (winawdl / "upstream/devourer/src/PcieTransportWin.cpp").read_text(encoding="utf-8")
+        assert "info.version != REGPROXY_VERSION && info.version != 4u" in transport
+        assert "REGPROXY_PCI_CMD pci_cmd{}" in transport
+        assert "const bool single_run = _os->head.empty()" in transport
+        cmake = (winawdl / "radio/CMakeLists.txt").read_text(encoding="utf-8")
+        assert 'set(DEVOURER_JAGUAR3_8822C ON CACHE BOOL "" FORCE)' in cmake
     finally:
-        shutil.rmtree(test_dir, ignore_errors=True)
+        shutil.rmtree(winawdl.parent, ignore_errors=True)
 
 
-def test_patch_applies_cleanly():
-    """Test 2: Patch should apply cleanly to the source."""
-    print("Test 2: Patch applies cleanly")
-    test_dir = get_test_dir()
+def test_patch_is_idempotent() -> None:
+    winawdl = make_fixture(SOURCE_DIR)
     try:
-        source_dir = SOURCE_DIR
-        if not os.path.exists(source_dir):
-            print(f"  SKIP: Source not found")
-            return True
-        
-        winawdl_dir = pathlib.Path(test_dir) / 'winawdl'
-        winawdl_dir.mkdir(parents=True)
-        
-        dev_dir = copy_source(test_dir, source_dir)
-        patch_script = PATCH_SCRIPT
-        
-        rc, stdout, stderr = run_patch(patch_script, winawdl_dir)
-        
-        if rc == 0:
-            print(f"  PASS: Patch applied successfully (rc=0)")
-            print(f"  Output: {stdout[:200]}")
-            return True
-        else:
-            print(f"  FAIL: Patch failed (rc={rc})")
-            print(f"  Stderr: {stderr[:500]}")
-            return False
+        first = run_patch(winawdl)
+        assert first.returncode == 0, first.stdout + "\n" + first.stderr
+        second = run_patch(winawdl)
+        assert second.returncode == 0, second.stdout + "\n" + second.stderr
+        assert "already applied" in second.stdout.lower()
     finally:
-        shutil.rmtree(test_dir, ignore_errors=True)
+        shutil.rmtree(winawdl.parent, ignore_errors=True)
 
 
-def test_patch_idempotent():
-    """Test 3: Patch should be idempotent - running twice should work."""
-    print("Test 3: Patch idempotency")
-    test_dir = get_test_dir()
+def test_patch_supports_lf_and_crlf() -> None:
+    for eol in ("\n", "\r\n"):
+        winawdl = make_fixture(SOURCE_DIR, eol)
+        try:
+            result = run_patch(winawdl)
+            assert result.returncode == 0, (
+                f"line ending {eol!r}:\n{result.stdout}\n{result.stderr}"
+            )
+        finally:
+            shutil.rmtree(winawdl.parent, ignore_errors=True)
+
+
+def test_incompatible_source_fails_without_partial_success() -> None:
+    winawdl = make_fixture(SOURCE_DIR)
     try:
-        source_dir = SOURCE_DIR
-        if not os.path.exists(source_dir):
-            print(f"  SKIP: Source not found")
-            return True
-        
-        winawdl_dir = pathlib.Path(test_dir) / 'winawdl'
-        winawdl_dir.mkdir(parents=True)
-        
-        dev_dir = copy_source(test_dir, source_dir)
-        patch_script = PATCH_SCRIPT
-        
-        # First run
-        rc1, stdout1, stderr1 = run_patch(patch_script, winawdl_dir)
-        if rc1 != 0:
-            print(f"  FAIL: First run failed (rc={rc1})")
-            return False
-        
-        # Second run
-        rc2, stdout2, stderr2 = run_patch(patch_script, winawdl_dir)
-        if rc2 == 0 and 'already applied' in stdout2.lower():
-            print("  PASS: Second run detected already-patched source")
-            return True
-        else:
-            print(f"  FAIL: Second run rc={rc2}, output={stdout2[:200]}")
-            return False
+        target = winawdl / "upstream/devourer/src/PcieTransportWin.cpp"
+        target.write_text("// deliberately incompatible source\n", encoding="utf-8")
+        result = run_patch(winawdl)
+        assert result.returncode != 0, "patch unexpectedly accepted incompatible source"
+        assert "no longer matches" in (result.stdout + result.stderr).lower()
     finally:
-        shutil.rmtree(test_dir, ignore_errors=True)
+        shutil.rmtree(winawdl.parent, ignore_errors=True)
 
 
-def test_utf8_line_endings():
-    """Test 7: UTF-8 and line-ending variations."""
-    print("Test 7: UTF-8 and line-ending variations")
-    test_dir = get_test_dir()
-    try:
-        source_dir = SOURCE_DIR
-        if not os.path.exists(source_dir):
-            print(f"  SKIP: Source not found")
-            return True
-        
-        winawdl_dir = pathlib.Path(test_dir) / 'winawdl'
-        winawdl_dir.mkdir(parents=True)
-        
-        dev_dir = copy_source(test_dir, source_dir)
-        patch_script = PATCH_SCRIPT
-        
-        # Read original file and test with different line endings
-        transport_path = dev_dir / 'src' / 'PcieTransportWin.cpp'
-        lines, eol = read_file_lines(transport_path)
-        
-        # Test with LF endings
-        lines_lf = [line.replace('\r\n', '\n') for line in lines]
-        # Test with CRLF endings
-        lines_crlf = lines  # Already have CRLF from read_file
-        
-        # Write with LF
-        write_file(transport_path, lines_lf, '\n')
-        rc_lf, _, _ = run_patch(patch_script, winawdl_dir)
-        
-        # Write with CRLF
-        write_file(transport_path, lines_crlf, '\r\n')
-        rc_crlf, _, _ = run_patch(patch_script, winawdl_dir)
-        
-        # Restore original
-        write_file(transport_path, lines, eol)
-        
-        if rc_lf == 0 and rc_crlf == 0:
-            print("  PASS: Both LF and CRLF line endings handled")
-            return True
-        else:
-            print(f"  FAIL: LF rc={rc_lf}, CRLF rc={rc_crlf}")
-            return False
-    finally:
-        shutil.rmtree(test_dir, ignore_errors=True)
-
-
-def test_all_modifications_present():
-    """Test 8: Verify all three modifications are in the patched source."""
-    print("Test 8: All three modifications present in patched source")
-    test_dir = get_test_dir()
-    try:
-        source_dir = SOURCE_DIR
-        if not os.path.exists(source_dir):
-            print(f"  SKIP: Source not found")
-            return True
-        
-        winawdl_dir = pathlib.Path(test_dir) / 'winawdl'
-        winawdl_dir.mkdir(parents=True)
-        
-        dev_dir = copy_source(test_dir, source_dir)
-        patch_script = PATCH_SCRIPT
-        
-        # Apply the patch
-        rc, stdout, stderr = run_patch(patch_script, winawdl_dir)
-        if rc != 0:
-            print(f"  FAIL: Patch failed (rc={rc})")
-            return False
-        
-        # Read the patched file
-        transport_path = dev_dir / 'src' / 'PcieTransportWin.cpp'
-        with open(transport_path, 'r', encoding='utf-8') as f:
-            content = f.read()
-        
-        # Check all three modifications
-        checks = {
-            'REGPROXY_VERSION accepts 4u': 'info.version != REGPROXY_VERSION && info.version != 4u' in content,
-            'PCI_CMD probe section': 'REGPROXY_PCI_CMD pci_cmd{}' in content,
-            'chunk_bytes single-run': 'const bool single_run = _os->head.empty()' in content,
-        }
-        
-        all_pass = True
-        for name, result in checks.items():
-            status = 'PASS' if result else 'FAIL'
-            print(f"  {status}: {name}")
-            if not result:
-                all_pass = False
-        
-        if all_pass:
-            print("  PASS: All three modifications present")
-        return all_pass
-    finally:
-        shutil.rmtree(test_dir, ignore_errors=True)
-
-
-def main():
-    print("=" * 60)
-    print("Windrop RTL8822CE Patch Automated Tests")
-    print("=" * 60)
-    print()
-    
-    results = []
-    
-    results.append(("Test 1: Already-patched source", test_already_patched_source()))
-    results.append(("Test 2: Patch applies cleanly", test_patch_applies_cleanly()))
-    results.append(("Test 3: Patch idempotent", test_patch_idempotent()))
-    results.append(("Test 7: UTF-8/line-endings", test_utf8_line_endings()))
-    results.append(("Test 8: All modifications present", test_all_modifications_present()))
-    
-    print()
-    print("=" * 60)
-    print("Test Results:")
-    print("=" * 60)
-    
-    passed = 0
+def main() -> int:
+    tests = [
+        test_patch_applies_cleanly,
+        test_patch_is_idempotent,
+        test_patch_supports_lf_and_crlf,
+        test_incompatible_source_fails_without_partial_success,
+    ]
     failed = 0
-    for name, result in results:
-        status = "PASS" if result else "FAIL"
-        print(f"  {status}: {name}")
-        if result:
-            passed += 1
-        else:
+    for test in tests:
+        try:
+            test()
+            print(f"PASS: {test.__name__}")
+        except Exception as exc:  # emit a useful CI failure and continue other cases
             failed += 1
-    
-    print()
-    print(f"Total: {passed} passed, {failed} failed")
-    
-    return 0 if failed == 0 else 1
+            print(f"FAIL: {test.__name__}: {exc}", file=sys.stderr)
+    print(f"\nResult: {len(tests) - failed} passed, {failed} failed")
+    return 1 if failed else 0
 
 
-if __name__ == '__main__':
-    sys.exit(main())
+if __name__ == "__main__":
+    raise SystemExit(main())
