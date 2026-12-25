@@ -99,7 +99,7 @@ jobs:
 
       - name: Build Windows installer
         run: |
-          & "$env:GITHUB_WORKSPACE\windrop\scripts\build-installer.ps1" -CiRust
+          & "$env:GITHUB_WORKSPACE\windrop\scripts\build-installer.ps1"
         working-directory: windrop
 
       - name: Verify installer output and calculate SHA256
@@ -117,7 +117,6 @@ jobs:
             exit 1
           }
           Get-FileHash $installer.FullName -Algorithm SHA256
-          # Write summary for subsequent steps
           $installer.FullName | Out-File "$env:GITHUB_WORKSPACE\installer-path.txt"
           $installer.Length | Out-File "$env:GITHUB_WORKSPACE\installer-size.txt"
 
@@ -125,8 +124,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: windrop-installer
-          path: |
-            ${{ github.workspace }}\windrop\build\Windrop-*-setup.exe
+          path: ${{ github.workspace }}\windrop\build\Windrop-*-setup.exe
           retention-days: 30
 
       - name: Upload diagnostic artifacts (always)
