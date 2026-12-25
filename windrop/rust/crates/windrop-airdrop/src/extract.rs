@@ -459,7 +459,7 @@ mod tests {
         let stored = x.finish().unwrap();
         assert_eq!(payload, stored.iter().map(|s| std::fs::metadata(dir.join(&s.name)).unwrap().len()).sum::<u64>());
         let names: Vec<_> = stored.iter().map(|s| s.name.as_str()).collect();
-        assert_eq!(names, ["empty", "ä¸­æ Ã©.txt", "link", "a.txt", "b.txt"]);
+        assert_eq!(names, ["empty", "中文 é.txt", "link", "a.txt", "b.txt"]);
         assert_eq!(stored[3].mtime, Some(1_735_787_045.0));
         assert_eq!(std::fs::read(dir.join("a.txt")).unwrap(), b"hello");
 
