@@ -1,4 +1,4 @@
-﻿# Publishes a release when a v* tag is pushed: builds and signs the installer
+# Publishes a release when a v* tag is pushed: builds and signs the installer
 # through windrop-installer.yml, then creates the GitHub release with the installer and the
 # tag's windrop/CHANGELOG.md section as its text. GitHub publishes each asset's SHA-256
 # digest, which the client's updater checks.
