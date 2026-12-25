@@ -1,0 +1,11 @@
+F:\windrop\windrop\app\Windrop.Contracts\bin\Release\net8.0-windows\Windrop.Contracts.deps.json
+F:\windrop\windrop\app\Windrop.Contracts\bin\Release\net8.0-windows\Windrop.Contracts.dll
+F:\windrop\windrop\app\Windrop.Contracts\bin\Release\net8.0-windows\Windrop.Contracts.pdb
+F:\windrop\windrop\app\Windrop.Contracts\obj\Release\net8.0-windows\Windrop.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+F:\windrop\windrop\app\Windrop.Contracts\obj\Release\net8.0-windows\Windrop.Contracts.AssemblyInfoInputs.cache
+F:\windrop\windrop\app\Windrop.Contracts\obj\Release\net8.0-windows\Windrop.Contracts.AssemblyInfo.cs
+F:\windrop\windrop\app\Windrop.Contracts\obj\Release\net8.0-windows\Windrop.Contracts.csproj.CoreCompileInputs.cache
+F:\windrop\windrop\app\Windrop.Contracts\obj\Release\net8.0-windows\Windrop.Contracts.dll
+F:\windrop\windrop\app\Windrop.Contracts\obj\Release\net8.0-windows\refint\Windrop.Contracts.dll
+F:\windrop\windrop\app\Windrop.Contracts\obj\Release\net8.0-windows\Windrop.Contracts.pdb
+F:\windrop\windrop\app\Windrop.Contracts\obj\Release\net8.0-windows\ref\Windrop.Contracts.dll

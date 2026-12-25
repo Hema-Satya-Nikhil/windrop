@@ -1,0 +1,125 @@
+{
+  "target": "https://naprocs.in/",
+  "probed_at": "2026-12-25T12:49:09.458684+00:00",
+  "paths": {
+    "/.env": {
+      "url": "https://naprocs.in/.env",
+      "status_code": 404,
+      "error": null,
+      "body_length": 17251,
+      "title_snippet": "404: This page could not be found."
+    },
+    "/.env.local": {
+      "url": "https://naprocs.in/.env.local",
+      "status_code": 404,
+      "error": null,
+      "body_length": 17257,
+      "title_snippet": "404: This page could not be found."
+    },
+    "/.env.production": {
+      "url": "https://naprocs.in/.env.production",
+      "status_code": 404,
+      "error": null,
+      "body_length": 17262,
+      "title_snippet": "404: This page could not be found."
+    },
+    "/.git/config": {
+      "url": "https://naprocs.in/.git/config",
+      "status_code": 404,
+      "error": null,
+      "body_length": 17262,
+      "title_snippet": "404: This page could not be found."
+    },
+    "/.well-known/security.txt": {
+      "url": "https://naprocs.in/.well-known/security.txt",
+      "status_code": 404,
+      "error": null,
+      "body_length": 17275,
+      "title_snippet": "404: This page could not be found."
+    },
+    "/api": {
+      "url": "https://naprocs.in/api",
+      "status_code": 404,
+      "error": null,
+      "body_length": 17250,
+      "title_snippet": "404: This page could not be found."
+    },
+    "/admin": {
+      "url": "https://naprocs.in/admin",
+      "status_code": 200,
+      "error": null,
+      "body_length": 128864,
+      "title_snippet": "Naprocs Technologies — AI Systems, SaaS Platforms & Automation"
+    },
+    "/admin/": {
+      "url": "https://naprocs.in/admin/",
+      "status_code": 200,
+      "error": null,
+      "body_length": 128864,
+      "title_snippet": "Naprocs Technologies — AI Systems, SaaS Platforms & Automation"
+    },
+    "/gate/": {
+      "url": "https://naprocs.in/gate/",
+      "status_code": 404,
+      "error": null,
+      "body_length": 15678,
+      "title_snippet": "404: This page could not be found."
+    },
+    "/maintenance": {
+      "url": "https://naprocs.in/maintenance",
+      "status_code": 200,
+      "error": null,
+      "body_length": 18236,
+      "title_snippet": "Scheduled Maintenance · Naprocs Technologies"
+    },
+    "/backup.sql": {
+      "url": "https://naprocs.in/backup.sql",
+      "status_code": 404,
+      "error": null,
+      "body_length": 17257,
+      "title_snippet": "404: This page could not be found."
+    },
+    "/database.sql": {
+      "url": "https://naprocs.in/database.sql",
+      "status_code": 404,
+      "error": null,
+      "body_length": 17259,
+      "title_snippet": "404: This page could not be found."
+    },
+    "/config.json": {
+      "url": "https://naprocs.in/config.json",
+      "status_code": 404,
+      "error": null,
+      "body_length": 17258,
+      "title_snippet": "404: This page could not be found."
+    },
+    "/phpmyadmin": {
+      "url": "https://naprocs.in/phpmyadmin",
+      "status_code": 404,
+      "error": null,
+      "body_length": 17257,
+      "title_snippet": "404: This page could not be found."
+    },
+    "/wp-config.php": {
+      "url": "https://naprocs.in/wp-config.php",
+      "status_code": 403,
+      "error": null,
+      "body_length": 4913,
+      "title_snippet": "Attention Required! | Cloudflare"
+    },
+    "/robots.txt": {
+      "url": "https://naprocs.in/robots.txt",
+      "status_code": 200,
+      "error": null,
+      "body_length": 2840,
+      "title_snippet": null
+    },
+    "/sitemap.xml": {
+      "url": "https://naprocs.in/sitemap.xml",
+      "status_code": 200,
+      "error": null,
+      "body_length": 1174,
+      "title_snippet": null
+    }
+  }
+}

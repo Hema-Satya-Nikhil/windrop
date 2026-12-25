@@ -1,0 +1,50 @@
+﻿name: é®é¢˜åé¦ˆ / Bug report
+description: Windrop ç¨ä¸äºæˆåºé™ / Windrop does not work or shows an error
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        è¯·åˆçŸæˆ**è¯Šæ­æŠ¥åŠ**ï¼šå¼€å§èœå â **Windrop - diagnostic report**ï¼ˆæˆæ˜ç˜ â çŸæˆè¯Šæ­æŠ¥åŠï¼ã€æ¡Œé¢ä¸Šä¼šåºçŽ°ä¸¤ä¸ªæä»¶ï¼ŒæŠ¥åŠå·²å¤åˆ¶åˆ°åªè´´æ¿ã€
+        Please create the **diagnostic report** first: Start menu â **Windrop - diagnostic report** (or tray â Diagnostic report). Two files appear on the Desktop; the report is on the clipboard.
+
+        SSIDã€MAC åœ°å€ã€åç½ IPã€ç¨æˆ·ååŒçµèåä¼šèªåŠ¨æ¿æ¢æˆå ä½ç¬¦ï¼Œååºåè¯·åˆçœä¸€çœ¼ã€0.1.6 åŠæ´æ©çšçˆæœ¬ï¼šä¸è½½ [report.ps1](https://github.com/HEMA-SATYA-NIKHIL/Windrop/blob/main/installer/report.ps1)ï¼Œè¿è¡Œ `powershell -ExecutionPolicy Bypass -File report.ps1`ã€
+        SSIDs, MAC and private IP addresses, your user name and computer name are replaced by placeholders; please look it over before posting. On 0.1.6 or older, download [report.ps1](https://github.com/HEMA-SATYA-NIKHIL/Windrop/blob/main/installer/report.ps1) and run `powershell -ExecutionPolicy Bypass -File report.ps1`.
+
+        å®Œæ´æ­¥éª¤ / Full steps: [è¯Šæ­æŠ¥åŠ](https://github.com/HEMA-SATYA-NIKHIL/Windrop/blob/main/docs/SUPPORT.zh-CN.md#åé¦ˆé®é¢˜è¯Šæ­æŠ¥åŠ) Â· [Diagnostic report (English)](https://github.com/HEMA-SATYA-NIKHIL/Windrop/blob/main/docs/SUPPORT.md#reporting-a-problem-the-diagnostic-report)
+  - type: input
+    id: version
+    attributes:
+      label: Windrop çˆæœ¬ / Version
+      placeholder: "2.8.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: card
+    attributes:
+      label: ç½å¡ / Wi-Fi card
+      options:
+        - AX200
+        - AX201
+        - AX210
+        - AX211 / AX411 / Killer 1690
+        - 9560 / 9462 / 9461
+        - å¶ä» / other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: åçŸäºä»€ä¹ˆ / What happened
+      description: åšäºä»€ä¹ˆã€çœåˆ°äºä»€ä¹ˆæç¤ºã€æœŸæœæ˜¯ä»€ä¹ˆ / What you did, what you saw, what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: è¯Šæ­æŠ¥åŠ / Diagnostic report
+      description: ç²˜è´´ Windrop-report-*.md çšåå®¹ï¼ˆåªè´´æ¿éŒå°±æœï¼ï¼Œå¹¶æŠŠ Windrop-logs-*.txt æåˆ°ä¸é¢ä½œä¸ºé™ä»¶ / Paste Windrop-report-*.md (it is on the clipboard) and drag Windrop-logs-*.txt below as an attachment
+    validations:
+      required: true
+
+

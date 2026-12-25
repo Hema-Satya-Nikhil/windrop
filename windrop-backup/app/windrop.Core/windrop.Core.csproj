@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Windrop.Core</AssemblyName>
+    <RootNamespace>Windrop</RootNamespace>
+    <!-- The client's version: plugins are checked against it ("minWindrop"). -->
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../client/Windrop.csproj')), '&lt;Version&gt;([^&lt;]+)&lt;').Groups[1].Value)</Version>
+    <Product>Windrop</Product>
+    <Description>Windrop headless domain core: share protocols, NPP-User v3 plugin host, identity, transfers, settings</Description>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <SatelliteResourceLanguages>zh-Hans;zh-Hant;en;fr;es;ko;ja;ru;uk</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Windrop" />
+    <ProjectReference Include="../Windrop.Contracts/Windrop.Contracts.csproj" />
+    <!-- Keep physical files under app/client/ for Crowdin and external scripts, embedded in Core where L and Modules live. -->
+    <EmbeddedResource Include="../client/Locales/*.json" WithCulture="false" LogicalName="Windrop.Locales.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../client/modules/**/plugin.json" WithCulture="false" LogicalName="Windrop.Modules.%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
+
+

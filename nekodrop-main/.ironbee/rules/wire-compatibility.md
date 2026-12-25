@@ -1,0 +1,56 @@
+---
+kind: check
+paths:
+- rust/crates/nekodrop-airdrop/**
+- rust/crates/nekodrop-mta/**
+- rust/crates/nekodrop-mtav1/**
+- rust/crates/nekodrop-xiaomi/**
+- rust/crates/nekodrop-localsend/**
+- rust/crates/nekodrop-huaweishare/**
+- rust/crates/nekodrop-quickshare/**
+- rust/crates/nekodrop-transfer/**
+- rust/crates/nekodrop-engine/**
+- rust/crates/nekodrop-core/src/transport.rs
+- rust/crates/nekodrop-core/src/protocols.rs
+- rust/crates/nekodrop-core/src/transfers.rs
+- rust/crates/nekodrop-core/src/device_roster.rs
+- rust/crates/nekodrop-desktop/src/desktop/transfers.rs
+- docs/rust-transport-rpc.md
+- rust/crates/nekodrop-core/src/airdrop_engine.rs
+- rust/crates/nekodrop-core/src/networking.rs
+- rust/crates/nekodrop-core/src/xiaomi_*.rs
+- rust/crates/nekodrop-core/src/relay.rs
+- rust/crates/nekodrop-core/src/receive_sort.rs
+- rust/crates/nekodrop-win-platform/src/ble/**
+- rust/crates/nekodrop-gpui/src/radio.rs
+- scripts/test-*-interop.py
+- scripts/test-rust-transports.py
+- scripts/test-airdrop-loopback.py
+- scripts/test-mdns-compat.py
+- scripts/build-awdl.ps1
+- scripts/patch-awdl.py
+- scripts/run-awdl.ps1
+- scripts/awdl/**
+- rust/crates/nekodrop-service/src/awdl_*.rs
+- rust/crates/nekodrop-service/src/passive_wake_gate.rs
+- radiocommon/include/awdl*.h
+- radiocommon/include/radio_*.h
+- radiocommon/include/pipe_server.h
+- radiocommon/include/rx*reorder.h
+- radiocommon/include/coex_plan.h
+- mtkradio/src/awdl*.h
+- rtw89radio/src/*awdl*.h
+- iwxradio/src/radio_main.cpp
+- mtkradio/src/mtk_main.cpp
+- mtradio/src/radio_mt_main.cpp
+- rtw89radio/src/radio_rtw89_main.cpp
+- sdk/protocol/**
+- rust/crates/nekodrop-contracts/src/service_protocol.rs
+- rust/crates/nekodrop-contracts/src/station_tap.rs
+- rust/crates/nekodrop-service/src/control_parser.rs
+- rust/crates/nekodrop-service/src/control_pipe.rs
+categories:
+- correctness
+- security
+---
+对照旧对端和新对端的实际消息序列，检查字段类型、默认值、未知字段、单位、协议版本协商、ID/请求前缀、超时和取消。变更发现、可见性或接收时要核对联系人/关闭策略、去重及错误归属；不因看到 BLE 广播就断言已连接或选中了同一协议。检查文件名、目录层级、大小、解包限额、重复文件与部分写入处理，不可越出接收目录。

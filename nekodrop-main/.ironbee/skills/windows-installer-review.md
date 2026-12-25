@@ -1,0 +1,24 @@
+---
+from: .ironbee/procedures/windows-installer-review/SKILL.md
+paths:
+- driver/**
+- installer/**
+- scripts/build-installer.ps1
+- scripts/build-rust-client.ps1
+- scripts/driver-settings.ps1
+- scripts/package-driver.ps1
+- scripts/take-card.ps1
+- scripts/give-card.ps1
+- rtw89radio/scripts/**
+- rust/crates/nekodrop-service/src/control_pipe.rs
+- rust/crates/nekodrop-service/src/supervisor_handback.rs
+- rust/crates/nekodrop-service/src/supervisor_windows.rs
+- rust/crates/nekodrop-service/src/wlan_backup.rs
+- rust/crates/nekodrop-win-platform/src/uac.rs
+- rust/crates/nekodrop-win-platform/src/firewall.rs
+- rust/crates/nekodrop-win-shell/src/shell_reg.rs
+- rust/crates/nekodrop-desktop/src/desktop/launch_update.rs
+- app/shellext/**
+- .github/workflows/report-test.yml
+- .github/report-fixture/**
+---

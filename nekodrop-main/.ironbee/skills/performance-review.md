@@ -1,0 +1,38 @@
+---
+from: .ironbee/procedures/performance-review/SKILL.md
+paths:
+- iwxradio/**
+- mtkradio/**
+- mtradio/**
+- rtw89radio/**
+- radiocommon/**
+- driver/**
+- scripts/patch-radio-*.py
+- scripts/patches/*8821cu*.patch
+- rust/crates/nekodrop-airdrop/**
+- rust/crates/nekodrop-mta/**
+- rust/crates/nekodrop-mtav1/**
+- rust/crates/nekodrop-xiaomi/**
+- rust/crates/nekodrop-localsend/**
+- rust/crates/nekodrop-huaweishare/**
+- rust/crates/nekodrop-quickshare/**
+- rust/crates/nekodrop-transfer/**
+- rust/crates/nekodrop-engine/**
+- rust/crates/nekodrop-media/**
+- rust/crates/nekodrop-core/src/airdrop_engine.rs
+- rust/crates/nekodrop-core/src/transport.rs
+- rust/crates/nekodrop-core/src/transfers.rs
+- rust/crates/nekodrop-core/src/networking.rs
+- rust/crates/nekodrop-core/src/device_roster.rs
+- rust/crates/nekodrop-core/src/runtime.rs
+- rust/crates/nekodrop-win-platform/src/ble/**
+- rust/crates/nekodrop-gpui/src/live.rs
+- rust/crates/nekodrop-gpui/src/motion.rs
+- rust/crates/nekodrop-gpui/src/radar.rs
+- rust/crates/nekodrop-gpui/src/nearby.rs
+- rust/crates/nekodrop-service/src/supervisor*.rs
+- rust/crates/nekodrop-service/src/control_pipe.rs
+- scripts/measure-desktop.ps1
+- scripts/patch-awdl.py
+- scripts/awdl/**
+---

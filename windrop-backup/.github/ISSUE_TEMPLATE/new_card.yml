@@ -1,0 +1,64 @@
+﻿name: New Wi-Fi card / é€éæ°ç½å¡
+description: Ask for support for a Wi-Fi card that is not in the compatibility list, or help adapt one. / ç³è¯·é€éå¼å®¹åˆè¡¨éŒæ²¡æœçšç½å¡ï¼Œæˆä¸€èµ·é€éã€
+title: "[card] <model> (<VEN:DEV>)"
+labels: ["new card"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No code required. [Offline Card Lab](https://github.com/HEMA-SATYA-NIKHIL/Windrop/blob/main/docs/CARD-LAB.md) Â· åªæä¾ç¡¬ä»¶æˆæµè¯ä¹Ÿæ¬¢è¿Žï¼Œæ éœ€æäº¤ä»£ç ã€
+        Check [the compatibility list](https://github.com/HEMA-SATYA-NIKHIL/Windrop/blob/main/docs/COMPATIBILITY.md) first. You can also adapt the card yourself with the `add-wifi-card` skill or the `wifi-card-adapter` agent in this repository ([how](https://github.com/HEMA-SATYA-NIKHIL/Windrop/blob/main/README.md#adapt-your-wi-fi-card)).
+        åˆçœ[å¼å®¹åˆè¡¨](https://github.com/HEMA-SATYA-NIKHIL/Windrop/blob/main/docs/COMPATIBILITY.zh-CN.md)ã€ä¹Ÿå¯ä»¥ç¨ä»åºéŒçš `add-wifi-card` æŠ€èƒ½æˆ `wifi-card-adapter` agent èªå·±é€éï¼ˆ[è¯´æ˜Ž](https://github.com/HEMA-SATYA-NIKHIL/Windrop/blob/main/docs/readme/README.zh-CN.md#èªåŠ©é€éç½å¡)ï¼ã€
+  - type: input
+    id: hwid
+    attributes:
+      label: Full hardware ID / å®Œæ´ç¡¬ä»¶ ID
+      description: "Device Manager â Network adapters â your card â Properties â Details â Hardware Ids, first line. / è®¾å¤ç®¡çå™¨ â ç½ç»œé€éå™¨ â ç½å¡å±žæ€§ â è¯¦ç»ä¿¡æ¯ â ç¡¬ä»¶ IDï¼Œç¬¬ä¸€è¡Œã€"
+      placeholder: PCI\VEN_8086&DEV_2725&SUBSYS_00248086&REV_1A
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Card name and laptop model / ç½å¡åžå·åŒçµèåžå·
+      placeholder: Intel Wi-Fi 6E AX210, Lenovo ThinkPad X1 Carbon Gen 10
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build / Windows çˆæœ¬åŒåéƒ¨çˆæœ¬å·
+      placeholder: Windows 11 24H2 (26100.4061)
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Goal / ç®æ
+      options:
+        - On demand (Wi-Fi off while AirDrop runs) / æŒéœ€æ¨¡å¼
+        - Concurrent (Wi-Fi and AirDrop together) / åŒæ¶è¿ž Wi-Fi
+        - Faster transfers on a supported card / å·²æ¯æŒç½å¡æé€Ÿ
+    validations:
+      required: true
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you test builds on this card? / èƒ½å¦åœ¨è¿™å¼ ç½å¡ä¸Šæµè¯çˆæœ¬ï¼Ÿ
+      options:
+        - Yes, test builds are fine / å¯ä»¥æµè¯
+        - Only stable releases / åªç¨æ­£å¼çˆ
+        - I am adapting it myself / æˆèªå·±åœ¨é€é
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Diagnostic report / è¯Šæ­æŠ¥åŠ
+      description: "Optional but very helpful: run report.ps1 (see docs/SUPPORT.md), check it for private data, then attach both files. / å¯é€ä½å¾ˆæœç¨ï¼šè¿è¡Œè¯Šæ­æŠ¥åŠï¼ˆè§ docs/SUPPORT.zh-CN.mdï¼ï¼Œæ£€æŸ¥æ²¡æœéšç§ä¿¡æ¯åŽæŠŠä¸¤ä¸ªæä»¶æè¿æ¥ã€"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else / å¶ä»
+
+

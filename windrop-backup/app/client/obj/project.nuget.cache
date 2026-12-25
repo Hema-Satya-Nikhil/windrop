@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "dgSpecHash": "z7rU2bY5pI8=",
+  "success": true,
+  "projectFilePath": "F:\\windrop\\windrop\\app\\client\\windrop.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\akhil\\.nuget\\packages\\corej2k\\2.4.2.112\\corej2k.2.4.2.112.nupkg.sha512",
+    "C:\\Users\\akhil\\.nuget\\packages\\corej2k.windows\\2.4.2.112\\corej2k.windows.2.4.2.112.nupkg.sha512",
+    "C:\\Users\\akhil\\.nuget\\packages\\microsoft.win32.systemevents\\10.0.12\\microsoft.win32.systemevents.10.0.12.nupkg.sha512",
+    "C:\\Users\\akhil\\.nuget\\packages\\qrcoder\\1.9.0\\qrcoder.1.9.0.nupkg.sha512",
+    "C:\\Users\\akhil\\.nuget\\packages\\system.drawing.common\\10.0.12\\system.drawing.common.10.0.12.nupkg.sha512",
+    "C:\\Users\\akhil\\.nuget\\packages\\microsoft.windows.sdk.net.ref\\10.0.19041.56\\microsoft.windows.sdk.net.ref.10.0.19041.56.nupkg.sha512"
+  ],
+  "logs": []
+}

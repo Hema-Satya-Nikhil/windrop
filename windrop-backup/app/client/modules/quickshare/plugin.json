@@ -1,0 +1,17 @@
+﻿{
+  "api": 3,
+  "builtin": true,
+  "id": "org.Windrop.quickshare",
+  "module": "quickshare",
+  "name": "@store.item.quickshare",
+  "description": "@store.item.quickshare.hint",
+  "version": "1.0.0",
+  "kind": "transport",
+  "category": "protocol",
+  "files": [
+    "Windrop-quickshare.exe"
+  ],
+  "publisher": "Windrop project"
+}
+
+

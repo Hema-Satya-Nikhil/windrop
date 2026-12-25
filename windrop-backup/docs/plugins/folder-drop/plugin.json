@@ -1,0 +1,59 @@
+﻿{
+  "api": 2,
+  "id": "org.Windrop.sample.folder-drop",
+  "name": {
+    "en": "Folder Drop (sample)",
+    "zh": "æä»¶å¤¹æŠé€ï¼ˆç¤ºä¾ï¼",
+    "zh-Hant": "è³æ™å¤¾æŠéžï¼ˆç¯ä¾ï¼",
+    "ja": "ãƒã©ãƒ«ãƒ€ãƒ¼ãƒãƒ­ãƒƒãƒï¼ˆãµãƒ³ãƒãƒ«ï¼"
+  },
+  "description": {
+    "en": "A sample share protocol: sending copies files into a folder, and files put in another folder arrive as requests. Start from it to write your own plugin.",
+    "zh": "ç¤ºä¾åè®®ï¼šåé€å°±æ˜¯æŠŠæä»¶å¤åˆ¶åˆ°ä¸€ä¸ªæä»¶å¤¹ï¼Œæ¾è¿å¦ä¸€ä¸ªæä»¶å¤¹çšæä»¶ä¼šä½œä¸ºæŽ¥æ¶è¯·æ±åºçŽ°ã€å¯ä»¥ä»Žå®ƒå¼€å§å™èªå·±çšæä»¶ã€"
+  },
+  "version": "1.2.0",
+  "kind": "transport",
+  "category": "tool",
+  "minWindrop": "3.0.5",
+  "entry": {
+    "type": "exe",
+    "program": "folder-drop.exe"
+  },
+  "permissions": [
+    "send-files",
+    "receive-files",
+    "notify"
+  ],
+  "firewall": [],
+  "settings": [
+    {
+      "key": "notifySent",
+      "type": "switch",
+      "default": true,
+      "label": {
+        "en": "Notify when files land in the outbox",
+        "zh": "æä»¶å¤åˆ¶åˆ°åä»¶ç®±åŽé€šçŸ¥",
+        "zh-Hant": "æªæ¡ˆè¤è£½åˆ°å¯ä»¶åŒ£å¾Œé€šçŸ¥",
+        "ja": "é€ä¿¡ãƒˆãƒ¬ã¤ã«ã³ãƒãƒ¼ããŸãé€šçŸ¥"
+      }
+    },
+    {
+      "key": "outbox",
+      "type": "folder",
+      "label": {
+        "en": "Outbox folder",
+        "zh": "åä»¶ç®±æä»¶å¤¹",
+        "zh-Hant": "å¯ä»¶åŒ£è³æ™å¤¾",
+        "ja": "é€ä¿¡ãƒˆãƒ¬ã¤ã®ãƒã©ãƒ«ãƒ€ãƒ¼"
+      },
+      "hint": {
+        "en": "Empty: the outbox in this module's own data folder",
+        "zh": "ç™ç©ºï¼šä½¿ç¨æ¨¡åèªå·±æ°æ®æä»¶å¤¹éŒçšåä»¶ç®±"
+      }
+    }
+  ],
+  "publisher": "Windrop project",
+  "homepage": "https://github.com/HEMA-SATYA-NIKHIL/Windrop/blob/main/docs/PLUGINS.md"
+}
+
+

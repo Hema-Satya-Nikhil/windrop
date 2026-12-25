@@ -1,0 +1,24 @@
+﻿{
+  "schemaVersion": 1,
+  "id": "teal",
+  "order": 40,
+  "kind": "accent",
+  "name": {
+    "zh": "é’ç»¿ Â· Teal",
+    "en": "Teal"
+  },
+  "author": "HEMA SATYA NIKHIL",
+  "version": "1.0.0",
+  "base": "fluent",
+  "mode": "auto",
+  "accent": {
+    "light": "#0F766E",
+    "dark": "#2DD4BF",
+    "darkOn": "#042422"
+  },
+  "swatch": {
+    "light": "#0F766E",
+    "dark": "#2DD4BF"
+  }
+}
+

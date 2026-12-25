@@ -1,0 +1,171 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0/win-x64",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {},
+    ".NETCoreApp,Version=v8.0/win-x64": {
+      "Windrop/3.2.4": {
+        "dependencies": {
+          "CoreJ2K": "2.4.2.112",
+          "CoreJ2K.Windows": "2.4.2.112",
+          "QRCoder": "1.9.0",
+          "Windrop.Contracts": "2.9.5",
+          "Windrop.Core": "3.2.4",
+          "runtimepack.Microsoft.Windows.SDK.NET.Ref": "10.0.19041.56"
+        },
+        "runtime": {
+          "Windrop.dll": {}
+        }
+      },
+      "runtimepack.Microsoft.Windows.SDK.NET.Ref/10.0.19041.56": {
+        "runtime": {
+          "Microsoft.Windows.SDK.NET.dll": {
+            "assemblyVersion": "10.0.19041.38",
+            "fileVersion": "10.0.19041.55"
+          },
+          "WinRT.Runtime.dll": {
+            "assemblyVersion": "2.2.0.0",
+            "fileVersion": "2.2.0.48161"
+          }
+        }
+      },
+      "CoreJ2K/2.4.2.112": {
+        "runtime": {
+          "lib/net8.0/CoreJ2K.dll": {
+            "assemblyVersion": "2.4.2.112",
+            "fileVersion": "2.4.2.112"
+          }
+        }
+      },
+      "CoreJ2K.Windows/2.4.2.112": {
+        "dependencies": {
+          "CoreJ2K": "2.4.2.112",
+          "System.Drawing.Common": "10.0.12"
+        },
+        "runtime": {
+          "lib/net8.0-windows7.0/CoreJ2K.Windows.dll": {
+            "assemblyVersion": "2.4.2.112",
+            "fileVersion": "2.4.2.112"
+          }
+        }
+      },
+      "Microsoft.Win32.SystemEvents/10.0.12": {
+        "runtime": {
+          "runtimes/win/lib/net8.0/Microsoft.Win32.SystemEvents.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1226.42308"
+          }
+        }
+      },
+      "QRCoder/1.9.0": {
+        "dependencies": {
+          "System.Drawing.Common": "10.0.12"
+        },
+        "runtime": {
+          "lib/net6.0/QRCoder.dll": {
+            "assemblyVersion": "1.9.0.0",
+            "fileVersion": "1.9.0.0"
+          }
+        }
+      },
+      "System.Drawing.Common/10.0.12": {
+        "dependencies": {
+          "Microsoft.Win32.SystemEvents": "10.0.12"
+        },
+        "runtime": {
+          "lib/net8.0/System.Drawing.Common.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1226.42308"
+          },
+          "lib/net8.0/System.Private.Windows.Core.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1226.42308"
+          },
+          "lib/net8.0/System.Private.Windows.GdiPlus.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1226.42308"
+          }
+        }
+      },
+      "Windrop.Contracts/2.9.5": {
+        "runtime": {
+          "Windrop.Contracts.dll": {
+            "assemblyVersion": "2.9.5",
+            "fileVersion": "2.9.5.0"
+          }
+        }
+      },
+      "Windrop.Core/3.2.4": {
+        "dependencies": {
+          "Windrop.Contracts": "2.9.5"
+        },
+        "runtime": {
+          "Windrop.Core.dll": {
+            "assemblyVersion": "3.2.4",
+            "fileVersion": "3.2.4.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Windrop/3.2.4": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "runtimepack.Microsoft.Windows.SDK.NET.Ref/10.0.19041.56": {
+      "type": "runtimepack",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CoreJ2K/2.4.2.112": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-lOb1Go9GXGFn8OvGeqg3UlaCY1xX2/wgvyy6e2odM+FqQqxDdB7VYF98nNn2OdglGR01O6JawgAleMPm+WuW3A==",
+      "path": "corej2k/2.4.2.112",
+      "hashPath": "corej2k.2.4.2.112.nupkg.sha512"
+    },
+    "CoreJ2K.Windows/2.4.2.112": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-bTAas83ZlqV7p8K1cmBPnS+cZ5c8Zpm0VmpLn8TTrJ8/XQ8UIt4N221/FsHvkGgBVEzT8Bwu7Ze8R/4E9vjunQ==",
+      "path": "corej2k.windows/2.4.2.112",
+      "hashPath": "corej2k.windows.2.4.2.112.nupkg.sha512"
+    },
+    "Microsoft.Win32.SystemEvents/10.0.12": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-kdj5cqOwgZCMltEhQ4+WVUoFkMHG08EJfy1MDyS9H+FBg66vTTFyX8YcNl8IQh5wRQv79P+iduQgDGY8ucBR+w==",
+      "path": "microsoft.win32.systemevents/10.0.12",
+      "hashPath": "microsoft.win32.systemevents.10.0.12.nupkg.sha512"
+    },
+    "QRCoder/1.9.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-5hLj/PNkFnIcSk9VOJzhBgspByhSkBtF0tAJpWyLOXqZ0c2WE2H8YTWEEOArLkjwXZh5LHfpoqjDwomrJq0mGA==",
+      "path": "qrcoder/1.9.0",
+      "hashPath": "qrcoder.1.9.0.nupkg.sha512"
+    },
+    "System.Drawing.Common/10.0.12": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-FBUxiucg2gsnyItbpGgyXI5u8FYLcqdLKS1XJkHHTj3RK1c6kpsJr/Y9i4edUNF7LqCYFrHqpHEvpt8/lNBe9w==",
+      "path": "system.drawing.common/10.0.12",
+      "hashPath": "system.drawing.common.10.0.12.nupkg.sha512"
+    },
+    "Windrop.Contracts/2.9.5": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Windrop.Core/3.2.4": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

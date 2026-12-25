@@ -1,0 +1,11 @@
+﻿[package]
+name = "Windrop-mcp"
+version = "3.6.7"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+windows-sys = { workspace = true, features = ["Win32_System_Time"] }
+
+

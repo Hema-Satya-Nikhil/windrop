@@ -1,0 +1,104 @@
+{
+  "version": 3,
+  "targets": {
+    "net8.0-windows10.0.19041": {
+      "Windrop.Contracts/2.9.5": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/Windrop.Contracts.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Windrop.Contracts.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Windrop.Contracts/2.9.5": {
+      "type": "project",
+      "path": "../Windrop.Contracts/Windrop.Contracts.csproj",
+      "msbuildProject": "../Windrop.Contracts/Windrop.Contracts.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net8.0-windows10.0.19041": [
+      "Windrop.Contracts >= 2.9.5"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\akhil\\.nuget\\packages\\": {}
+  },
+  "project": {
+    "version": "3.2.4",
+    "restore": {
+      "projectUniqueName": "F:\\windrop\\windrop\\app\\Windrop.Core\\Windrop.Core.csproj",
+      "projectName": "Windrop.Core",
+      "projectPath": "F:\\windrop\\windrop\\app\\Windrop.Core\\Windrop.Core.csproj",
+      "packagesPath": "C:\\Users\\akhil\\.nuget\\packages\\",
+      "outputPath": "F:\\windrop\\windrop\\app\\Windrop.Core\\obj\\",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "C:\\Users\\akhil\\AppData\\Roaming\\NuGet\\NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "net8.0-windows10.0.19041.0"
+      ],
+      "sources": {
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net8.0-windows10.0.19041": {
+          "targetAlias": "net8.0-windows10.0.19041.0",
+          "projectReferences": {
+            "F:\\windrop\\windrop\\app\\Windrop.Contracts\\Windrop.Contracts.csproj": {
+              "projectPath": "F:\\windrop\\windrop\\app\\Windrop.Contracts\\Windrop.Contracts.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "allWarningsAsErrors": true,
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      }
+    },
+    "frameworks": {
+      "net8.0-windows10.0.19041": {
+        "targetAlias": "net8.0-windows10.0.19041.0",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "downloadDependencies": [
+          {
+            "name": "Microsoft.Windows.SDK.NET.Ref",
+            "version": "[10.0.19041.56, 10.0.19041.56]"
+          }
+        ],
+        "frameworkReferences": {
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          },
+          "Microsoft.Windows.SDK.NET.Ref": {
+            "privateAssets": "all"
+          }
+        },
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

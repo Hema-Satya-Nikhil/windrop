@@ -1,0 +1,50 @@
+﻿---
+from: .ironbee/procedures/protocol-review/SKILL.md
+paths:
+- rust/crates/Windrop-airdrop/**
+- rust/crates/Windrop-mta/**
+- rust/crates/Windrop-mtav1/**
+- rust/crates/Windrop-xiaomi/**
+- rust/crates/Windrop-localsend/**
+- rust/crates/Windrop-huaweishare/**
+- rust/crates/Windrop-quickshare/**
+- rust/crates/Windrop-transfer/**
+- rust/crates/Windrop-engine/**
+- rust/crates/Windrop-core/src/transport.rs
+- rust/crates/Windrop-core/src/protocols.rs
+- rust/crates/Windrop-core/src/transfers.rs
+- rust/crates/Windrop-core/src/device_roster.rs
+- rust/crates/Windrop-desktop/src/desktop/transfers.rs
+- docs/rust-transport-rpc.md
+- rust/crates/Windrop-core/src/airdrop_engine.rs
+- rust/crates/Windrop-core/src/networking.rs
+- rust/crates/Windrop-core/src/xiaomi_*.rs
+- rust/crates/Windrop-core/src/relay.rs
+- rust/crates/Windrop-core/src/receive_sort.rs
+- rust/crates/Windrop-win-platform/src/ble/**
+- rust/crates/Windrop-gpui/src/radio.rs
+- scripts/test-*-interop.py
+- scripts/test-rust-transports.py
+- scripts/test-airdrop-loopback.py
+- scripts/test-mdns-compat.py
+- scripts/build-awdl.ps1
+- scripts/patch-awdl.py
+- scripts/run-awdl.ps1
+- scripts/awdl/**
+- rust/crates/Windrop-service/src/awdl_*.rs
+- rust/crates/Windrop-service/src/passive_wake_gate.rs
+- radiocommon/include/awdl*.h
+- radiocommon/include/radio_*.h
+- radiocommon/include/pipe_server.h
+- radiocommon/include/rx*reorder.h
+- radiocommon/include/coex_plan.h
+- mtkradio/src/awdl*.h
+- rtw89radio/src/*awdl*.h
+- iwxradio/src/radio_main.cpp
+- mtkradio/src/mtk_main.cpp
+- mtradio/src/radio_mt_main.cpp
+- rtw89radio/src/radio_rtw89_main.cpp
+- sdk/protocol/**
+---
+
+

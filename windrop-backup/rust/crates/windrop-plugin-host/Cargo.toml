@@ -1,0 +1,17 @@
+﻿[package]
+name = "Windrop-plugin-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+Windrop-contracts.workspace = true
+Windrop-core.workspace = true
+Windrop-win-platform.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+
