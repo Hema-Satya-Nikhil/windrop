@@ -10,35 +10,35 @@ on:
   push:
     branches: [main]
     paths:
-      - 'rust/**'
-      - 'ui/**'
-      - 'installer/Windrop.iss'
-      - 'app/client/Locales/**'
-      - 'CHANGELOG.md'
-      - 'scripts/**'
-      - 'sdk/radio/**'
-      - 'docs/cards.json'
-      - 'dev.ps1'
-      - 'installer/*.ps1'
-      - 'driver/**/*.inf'
-      - '*radio/radio.json'
+      - 'windrop/rust/**'
+      - 'windrop/ui/**'
+      - 'windrop/installer/Windrop.iss'
+      - 'windrop/app/client/Locales/**'
+      - 'windrop/CHANGELOG.md'
+      - 'windrop/scripts/**'
+      - 'windrop/sdk/radio/**'
+      - 'windrop/docs/cards.json'
+      - 'windrop/dev.ps1'
+      - 'windrop/installer/*.ps1'
+      - 'windrop/driver/**/*.inf'
+      - 'windrop/*radio/radio.json'
       - '.github/workflows/verify.yml'
       - '.github/workflows/build.yml'
       - '.github/workflows/release.yml'
   pull_request:
     paths:
-      - 'rust/**'
-      - 'ui/**'
-      - 'installer/Windrop.iss'
-      - 'app/client/Locales/**'
-      - 'CHANGELOG.md'
-      - 'scripts/**'
-      - 'sdk/radio/**'
-      - 'docs/cards.json'
-      - 'dev.ps1'
-      - 'installer/*.ps1'
-      - 'driver/**/*.inf'
-      - '*radio/radio.json'
+      - 'windrop/rust/**'
+      - 'windrop/ui/**'
+      - 'windrop/installer/Windrop.iss'
+      - 'windrop/app/client/Locales/**'
+      - 'windrop/CHANGELOG.md'
+      - 'windrop/scripts/**'
+      - 'windrop/sdk/radio/**'
+      - 'windrop/docs/cards.json'
+      - 'windrop/dev.ps1'
+      - 'windrop/installer/*.ps1'
+      - 'windrop/driver/**/*.inf'
+      - 'windrop/*radio/radio.json'
       - '.github/workflows/verify.yml'
       - '.github/workflows/build.yml'
       - '.github/workflows/release.yml'
@@ -56,6 +56,12 @@ on:
 permissions:
   contents: read
   actions: read
+
+defaults:
+  run:
+    shell: pwsh
+    working-directory: windrop
+
 concurrency:
   group: verify-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
@@ -87,21 +93,21 @@ jobs:
           def read(p):
               return pathlib.Path(p).read_text(encoding='utf-8').replace('\r\n', '\n')
 
-          m = re.search(r'^#define AppVersion "([^"]+)"', read('installer/Windrop.iss'), re.M)
+          m = re.search(r'^#define AppVersion "([^"]+)"', read('windrop/installer/Windrop.iss'), re.M)
           assert m, 'missing #define AppVersion in installer/Windrop.iss'
           ver = m.group(1)
 
           checks = [
               ('rust/crates/Windrop-core/src/platform_hooks.rs',
-               re.search(r'pub const APP_VERSION: &str = "([^"]+)"', read('rust/crates/Windrop-core/src/platform_hooks.rs'))),
+               re.search(r'pub const APP_VERSION: &str = "([^"]+)"', read('windrop/rust/crates/Windrop-core/src/platform_hooks.rs'))),
               ('rust/crates/Windrop-cli/src/lib.rs',
-               re.search(r'Windrop_core::APP_VERSION != "([^"]+)"', read('rust/crates/Windrop-cli/src/lib.rs'))),
+               re.search(r'Windrop_core::APP_VERSION != "([^"]+)"', read('windrop/rust/crates/Windrop-cli/src/lib.rs'))),
               ('rust/crates/Windrop-mcp/Cargo.toml',
-               re.search(r'^version = "([^"]+)"', read('rust/crates/Windrop-mcp/Cargo.toml'), re.M)),
+               re.search(r'^version = "([^"]+)"', read('windrop/rust/crates/Windrop-mcp/Cargo.toml'), re.M)),
               ('rust/Cargo.lock (Windrop-mcp)',
-               re.search(r'\[\[package\]\]\nname = "Windrop-mcp"\nversion = "([^"]+)"', read('rust/Cargo.lock'))),
+               re.search(r'\[\[package\]\]\nname = "Windrop-mcp"\nversion = "([^"]+)"', read('windrop/rust/Cargo.lock'))),
           ]
-          tauri_ver = json.loads(read('rust/crates/Windrop-desktop/tauri.conf.json'))['version']
+          tauri_ver = json.loads(read('windrop/rust/crates/Windrop-desktop/tauri.conf.json'))['version']
           errors = []
           if tauri_ver != ver:
               errors.append(f'rust/crates/Windrop-desktop/tauri.conf.json: {tauri_ver} != {ver}')
@@ -111,7 +117,7 @@ jobs:
                   errors.append(f'{label}: {got} != {ver}')
 
           tag = f'v{ver}'
-          changelog = read('CHANGELOG.md')
+          changelog = read('windrop/CHANGELOG.md')
           cm = re.search(r'^## ' + re.escape(tag) + r' \(([^)]*)\)\n(.*?)(?=^---$|^## v|\Z)', changelog, re.S | re.M)
           if not cm or not cm.group(2).strip():
               errors.append(f'CHANGELOG.md missing or empty "## {tag} (...)" section')
@@ -177,10 +183,10 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: ui/package-lock.json
+          cache-dependency-path: windrop/ui/package-lock.json
       - name: Build embedded UI for desktop tests
         if: ${{ inputs.crates == '' || contains(inputs.crates, 'Windrop-desktop') }}
-        working-directory: ui
+        working-directory: windrop/ui
         shell: pwsh
         run: npm ci --no-audit --no-fund && npm run typecheck && npm run build
       - name: Install Rust stable

@@ -108,9 +108,9 @@ pub fn fit(w: &Window, name: &str, width: f32, size: f32, weight: FontWeight) ->
     let mut text = name.replace(['\r', '\n', '\t'], " ");
     let line = shape(&text);
     if line.width > px(width) {
-        let cut = line.index_for_x(px(width) - shape("â€¦").width).unwrap_or(0);
+        let cut = line.index_for_x(px(width) - shape("…").width).unwrap_or(0);
         text.truncate(cut);
-        text.push('â€¦');
+        text.push('…');
     }
     text
 }

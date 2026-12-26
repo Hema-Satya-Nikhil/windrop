@@ -12,26 +12,26 @@ on:
   pull_request:
     paths:
       - '.github/workflows/build.yml'
-      - 'Windrop.sln'
-      - 'app/**'
-      - 'ui/**'
-      - 'sdk/plugin-dotnet/**'
-      - 'installer/**'
-      - 'driver/regproxy/regproxy_ioctl.h'
-      - 'driver/regproxy/winawdl_regproxy.inf'
-      - 'radiocommon/**'
-      - 'rust/**'
-      - 'driver/winusb/**'
-      - 'mtradio/src/**'
-      - 'mtradio/radio.json'
-      - 'mtkradio/**'
-      - 'iwxradio/src/**'
-      - 'iwxradio/tests/**'
-      - 'iwxradio/radio.json'
-      - 'iwmradio/**'
-      - 'rtw89radio/**'
-      - 'qcaradio/**'
-      - 'scripts/**'
+      - 'windrop/Windrop.sln'
+      - 'windrop/app/**'
+      - 'windrop/ui/**'
+      - 'windrop/sdk/plugin-dotnet/**'
+      - 'windrop/installer/**'
+      - 'windrop/driver/regproxy/regproxy_ioctl.h'
+      - 'windrop/driver/regproxy/winawdl_regproxy.inf'
+      - 'windrop/radiocommon/**'
+      - 'windrop/rust/**'
+      - 'windrop/driver/winusb/**'
+      - 'windrop/mtradio/src/**'
+      - 'windrop/mtradio/radio.json'
+      - 'windrop/mtkradio/**'
+      - 'windrop/iwxradio/src/**'
+      - 'windrop/iwxradio/tests/**'
+      - 'windrop/iwxradio/radio.json'
+      - 'windrop/iwmradio/**'
+      - 'windrop/rtw89radio/**'
+      - 'windrop/qcaradio/**'
+      - 'windrop/scripts/**'
   workflow_call:
     outputs:
       signed:
@@ -40,6 +40,12 @@ on:
 permissions:
   contents: read
   actions: read
+
+defaults:
+  run:
+    shell: pwsh
+    working-directory: windrop
+
 jobs:
   pr-rust-tests:
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/feat/rust-frontend-migration' || github.ref == 'refs/heads/feat/gpui-native'
@@ -73,9 +79,9 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: ui/package-lock.json
+          cache-dependency-path: windrop/ui/package-lock.json
       - name: Compile the embedded desktop UI
-        working-directory: ui
+        working-directory: windrop/ui
         run: npm ci --no-fund --no-audit && npm run typecheck && npm run build
       - name: Test Rust workspace
         run: cargo test --manifest-path rust\Cargo.toml --locked --workspace
@@ -182,9 +188,9 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: ui/package-lock.json
+          cache-dependency-path: windrop/ui/package-lock.json
       - name: Compile the embedded desktop UI
-        working-directory: ui
+        working-directory: windrop/ui
         run: npm ci --no-fund --no-audit && npm run typecheck && npm run build
       - name: Build desktop and GPUI release binaries
         run: cargo build --manifest-path rust\Cargo.toml --release --locked -p Windrop-desktop -p Windrop-gpui -p Windrop-mta -p Windrop-localsend -p Windrop-quickshare -p Windrop-xiaomi
@@ -450,9 +456,9 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: ui/package-lock.json
+          cache-dependency-path: windrop/ui/package-lock.json
       - name: Build and typecheck the reference UI for workspace tests
-        working-directory: ui
+        working-directory: windrop/ui
         shell: pwsh
         run: npm ci --no-audit --no-fund && npm run typecheck && npm run build
       - name: Install Rust stable
