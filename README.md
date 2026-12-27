@@ -262,7 +262,7 @@ The complete installer is Windows-specific. Follow the repository's GitHub Actio
 <p align="center">
   <a href="https://github.com/Hema-Satya-Nikhil">GitHub</a> ·
   <a href="https://in.linkedin.com/in/hema-satya-nikhil-964313320">LinkedIn</a> ·
-  <a href="https://hema-satya-nikhil-portfolio.vercel.app">Portfolio</a> ·
+  <a href="https://hemasatyanikhil.tech">Portfolio</a> ·
   <a href="https://www.instagram.com/nikhilainavalli.tech/">Instagram · @nikhilainavalli.tech</a>
 </p>
 
@@ -270,7 +270,7 @@ For project questions, bug reports and feature requests, use [GitHub Issues](htt
 
 ## Project history, credits and license
 
-Windrop is a rebranded and actively maintained continuation of the NekoDrop-based codebase. The repository includes upstream and third-party components; their notices and licenses must be preserved when redistributing. The main Windrop code is licensed under **GNU GPL-2.0-only**. Some separately built components have their own license terms; review the relevant component files before reuse.
+Windrop is a rebranded and actively maintained continuation of the  codebase. The repository includes upstream and third-party components; their notices and licenses must be preserved when redistributing. The main Windrop code is licensed under **GNU GPL-2.0-only**. Some separately built components have their own license terms; review the relevant component files before reuse.
 
 This project is independent and is not affiliated with or endorsed by Apple, Google, Microsoft, OPPO, OnePlus, realme, Xiaomi or Huawei. Product and protocol names are used only to describe interoperability.
 
