@@ -1,5 +1,0 @@
-﻿LIBRARY Windrop-shell
-EXPORTS
-    DllGetClassObject PRIVATE
-    DllCanUnloadNow PRIVATE
-
