@@ -1,17 +1,17 @@
-﻿# Hardware Subsidy Program & Transparency Log
+# Hardware Subsidy Program & Transparency Log
 
-English Â· [ç®€ä½ä¸­æ](SPONSOR.zh-CN.md) Â· [Back to README](../README.md)
+English · [Back to README](../README.md)
 
-Porting and validating Wi-Fi drivers for Windrop requires real hardware across many vendors and chip revisions â€ far more cards than a single maintainer owns. Under this voluntary sponsorship program, **the maintainer dedicates incoming community sponsorships primarily to subsidizing Wi-Fi card purchases for contributors who port, fix, and test adapters on real Windows hardware**, with all income and payouts logged publicly on this page.
+Porting and validating Wi-Fi drivers for Windrop requires real hardware across many vendors and chip revisions — far more cards than a single maintainer owns. Under this voluntary sponsorship program, **the maintainer dedicates incoming community sponsorships primarily to subsidizing Wi-Fi card purchases for contributors who port, fix, and test adapters on real Windows hardware**, with all income and payouts logged publicly on this page.
 
 - **Buy Me a Coffee (Global)**: https://buymeacoffee.com/nanohana
-- **Afdian çˆ±åçµ (China / WeChat Pay & Alipay)**: https://afdian.com/a/nanohana
+- **Afdian (China / WeChat Pay & Alipay)**: https://afdian.com/a/nanohana
 
 ---
 
 ## 1. Nature of Sponsorship & Priorities
 
-1. **Voluntary creator tips â€ non-commercial, non-charitable**
+1. **Voluntary creator tips — non-commercial, non-charitable**
    - All sponsorships are voluntary gifts supporting open-source maintenance. They do not constitute charitable fundraising, targeted crowdfunding, an employment or contracting relationship, commercial warranty, or guaranteed feature timelines, and are non-refundable once received.
    - Sponsorships are received via the maintainer's personal creator accounts ([@HEMA-SATYA-NIKHIL](https://github.com/HEMA-SATYA-NIKHIL)), who handles any platform fees or applicable taxes and voluntarily commits to transparently logging income and hardware subsidies on this page.
 2. **Spending priorities**
@@ -22,7 +22,7 @@ Porting and validating Wi-Fi drivers for Windrop requires real hardware across m
 
 ## 2. Contributor Hardware Subsidy Process
 
-To ensure limited sponsorship funds avoid duplicate purchases or dead-end chips, hardware subsidies follow a **Pre-approval â Purchase & Develop â Verify & Reimburse** workflow:
+To ensure limited sponsorship funds avoid duplicate purchases or dead-end chips, hardware subsidies follow a **Pre-approval → Purchase & Develop → Verify & Reimburse** workflow:
 
 ### Step 1: Pre-approval (check before buying)
 - Open a GitHub Issue (or claim an existing card Issue) detailing:
@@ -44,9 +44,9 @@ To ensure limited sponsorship funds avoid duplicate purchases or dead-end chips,
 ### Step 3: When Available Balance Is Zero or Insufficient
 This program operates strictly on a **pay-as-available, no-overdraft** basis; the maintainer is **under no obligation to pay out of pocket**. If the current sponsorship balance is zero or does not cover the full card price, one of three options is agreed upon upfront on the Issue and logged below:
 
-1. **Add to the adapter wishlist (recommended)**: After confirming technical feasibility, the target card, contributor, and estimated budget are listed in the queue below. **The contributor only purchases the card once general project sponsorships bring the available balance up to the estimate** â€ zero upfront risk for either side.
+1. **Add to the adapter wishlist (recommended)**: After confirming technical feasibility, the target card, contributor, and estimated budget are listed in the queue below. **The contributor only purchases the card once general project sponsorships bring the available balance up to the estimate** — zero upfront risk for either side.
 2. **Partial subsidy capped at current balance**: If partial balance is available and the contributor is willing to cover the remainder, the Issue explicitly caps the reimbursement at the available balance, settled immediately upon PR verification.
-3. **Self-fund first, pro-rata reimbursement queue (no timeline guarantee)**: If contributors choose to buy cards and complete ports before balance is available, once each PR is verified and merged the claim enters the public **Verified / Awaiting Balance** queue. **When multiple verified claims are pending and available balance cannot cover them all in full, payouts are distributed proportionally based on each claim's remaining unpaid approved amount** (for example, if Contributor A has Â¥120 unpaid and Contributor B has Â¥80 unpaid and Â¥100 is available, A receives Â¥60 and B receives Â¥40; any remaining unpaid balance stays in the queue for future pro-rata rounds until each claim reaches its actual-cost cap). This carries no guaranteed timeline and no personal liability on the maintainer.
+3. **Self-fund first, pro-rata reimbursement queue (no timeline guarantee)**: If contributors choose to buy cards and complete ports before balance is available, once each PR is verified and merged the claim enters the public **Verified / Awaiting Balance** queue. **When multiple verified claims are pending and available balance cannot cover them all in full, payouts are distributed proportionally based on each claim's remaining unpaid approved amount** (for example, if Contributor A has ¥120 unpaid and Contributor B has ¥80 unpaid and ¥100 is available, A receives ¥60 and B receives ¥40; any remaining unpaid balance stays in the queue for future pro-rata rounds until each claim reaches its actual-cost cap). This carries no guaranteed timeline and no personal liability on the maintainer.
 
 ### Step 4: Payout & Hardware Ownership
 - After verification, the contributor privately shares a redacted purchase receipt (hiding personal address/phone) and payout details. The maintainer reimburses the actual cost (up to the cap) within **7 days** and updates this log.
@@ -70,30 +70,30 @@ This program operates strictly on a **pay-as-available, no-overdraft** basis; th
 
 | Platform / Currency | Net Income | Total Payouts | Available Balance |
 |---|---:|---:|---:|
-| Afdian (CNY) | `Â¥140.00` | `Â¥0.00` | `Â¥140.00` |
+| Afdian (CNY) | `¥140.00` | `¥0.00` | `¥140.00` |
 | Buy Me a Coffee (USD) | `$10.00` | `$0.00` | `$10.00` |
 
 ### Adapter Wishlist / Active & Pending Queue
 
 | Date | Contributor | Target Card | Budget / Cap | Issue / PR | Status (Wishlist / In Progress / Verified - Awaiting Balance) |
 |---|---|---|---:|---|---|
-| â€ | *None yet* | â€ | â€ | â€ | â€ |
+| — | *None yet* | — | — | — | — |
 
 ### Income Log
 
 | Date | Platform | Supporter / Note | Net Received | Balance Snapshot |
 |---|---|---|---:|---:|
-| `2026-12-04` | â€ | Program initialized | `Â¥0.00` / `$0.00` | `Â¥0.00` / `$0.00` |
-| `2026-12-06` | Afdian | Community sponsorships summary (as of 2026-12-06) | `+Â¥45.00` | `Â¥45.00` |
+| `2026-12-04` | — | Program initialized | `¥0.00` / `$0.00` | `¥0.00` / `$0.00` |
+| `2026-12-06` | Afdian | Community sponsorships summary (as of 2026-12-06) | `+¥45.00` | `¥45.00` |
 | `2026-12-06` | Buy Me a Coffee | Community sponsorships summary (as of 2026-12-06) | `+$10.00` | `$10.00` |
-| `2026-12-14` | Afdian | Community sponsorships summary (2026-12-07 to 2026-12-14) | `+Â¥35.00` | `Â¥80.00` |
-| `2026-12-22` | Afdian | Community sponsorships summary (2026-12-15 to 2026-12-22) | `+Â¥60.00` | `Â¥140.00` |
+| `2026-12-14` | Afdian | Community sponsorships summary (2026-12-07 to 2026-12-14) | `+¥35.00` | `¥80.00` |
+| `2026-12-22` | Afdian | Community sponsorships summary (2026-12-15 to 2026-12-22) | `+¥60.00` | `¥140.00` |
 
 ### Payout Log
 
 | Date | Currency | Recipient / Purpose | Amount | Issue / PR | Status |
 |---|---|---|---:|---|---|
-| â€ | â€ | *No payouts yet* | â€ | â€ | â€ |
+| — | — | *No payouts yet* | — | — | — |
 
 ---
 

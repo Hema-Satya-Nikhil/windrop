@@ -1,4 +1,4 @@
-﻿# eduroam on Windows with an Intel AX201
+# eduroam on Windows with an Intel AX201
 
 This field report gives a working reference for the planned 802.1X station support. It covers one eduroam deployment. Other deployments may use a different EAP method or trust configuration.
 
@@ -14,7 +14,7 @@ Times are relative to the start of 802.1X authentication. Event IDs come from th
 
 | Elapsed | Event ID | Observation |
 | ---: | ---: | --- |
-| âˆ0.015 s | 11001 | The station associated with the access point. |
+| −0.015 s | 11001 | The station associated with the access point. |
 | 0.000 s | 12011 | Windows started 802.1X authentication with EAP type 25. |
 | 27.712 s | 12012 | 802.1X authentication succeeded. |
 | 27.740 s | 8001 | Windows reported the WLAN connection established. |

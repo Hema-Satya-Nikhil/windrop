@@ -1,6 +1,6 @@
-﻿# Architecture overview
+# Architecture overview
 
-English Â· [ç®€ä½ä¸­æ](ARCHITECTURE.zh-CN.md) Â· [Back to README](../README.md) Â· [How it works](HOW-IT-WORKS.md)
+English · [Back to README](../README.md) · [How it works](HOW-IT-WORKS.md)
 
 This is the architecture of Windrop `v3.3.4+` (Stable and newer). The client, written in Rust with GPUI, handles interaction. Rust engines transfer files, a Rust service manages the network adapter, and the radio drivers are written in C / C++.
 
@@ -8,63 +8,63 @@ Versions 3.2.x and earlier use a C# WPF client. Its source stays in `app/` and n
 
 ```mermaid
 flowchart TB
-    subgraph Peers["Nearby Devices Â· Six Sharing Protocols"]
+    subgraph Peers["Nearby Devices · Six Sharing Protocols"]
         direction LR
-        Apple["Apple Devices<br/>iPhone Â· iPad Â· Mac<br/>Native AirDrop (AWDL + BLE)"]
-        Android["OPPO Share phones<br/>OPPO Â· OnePlus Â· realme<br/>MTA v2 (BLE + LAN)"]
+        Apple["Apple Devices<br/>iPhone · iPad · Mac<br/>Native AirDrop (AWDL + BLE)"]
+        Android["OPPO Share phones<br/>OPPO · OnePlus · realme<br/>MTA v2 (BLE + LAN)"]
         Xiaomi["Xiaomi / HyperOS (Experimental)<br/>Xiaomi Share (LAN)"]
-        QsPeer["Quick Share Devices (Experimental)<br/>Pixel Â· Samsung Â· others"]
+        QsPeer["Quick Share Devices (Experimental)<br/>Pixel · Samsung · others"]
         HwPeer["Huawei / HarmonyOS (Experimental)<br/>Huawei Share (LAN)"]
         LocalSend["Cross-Platform Peers<br/>LocalSend v2 (mTLS LAN)"]
     end
 
     subgraph Store["Plugin Store (GitHub)"]
         direction LR
-        Official["Windrop-store (official)<br/>Listed after review Â· index.json signed (ECDSA P-256)"]
+        Official["Windrop-store (official)<br/>Listed after review · index.json signed (ECDSA P-256)"]
         Sources["Sources you add<br/>Any module or catalog repository (not reviewed)"]
     end
 
-    subgraph Client["User Session Â· Windrop.exe (Rust Â· GPUI)"]
+    subgraph Client["User Session · Windrop.exe (Rust · GPUI)"]
         direction TB
-        UI["User Interface<br/>Radar / List / Grid Â· Tray Â· Explorer Menu Â· Finder Window Â· Toasts"]
-        Modules["Module Layer (one plugin.json format)<br/>Settings â Plugins: Windrop's own modules on/off (modules.json)<br/>Settings â Store: install Â· update Â· from file Â· submit"]
+        UI["User Interface<br/>Radar / List / Grid · Tray · Explorer Menu · Finder Window · Toasts"]
+        Modules["Module Layer (one plugin.json format)<br/>Settings → Plugins: Windrop's own modules on/off (modules.json)<br/>Settings → Store: install · update · from file · submit"]
         Relay["Rule-Based Cross-Ecosystem Relay<br/>One-way / two-way per-device rules"]
-        subgraph Engines["Rust Protocol Engines Â· One process each, started on demand"]
+        subgraph Engines["Rust Protocol Engines · One process each, started on demand"]
             direction LR
-            AirDropEng["AirDrop (Windrop-engine.exe)<br/>mDNS Â· HTTPS 8771 Â· BLE Wake"]
-            subgraph Host["LAN Protocols (Windrop-engine.exe) Â· Loaded when on, released when off"]
+            AirDropEng["AirDrop (Windrop-engine.exe)<br/>mDNS · HTTPS 8771 · BLE Wake"]
+            subgraph Host["LAN Protocols (Windrop-engine.exe) · Loaded when on, released when off"]
                 direction LR
                 MtaEng["OPPO Share<br/>BLE + LAN"]
-                LsEng["LocalSend<br/>mTLS Â· 53317"]
-                QsEng["Quick Share<br/>mDNS Â· UKEY2"]
-                MiEng["Xiaomi Share<br/>Account Lyra both ways Â· QR fallback"]
+                LsEng["LocalSend<br/>mTLS · 53317"]
+                QsEng["Quick Share<br/>mDNS · UKEY2"]
+                MiEng["Xiaomi Share<br/>Account Lyra both ways · QR fallback"]
             end
-            HwEng["Huawei Share (Windrop-huaweishare.exe)<br/>Separate program Â· CoAP Â· DFile"]
-            Plugins["Third-Party Modules (Windrop-plugin-host.exe)<br/>AppContainer sandbox Â· JSON lines<br/>Enforced permissions Â· Own settings"]
+            HwEng["Huawei Share (Windrop-huaweishare.exe)<br/>Separate program · CoAP · DFile"]
+            Plugins["Third-Party Modules (Windrop-plugin-host.exe)<br/>AppContainer sandbox · JSON lines<br/>Enforced permissions · Own settings"]
         end
         UI --- Modules
         UI --- Relay
         Relay <--> AirDropEng
         Relay <--> Host
         Relay <--> HwEng
-        Modules -. "on/off Â· install" .-> Host
-        Modules -. "on/off Â· install" .-> HwEng
-        Modules -. "on/off Â· install" .-> Plugins
+        Modules -. "on/off · install" .-> Host
+        Modules -. "on/off · install" .-> HwEng
+        Modules -. "on/off · install" .-> Plugins
     end
 
     subgraph NetSvc["Virtual Interfaces & System Service"]
         direction LR
-        Awdl["awdl0 Virtual Interface<br/>Wintun IPv6 Â· awdld (OWL AWDL Stack)"]
+        Awdl["awdl0 Virtual Interface<br/>Wintun IPv6 · awdld (OWL AWDL Stack)"]
         Lan["LAN Data Path (IPv4)<br/>Windrop TAP Adapter<br/>or Native Windows Wi-Fi / Ethernet"]
-        Svc["WindropService (Rust Â· SYSTEM)<br/>Also run by Windrop-engine.exe<br/>Card Catalog Â· Concurrent / On-Demand Â· Wi-Fi Manager Â· Watchdogs<br/>One backend per vendor: Intel / MediaTek / Realtek<br/>One chip module per chip family (launch and behaviour)"]
+        Svc["WindropService (Rust · SYSTEM)<br/>Also run by Windrop-engine.exe<br/>Card Catalog · Concurrent / On-Demand · Wi-Fi Manager · Watchdogs<br/>One backend per vendor: Intel / MediaTek / Realtek<br/>One chip module per chip family (launch and behaviour)"]
     end
 
     subgraph Driver["Pure User-Mode Radio & Hardware (No Kernel Driver by Default)"]
         direction TB
-        Fw["Wi-Fi Firmware<br/>Downloaded per card at setup Â· SHA-256 checked"]
-        Radio["5 User-Mode Radio Programs (C / C++ Â· one per chip)<br/>Intel: iwxradio (AX200~AX211 / AX203 / 9560 / BE200 / BE201 / BE211)<br/>MediaTek: mtradio (MT7902 / MT7925 / MT7927) Â· mtkradio (MT7920 / MT7921 / MT7922)<br/>Realtek: devourer (RTL8852BE / CE / RTL8822CE / USB RTL8832CU Â· 8821CU) Â· rtw89radio (RTL8922AE), AirDrop only"]
-        Proxy["UMDF Register-Proxy Driver (winawdl_regproxy) Â· WinUSB for USB cards<br/>User-Mode DMA Â· No Secure Boot Off / No Test Signing"]
-        Nic["PCIe / CNVi / USB Wi-Fi Card<br/>MAC 0: AWDL (ch 6 / 44 / 149) Â· MAC 1: Router Wi-Fi Station"]
+        Fw["Wi-Fi Firmware<br/>Downloaded per card at setup · SHA-256 checked"]
+        Radio["5 User-Mode Radio Programs (C / C++ · one per chip)<br/>Intel: iwxradio (AX200~AX211 / AX203 / 9560 / BE200 / BE201 / BE211)<br/>MediaTek: mtradio (MT7902 / MT7925 / MT7927) · mtkradio (MT7920 / MT7921 / MT7922)<br/>Realtek: devourer (RTL8852BE / CE / RTL8822CE / USB RTL8832CU · 8821CU) · rtw89radio (RTL8922AE), AirDrop only"]
+        Proxy["UMDF Register-Proxy Driver (winawdl_regproxy) · WinUSB for USB cards<br/>User-Mode DMA · No Secure Boot Off / No Test Signing"]
+        Nic["PCIe / CNVi / USB Wi-Fi Card<br/>MAC 0: AWDL (ch 6 / 44 / 149) · MAC 1: Router Wi-Fi Station"]
         Fw --> Radio
         Radio --> Proxy --> Nic
     end
@@ -122,6 +122,6 @@ Built-in modules and third-party plugins share the `plugin.json` format. `Windro
 
 Rust engines handle all six built-in protocols shown in the diagram. See [protocol routing](../rust/crates/Windrop-core/src/transport.rs), the [Rust workspace](../rust/Cargo.toml), and the [changelog](../CHANGELOG.md).
 
-Further reading: [Design notes](DESIGN.md) Â· [Client and service](CLIENT.md)
+Further reading: [Design notes](DESIGN.md) · [Client and service](CLIENT.md)
 
 

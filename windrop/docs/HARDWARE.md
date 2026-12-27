@@ -1,4 +1,4 @@
-﻿# Wi-Fi card support by chipset
+# Wi-Fi card support by chipset
 
 Windrop drives the Wi-Fi chip itself from user mode, so every chip family
 needs its own backend. See [Supported cards](CARDS.md#supported-hardware) for
@@ -7,7 +7,7 @@ to add a card.
 
 ## Which card do I have?
 
-Run the diagnostic report (Start menu â *Windrop - diagnostic report*). On a
+Run the diagnostic report (Start menu → *Windrop - diagnostic report*). On a
 PC without Windrop, download [`installer/report.ps1`](../installer/report.ps1)
 and run `powershell -ExecutionPolicy Bypass -File report.ps1`; it needs no
 Windrop install. Without a supported card, its *Summary* names the card it
@@ -44,7 +44,7 @@ a card or administrator rights.
 | Broadcom | `14E4:*` | very low | No open driver path on Windows. |
 | **Realtek RTL8832CU / RTL8852CU USB** (C8852C die) | `USB\VID_2357&PID_0150` | **built-in, experimental (on demand)** | The RTL USB radio (`Windrop-radio-rtl.exe --usb 2357:0150`) drives the C8852C die over libusb/WinUSB, with no PCIe register proxy and no BAR. Needs a WinUSB binding (administrator); the card is offline while AirDrop has it and is handed back to the Realtek/TP-Link driver afterwards. |
 | **Realtek RTL8821CU USB** (Jaguar2 C8821C) | `USB\VID_0BDA&PID_C820&MI_02` | **built-in, experimental (on demand)** | The same RTL USB radio (`Windrop-radio-rtl.exe --usb 0bda:c820`) reaches devourer's Jaguar2 HAL by the SYS_CFG2 chip-id 0x09. 1T1R, 40 MHz HT MCS7/40 on 5 GHz (20 MHz on 2.4 GHz), one spatial stream in `awdld`; `DEVOURER_JAGUAR2_8821C` and the RTL8821CU bring-up fixes come from `scripts/patch-radio-8821cu.py`. WinUSB on the MI_02 function, no BAR. |
-| **Realtek RTL8811CU USB** (Jaguar2 C8821C, single Wi-Fi interface) | `USB\VID_0BDA&PID_C811` | **built-in, experimental (on demand)** | The same RTL USB radio (`Windrop-radio-rtl.exe --usb 0bda:c811`) over WinUSB; 1T1R, 40 MHz HT MCS7/40 on 5 GHz, 20 MHz on 2.4 GHz. iPhoneâPC AirDrop verified (4 files, ~0.2 MiB/s); PCâiPhone not tested. |
+| **Realtek RTL8811CU USB** (Jaguar2 C8821C, single Wi-Fi interface) | `USB\VID_0BDA&PID_C811` | **built-in, experimental (on demand)** | The same RTL USB radio (`Windrop-radio-rtl.exe --usb 0bda:c811`) over WinUSB; 1T1R, 40 MHz HT MCS7/40 on 5 GHz, 20 MHz on 2.4 GHz. iPhone→PC AirDrop verified (4 files, ~0.2 MiB/s); PC→iPhone not tested. |
 | Other USB adapters | `USB\VID_*` | not planned | The register proxy and the DMA code are PCIe only; other USB chips need their own transport. |
 
 ### Realtek RTL8852CE
@@ -152,7 +152,7 @@ declared capability without its calls into a compile error.
 | Largest `--tx-window` | 64 | 64 | 8 |
 
 At start the radio logs one line with its backend's set, for example
-`radio: backend iwx: station yes, firmware-scan yes, rx-ba yes, â€¦, tx-window up to 64`
+`radio: backend iwx: station yes, firmware-scan yes, rx-ba yes, …, tx-window up to 64`
 (worded so the diagnostic report's and the service's patterns ignore it).
 `iwx_selftest` (run by `scripts/build-radio.ps1`, so on every CI build)
 checks the matrix, refuses inconsistent sets, checks each per-capability

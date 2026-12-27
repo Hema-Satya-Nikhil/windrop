@@ -1,6 +1,6 @@
-﻿# Troubleshooting, restore and diagnostic report
+# Troubleshooting, restore and diagnostic report
 
-English Â· [ç®€ä½ä¸­æ](SUPPORT.zh-CN.md) Â· [Back to README](../README.md)
+English · [Back to README](../README.md)
 
 ## Troubleshooting
 
@@ -9,10 +9,10 @@ English Â· [ç®€ä½ä¸­æ](SUPPORT.zh-CN.md) Â· [Back to README](../RE
 | iPhone doesn't see the PC | Set the iPhone's AirDrop to *Everyone for 10 Minutes* (or *Contacts Only* if this PC has an Apple ID identity), toggle it off and on to clear stale cache, and keep the phone unlocked nearby. On stuck iOS 18+ AWDL stacks, **restart the phone** |
 | The PC takes long to find the iPhone | Make sure Bluetooth is enabled: the PC wakes iPhones via a BLE beacon. When it cannot send one, the diagnostic report shows `beacon: false` and the reason |
 | Sending to the iPhone is slow | If Windrop's 5 GHz Wi-Fi is on a different channel from AirDrop (44 or 149), throughput drops. Disconnect Wi-Fi in Windrop, move the router to the same channel, or turn on cross-channel time sharing in Advanced settings |
-| AirDrop stops working once Windrop joins Wi-Fi | The router's 5 GHz channel differs from AirDrop's (44 or 149): enable *Settings â Adapter & advanced â Time sharing when Wi-Fi and AirDrop use different channels*, or disconnect Wi-Fi in Windrop if the PC uses Ethernet ([#35](../../../issues/35)) |
+| AirDrop stops working once Windrop joins Wi-Fi | The router's 5 GHz channel differs from AirDrop's (44 or 149): enable *Settings → Adapter & advanced → Time sharing when Wi-Fi and AirDrop use different channels*, or disconnect Wi-Fi in Windrop if the PC uses Ethernet ([#35](../../../issues/35)) |
 | The PC shows up twice on the iPhone | Cached record from an earlier run. Toggle AirDrop off and on on the iPhone |
 | `v3.3+` first install fails to fetch firmware | `v3.3+` installers (~19 MB) download only your card's firmware on demand and verify its SHA-256. Ensure internet / proxy access on first install and retry |
-| Custom Windows system font causes hover or UI issues | Upgrade to `v3.3.6+`, which validates Windows system fonts with automatic fallback and adds a **UI font** selector under *Settings â General* |
+| Custom Windows system font causes hover or UI issues | Upgrade to `v3.3.6+`, which validates Windows system fonts with automatic fallback and adds a **UI font** selector under *Settings → General* |
 | Legacy `.nekotheme` XAML styles don't apply after upgrading to `v3.3.4+` | `v3.3.4+` uses the native Rust + GPUI client: it reuses `.nekotheme` colors, backdrop materials, and corner radii, but no longer executes legacy WPF `styles.xaml`. Stay on `v3.2.0` from Releases if you need WPF XAML themes |
 | No internet | Open **Wi-Fi** from the bottom of the left rail or tray menu and verify connection. The network may require captive-portal login, or be WPA3-only / 802.1X Enterprise (see [Using Windrop](USAGE.md)) |
 | Sites stop loading when you enable Clash TUN | Enable the built-in **Clash TUN switching** plugin, or manually [set the outbound interface to Windrop](#flclash-and-mihomo-tun) |
@@ -31,16 +31,16 @@ If FlClash or mihomo starts TUN successfully but sites that worked with TUN off 
 Get-NetRoute -AddressFamily IPv4 -DestinationPrefix '0.0.0.0/0' | Format-Table InterfaceAlias, NextHop
 ```
 
-If the adapter has no default route, check the connection in Windropâ€™s **Wi-Fi** panel first.
+If the adapter has no default route, check the connection in Windrop’s **Wi-Fi** panel first.
 
-- In **FlClash for Windows (v0.9.5)**, open **Network â Options**, set **Outbound interface** to **Custom** and enter the alias in **Interface name** (normally `Windrop`).
+- In **FlClash for Windows (v0.9.5)**, open **Network → Options**, set **Outbound interface** to **Custom** and enter the alias in **Interface name** (normally `Windrop`).
 - In **mihomo**, set `interface-name: "Windrop"` at the top level of the active YAML configuration, using the alias shown above. Reload the configuration. [mihomo outbound interface setting](https://wiki.metacubex.one/en/config/general/#outbound-interface)
 
 An explicit outbound interface takes precedence over `tun.auto-detect-interface`. Enable TUN and retry the same site. When you switch to another internet connection, restore the previous interface setting (remove the YAML entry if you added it) and reload the client configuration.
 
 #### Follow Windrop's connection automatically
 
-Windrop turns on the **Clash TUN switching** module when it finds the TUN adapter of a Clash client with a mihomo core (since v2.8.8). You can also add or remove it in **Settings â Plugins**; once removed, it is not turned on by itself again. The watcher starts at sign-in and discovers compatible running proxy cores.
+Windrop turns on the **Clash TUN switching** module when it finds the TUN adapter of a Clash client with a mihomo core (since v2.8.8). You can also add or remove it in **Settings → Plugins**; once removed, it is not turned on by itself again. The watcher starts at sign-in and discovers compatible running proxy cores.
 
 The same rules apply to every adapter supported by Windrop. The watcher uses the exact TAP ID reported by the service with a live IPv4 address and gateway.
 
@@ -62,7 +62,7 @@ The core must support reading and updating `interface-name` via `/configs`. Orig
 
 ## Something went wrong? One-click restore
 
-Start menu â **Windrop - restore Windows Wi-Fi** (or double-click `restore.cmd` in `C:\Program Files\Windrop`). It is standalone (works even if Windrop's install folder is damaged), stops Windrop, hands PCIe, CNVi, or USB adapters back to their vendor driver, removes Windrop's driver packages, and brings Windows Wi-Fi back regardless of what state the card was left in. Windrop stays installed â€ rerun the installer whenever you want to re-enable it. See `C:\ProgramData\Windrop\restore.log` for the recovery log.
+Start menu → **Windrop - restore Windows Wi-Fi** (or double-click `restore.cmd` in `C:\Program Files\Windrop`). It is standalone (works even if Windrop's install folder is damaged), stops Windrop, hands PCIe, CNVi, or USB adapters back to their vendor driver, removes Windrop's driver packages, and brings Windows Wi-Fi back regardless of what state the card was left in. Windrop stays installed — rerun the installer whenever you want to re-enable it. See `C:\ProgramData\Windrop\restore.log` for the recovery log.
 
 > Note: `v3.3+` binds radio child processes to a Windows Job object under `WindropService`, so even an unexpected service crash terminates the radio cleanly instead of leaving the card wedged.
 
@@ -70,10 +70,10 @@ Start menu â **Windrop - restore Windows Wi-Fi** (or double-click `restore.cmd`
 
 Logs are what let us fix things, especially on cards we don't have. Please attach them to every [issue](../../../issues).
 
-1. Open **About & Updates** (the `â˜` icon at the bottom of the left rail) and click **Generate diagnostic reportâ€¦** (also available from Start menu â **Windrop - diagnostic report** or the tray menu). Click **Collect logs** beside it if you need the raw log bundle. Allow the administrator prompt so service logs and driver state can be read.
+1. Open **About & Updates** (the `ⓘ` icon at the bottom of the left rail) and click **Generate diagnostic report…** (also available from Start menu → **Windrop - diagnostic report** or the tray menu). Click **Collect logs** beside it if you need the raw log bundle. Allow the administrator prompt so service logs and driver state can be read.
 2. Two files appear on your Desktop and the report opens automatically:
-   - `Windrop-report-<time>.md`: a summary, step-by-step radio startup checks (driver bind â firmware â PNVM â init â ready), system/card/driver/network/Bluetooth info, unified `Windrop-engine.exe` AirDrop worker status, a discovery timeline with timing breakdowns, and key log lines (with stale logs flagged). It is also copied to your clipboard â€ **paste it directly into the issue**.
-   - `Windrop-logs-<time>.txt`: the full redacted logs â€ **drag it into the issue** as an attachment.
+   - `Windrop-report-<time>.md`: a summary, step-by-step radio startup checks (driver bind → firmware → PNVM → init → ready), system/card/driver/network/Bluetooth info, unified `Windrop-engine.exe` AirDrop worker status, a discovery timeline with timing breakdowns, and key log lines (with stale logs flagged). It is also copied to your clipboard — **paste it directly into the issue**.
+   - `Windrop-logs-<time>.txt`: the full redacted logs — **drag it into the issue** as an attachment.
 3. SSIDs, MAC and private IP addresses, your user name, and computer name are replaced with placeholders such as `<SSID-1>` and `<MAC-2>`. Nothing is uploaded automatically. Review the file before posting.
 
 **On an older Windrop or before installing**, download [`installer/report.ps1`](../installer/report.ps1) and run `powershell -ExecutionPolicy Bypass -File report.ps1`. You can also inspect local logs manually:
@@ -83,7 +83,7 @@ Logs are what let us fix things, especially on cards we don't have. Please attac
 | `C:\ProgramData\Windrop\service.log` (and `service.log.1`) | the service, radio (firmware, AWDL, Wi-Fi), and `awdld` (administrator read access) |
 | `%LocalAppData%\Windrop\engine.log` (and `engine.log.old`) | AirDrop and LAN protocol engines: discovery, Bluetooth beacon, transfers |
 | `%LocalAppData%\Windrop\airdrop-speed.log` | AirDrop receive phase timing and throughput samples |
-| `%LocalAppData%\Windrop\appleid\appleid.log` | Apple ID sign-in & Anisette helper log (auto-redacted in diagnostic reports and exportable from Settings â Accounts) |
+| `%LocalAppData%\Windrop\appleid\appleid.log` | Apple ID sign-in & Anisette helper log (auto-redacted in diagnostic reports and exportable from Settings → Accounts) |
 | `C:\ProgramData\Windrop\install.log` | installer: on-demand firmware download, driver, TAP adapter, firewall, service |
 | `C:\ProgramData\Windrop\restore.log` | one-click restore log |
 

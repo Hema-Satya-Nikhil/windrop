@@ -1,78 +1,76 @@
-﻿# Windropï¼šWindows å®¢æˆ·ç«¯ä¸ŽæœåŠ¡è®¾è®¡
+# Windrop: Windows Client & Service Design
 
-## 3.3.4+ æ­£å¼çˆï¼ˆRust + GPUIï¼
+## 3.3.4+ Official Release (Rust + GPUI)
 
-å®è£åŒå¥å£æ˜¯ `rust/crates/Windrop-gpui` çŸæˆçš `Windrop.exe`ï¼Œé€šè¿å±äº«æŽ§åˆ¶å™¨ä½¿ç¨ `Windrop-core` ä¸Ž `Windrop-desktop`ã€GPUI åŽŸçŸæ¸²æŸç»Ÿä¸€ä¾§è¾¹æ çªå£ä¸Ž Windows Fluent æè´¨ï¼ˆMica / Mica Alt / Acrylic / çº¯è²ï¼ï¼Œ`Windrop-win-shell` å¤çåŽŸçŸæ˜ç˜ã€å¿«æ·é®ã€é€šçŸ¥åŒææ¾ï¼ç»Ÿä¸€å¼æŽ `Windrop-engine.exe` è´Ÿè´£ `WindropService` ä¸Žäºå¤§åç½®åè®®ï¼ŒåŽä¸ºåˆäº«ï¼ˆ`Windrop-huaweishare.exe`ï¼ä¸Žç¬¬ä¸æ¹æä»¶å®¿ä¸»ï¼ˆ`Windrop-plugin-host.exe`ï¼ç¬ç«è¿è¡Œã€æ©æœŸ Tauri / WebView2 è¯éªŒåˆæ¯å·²å¼ƒç¨ï¼Œä¸åæ˜¯å®è£æˆæžå»ºä¾èµã€ä¸æ¹æ©æœŸçšè¿ç¨ä¸Žè®¾è®¡è¯´æ˜Žä»é€ç¨äºŽæœåŠ¡ç®¡éä¸Žäº¤äºåŽŸåˆ™ï¼Œæ¶åŠæ§çˆ WPF çšéƒ¨åˆä»ä½œåŽå²å¯¹ç§ã€
+The installer entry point is `Windrop.exe`, produced by `rust/crates/Windrop-gpui`, which uses `Windrop-core` and `Windrop-desktop` through a shared controller. GPUI renders the unified sidebar window natively with Windows Fluent materials (Mica / Mica Alt / Acrylic / solid color); `Windrop-win-shell` handles the native tray, hotkeys, notifications, and drag-and-drop; the unified engine `Windrop-engine.exe` runs `WindropService` and the five built-in protocols, while Huawei Share (`Windrop-huaweishare.exe`) and the third-party plugin host (`Windrop-plugin-host.exe`) run independently. The early Tauri / WebView2 experimental branches are deprecated and are no longer installation or build dependencies. The earlier process and design notes below still apply to the service pipeline and interaction principles; the parts referring to the legacy WPF version are kept only for historical comparison.
 
-### æ­£å¼çˆä¸Žåžé€€æžå»º
+### Official Release vs. Rollback Builds
 
-åœ¨å·å¤æžå»ºä¾èµçš Windows ä¸»æœºä¸Šè¿è¡Œä»¥ä¸å½ä»¤ä¹ä¸€ã€ä¸¤æ¡è·¯å¾å±ç¨æœåŠ¡åŒåè®®è¿ç¨ï¼Œä¸å±ç¨å®¢æˆ·ç«¯æˆæšå­˜ç®å½ã€
+On a Windows host with the build dependencies, run one of the following commands. Both paths share the service and protocol processes, but not the client or the staging directories.
 
-| ç¨é€ | å½ä»¤ï¼ˆPowerShellï¼ | æšå­˜ç®å½ | äº§ç© |
+| Purpose | Command (PowerShell) | Staging directory | Artifact |
 |---|---|---|---|
-| æ­£å¼çˆ / é¢è§ˆçˆï¼Œé»˜è®¤ | `.\scripts\build-installer.ps1 -ClientBackend rust` | `build\stage` | `Windrop-<version>-setup.exe` |
-| åŽå²åžé€€ï¼ˆæ§çˆ WPFï¼ | `.\scripts\build-installer.ps1 -ClientBackend wpf` | `build\stage-wpf` | `rollback-wpf-<version>-setup.exe` |
+| Official / preview build, default | `.\scripts\build-installer.ps1 -ClientBackend rust` | `build\stage` | `Windrop-<version>-setup.exe` |
+| Historical rollback (legacy WPF) | `.\scripts\build-installer.ps1 -ClientBackend wpf` | `build\stage-wpf` | `rollback-wpf-<version>-setup.exe` |
 
-åžé€€æžå»ºè¦æ± .NET 8 SDK åŒ `app/` ä¸­çšåŽŸå®¢æˆ·ç«¯æºç ï¼Œä¸ä¾èµ WebView2ã€ä¸¤å¥å®è£å™¨ä½¿ç¨åŒä¸€åºç¨ IDï¼Œä¸èƒ½å¹¶è¡Œå®è£ã€ä¸»çº¿åå¸ƒä¸Žé¢è§ˆå·¥ä½œæµé»˜è®¤æžå»º GPUI åŒï¼ˆçº¦ 19 MBï¼ï¼Œå¦éœ€åžé€€ä¹Ÿå¯ç´æŽ¥ä¸è½½ Releases ä¸­çš `v3.2.0`ã€
+The rollback build requires the .NET 8 SDK and the legacy client sources in `app/`, and does not depend on WebView2. Both installers use the same app ID and cannot be installed side by side. The mainline release and preview workflows build the GPUI package (about 19 MB) by default; if you need the rollback, you can also download `v3.2.0` directly from Releases.
 
-### ä»Žæºç è¿è¡Œï¼ˆWindowsï¼ŒRust + GPUIï¼
+### Run from Source (Windows, Rust + GPUI)
 
 ```powershell
 cargo build --manifest-path rust/Cargo.toml --workspace --bins --locked
 .\rust\target\debug\Windrop.exe --background
 ```
 
-æ™®é€šå¯åŠ¨æå¼€ä¸»çªå£ï¼Œä¼ å¥æä»¶è·¯å¾æå¼€å¾åé€åˆè¡¨ã€`--snapshot DIR --lang zh --light` èµ°éšç¦»çšç¦»çº¿ç¤ºä¾ï¼Œä¸è¿žæŽ¥ç³»ç»ŸæœåŠ¡ã€æ¡Œé¢è®¾ç½®è½¬æ¢ã€ç³»ç»Ÿæä½œåŒåè®®è·¯ç±ä½äºŽ `rust/crates/Windrop-desktop/` ä¸Ž `rust/crates/Windrop-gpui/`ã€ä¸ææ¶åŠæ§çˆ WPF çšéƒ¨åˆä»ä½œè¡Œä¸ºå¯¹ç§ã€
+A normal launch opens the main window; passing file paths opens the to-send list. `--snapshot DIR --lang zh --light` runs the isolated offline demo and does not connect to the system service. Desktop settings conversion, system operations, and protocol routing live in `rust/crates/Windrop-desktop/` and `rust/crates/Windrop-gpui/`. The parts below that refer to the legacy WPF version are for behavioral comparison only.
 
-ç®æ ï¼šåƒ Windows èªå¸¦åŠŸèƒ½ä¸€æ ·ç¨ AirDropã€è£ä¸€æ¬¡ï¼Œä¹åŽä¸åå¼¹ UACï¼å¹³æ¶ Wi-Fi ç§å¸¸ä¸Šç½ï¼æ¶æä»¶èµ°ç³»ç»Ÿé€šçŸ¥ï¼Œåæä»¶èµ°èµæºç®¡çå™¨å³é®èœåã€
+Goal: use AirDrop like a built-in Windows feature. Install once, and no more UAC prompts afterwards; Wi-Fi keeps working normally for everyday browsing; incoming files arrive via system notifications, and outgoing files go through the Explorer right-click menu.
 
-## 1. è¿ç¨ç»æž
+## 1. Process Structure
 
 ```
-âŒâ€â€â€â€â€â€â€â€â€â€â€â€â€ ç¨æˆ·ä¼šè¯ â€â€â€â€â€â€â€â€â€â€â€â€â€â        âŒâ€â€â€â€â€â€â€â€â€â€â€â€ ä¼šè¯ 0ï¼ˆSYSTEMï¼â€â€â€â€â€â€â€â€â€â€â€â€â
-â Windrop.exeï¼ˆRust æ˜ç˜å®¢æˆ·ç«¯ï¼     â ç®¡é   â WindropServiceï¼ˆWindows æœåŠ¡ï¼          â
-â Â· æ˜ç˜å¾æ ã€åé€çªå£ã€è®¾ç½®          âââ€â€â€â€â€â€âºâ Â· ç½å¡å½å±žï¼šIntel é©±åŠ¨ â ä»£çé©±åŠ¨         â
-â Â· ç³»ç»Ÿé€šçŸ¥ï¼ˆæŽ¥å/æç»ï¼             â\\.\pipeâ Â· å¯åœ Windrop-radio / awdld / å¼æŽ     â
-â Â· å³é®â€œç¨ Windrop åé€â€å¥å£        â\Windropâ Â· ä¿¡é/å½å®¶ç ç­ç¥ï¼ˆ6 â 44/149ï¼          â
-â Â· èç™å¹¿æ­çå¬ï¼ˆæŒéœ€å¤éï¼          â        â Â· æ¶åä»»åŠ¡ã€è¿åº¦ã€å·²æŽ¥æ¶æä»¶              â
-ââ€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â˜        ââ€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â€â˜
+┌───────────── User Session ─────────────┐        ┌──────────── Session 0 (SYSTEM) ────────────┐
+│ Windrop.exe (Rust tray client)         │ Pipe   │ WindropService (Windows service)           │
+│ · Tray icon, send window, settings     │◄──────►│ · NIC ownership: Intel driver ⇄ proxy driver│
+│ · System notifications (accept/reject) │\\.\pipe│ · Start/stop Windrop-radio / awdld / engine │
+│ · Right-click "Send with Windrop" menu │\Windrop│ · Channel/country-code policy (6 → 44/149) │
+│ · Bluetooth advert listener (wake)     │        │ · Transfers, progress, received files      │
+└────────────────────────────────────────┘        └────────────────────────────────────────────┘
 ```
 
-- æœåŠ¡ä»¥ LocalSystem è¿è¡Œï¼šéé¡µåå­˜ï¼ˆDMAï¼ã€åˆæ¢é©±åŠ¨ã€åˆå»º Wintun/TAP é€éå™¨ã€è¯»å Wi-Fi éç½®æä»¶ï¼Œéƒ½ä¸åéœ€è¦ UACã€
-- å®¢æˆ·ç«¯ä¸éœ€è¦ç®¡çå˜æƒé™ï¼Œå¼€æœºéšç¨æˆ·ç™»å½å¯åŠ¨ï¼ˆ`HKCU\...\Run`ï¼ï¼Œåªèƒ½è¿žæœ¬æœºç®¡éï¼Œç®¡é ACL åªåè®¸äº¤äºç¨æˆ·åŒ SYSTEMã€
+- The service runs as LocalSystem: locked memory pages (DMA), driver switching, creating Wintun/TAP adapters, and reading Wi-Fi profiles no longer require UAC.
+- The client needs no administrator rights, starts with user logon (`HKCU\...\Run`), can only connect to the local pipe, and the pipe ACL only allows the interactive user and SYSTEM.
 
-## 2. èç½ä¸Ž AirDrop çšå³ç³»ï¼ˆä¸ç§æ¨¡å¼ï¼Œè®¾ç½®éŒå¯é€ï¼
+## 2. Relationship Between Networking and AirDrop (three modes, selectable in settings)
 
-| æ¨¡å¼ | è¡Œä¸º | ä»£ä»· |
+| Mode | Behavior | Cost |
 |---|---|---|
-| **åŒæ¶**ï¼ˆé»˜è®¤ï¼Œæ¯æŒæ¶ï¼ | ç¨æˆ·æ€é©±åŠ¨åŒæ¶å¼€ä¸¤ä¸ª MAC ä¸Šä¸æï¼šä¸€ä¸ª BSS_STA è¿žä½ çšè·¯ç±å™¨ï¼Œä¸€ä¸ª LISTENER åš AWDLï¼Œåºä»¶åˆæ¶åˆæ¢ä¿¡éï¼ˆä¸Ž ForbiddenItlwm çš coex æ¨¡å¼ç¸åŒï¼ã€Windows çœåˆ°çšç½ç»œæ˜¯ä¸€ä¸ª TAP ä»¥å¤ªç½é€éå™¨ï¼ŒDHCP/ARP ç±ç³»ç»Ÿèªå·±å®Œæˆ | åªæ¯æŒ WPA2-PSK / å¼€æ¾ç½ç»œï¼WPA3ã€ä¼ä¸šç½é€€åžâ€œæŒéœ€â€ |
-| æŒéœ€ | å¹³æ¶ç½å¡åœ¨ Intel é©±åŠ¨ä¸æ­£å¸¸ä¸Šç½ï¼ææœºæå¼€ AirDrop æ¶ï¼ˆèç™å¹¿æ­ï¼æˆä½ ç¹â€œåé€â€æ¶ï¼ŒæœåŠ¡æŽ¥ç®¡ç½å¡ï¼Œä¼ å®ŒèªåŠ¨è¿˜åž | ä¼ è¾æœŸé´æ­ç½å åç§ |
-| å³é­ | å·²èç½çš MT7925 ä¿ç™ station TAPï¼Œåªåœ awdldã€å¶ä»æƒåµä¸å°ç½å¡äº¤ç»™ Windows | â€ |
+| **Simultaneous** (default, when supported) | A user-mode driver opens two MAC contexts at once: one BSS_STA connected to your router, one LISTENER doing AWDL; the firmware time-shares channels (same as ForbiddenItlwm's coex mode). The network Windows sees is a TAP Ethernet adapter; DHCP/ARP is handled by the system itself | Only WPA2-PSK / open networks are supported; WPA3 and enterprise networks fall back to "on-demand" |
+| On-demand | Normally the NIC browses the internet under the Intel driver; when your phone opens AirDrop (Bluetooth advert) or you click "Send", the service takes over the NIC and hands it back automatically when the transfer finishes | Internet drops for tens of seconds during the transfer |
+| Off | An already-connected MT7925 keeps its station TAP; only awdld is stopped. In other cases the NIC is handed back to Windows | — |
 
-â€œåŒæ¶â€æ¨¡å¼çšè¿žæŽ¥åæ°ï¼ˆSSIDã€BSSIDã€ä¿¡éã€å¯ç ï¼åœ¨æŽ¥ç®¡ç½å¡åï¼Œç±æœåŠ¡é€šè¿ WLAN API ä»Ž Windows å½åè¿žæŽ¥åŒéç½®æä»¶éŒè¯»åºï¼Œç¨æˆ·ä¸éœ€è¦éæ°è¾å¥ã€
+The connection parameters for "Simultaneous" mode (SSID, BSSID, channel, password) are read by the service from Windows' current connection and profile via the WLAN API before it takes over the NIC; the user does not need to re-enter them.
 
-## 3. çŒé¢ï¼ˆéµå¾ª Windows 11 è®¾è®¡è§èŒƒï¼
+## 3. UI (following the Windows 11 design specifications)
 
-- **æ˜ç˜å¾æ **ï¼šçŠ¶æ€ç¨å¾æ å˜åŒè¡¨ç¤ºï¼ˆç©ºé² / å¯è¢«åçŽ° / ä¼ è¾ä¸­ï¼ã€å·¦é®æå¼€åé€çªå£ï¼Œå³é®èœåï¼š
-  - æå¼€ Windrop
-  - æŽ¥æ¶ï¼šå³é­ / ä»é™èç³»äººï¼ˆ2.1.0 èµ·ï¼Œéœ€åœ¨ è®¾ç½® â Apple ID æå¼€å®žéªŒå¼€å³å¹¶æœ Apple ID èº«ä»½ï¼/ æ€æœäºº 10 åˆéŸ
-  - è®¾ç½®â€¦ / é€€åº
-- **åé€çªå£**ï¼šMica èƒŒæ™¯ã€ç³»ç»Ÿå¼ºè°ƒè²ã€è·Ÿéšæµè²/æ·±è²ä¸»é¢˜ã€åœè§ã€ä¸ŠåŠéƒ¨åˆæ˜¯é™è¿è®¾å¤ï¼Œä¸åŠéƒ¨åˆæ˜¯å¾åé€æä»¶ï¼ˆå¯æå¥ï¼ã€ç¹è®¾å¤å¼€å§åé€ï¼Œè¿åº¦æ˜¾ç¤ºåœ¨è®¾å¤å¡çä¸Šã€
-- **æŽ¥æ¶**ï¼šç³»ç»Ÿé€šçŸ¥ï¼ˆToastï¼ï¼Œæ é¢˜â€œiPhone æƒ³åé€ 2 å¼ ç§çâ€ï¼ŒæŒé®â€œæŽ¥å / æç»â€ã€ç¹æŒé®ç¨ `Windrop:` åè®®æ¿€æ´»å®¢æˆ·ç«¯ï¼ˆæœªæåŒåºç¨çšæ ååšæ³ï¼Œä¸éœ€è¦ COM æ¿€æ´»å™¨ï¼ã€å®ŒæˆåŽååä¸€æ¡â€œå·²ä¿å­˜åˆ° ä¸è½½\Windropâ€ï¼Œç¹å»æå¼€æä»¶å¤¹ã€
-- **èµæºç®¡çå™¨**ï¼š
-  - å³é®èœåâ€œç¨ Windrop åé€â€ï¼šä¼˜åˆé€šè¿ MSIX ç¨€çåŒ `Windrop.shell`ï¼ˆ`IExplorerCommand`ï¼Œæ¯æŒå¤šé€ï¼ç»Ÿä¸€æä¾ Windows 11 ä¸€çº§èœåä¸Ž Windows 10/11 ç»å¸èœåå¥å£ï¼ä»å½ç¨€çåŒä¸å¯ç¨æˆæ³¨åŒå¤±è´¥æ¶ï¼Œæåžé€€å™å¥ä¼ ç»Ÿæ³¨åŒè¡¨é®ï¼ˆ`HKCU\Software\Classes\*\shell\Windrop` ä¸Ž `Directory\shell\Windrop`ï¼ï¼Œé¿ååœ¨ç»å¸èœåä¸­éå¤åºçŽ°ä¸¤é¡¹ã€
-  - â€œåé€åˆ° â Windropâ€å¿«æ·æ¹å¼ï¼Œä¸¤ä¸ªå¥å£éƒ½æå¼€åé€çªå£å¹¶å¸¦ä¸Šæä»¶ã€
-- **è®¾ç½®**ï¼šè®¾å¤åç§°ã€ä¿å­˜ä½ç½®ã€èç½æ¨¡å¼ã€å¼€æœºå¯åŠ¨ã€æ€»æ˜¯æŽ¥åçšè®¾å¤åˆè¡¨ã€
+- **Tray icon**: state is shown through icon changes (idle / discoverable / transferring). Left-click opens the send window; right-click menu:
+  - Open Windrop
+  - Receive: Off / Contacts only (since 2.1.0; requires turning on the experimental switch in Settings → Apple ID and having an Apple ID identity) / Everyone for 10 minutes
+  - Settings… / Quit
+- **Send window**: Mica background, system accent color, follows the light/dark theme, rounded corners. The top half shows nearby devices, the bottom half shows the files to send (drag-and-drop supported). Click a device to start the transfer; progress is displayed on the device card.
+- **Receive**: system notification (Toast) with the title "iPhone wants to send 2 photos" and the buttons "Accept / Reject". Clicking a button activates the client through the `Windrop:` protocol (the standard approach for packaged apps; no COM activator needed). After completion, another notification "Saved to Downloads\Windrop" is sent; clicking it opens the folder.
+- **Explorer**:
+  - Right-click menu "Send with Windrop": preferably provided through the MSIX sparse package `Windrop.shell` (`IExplorerCommand`, with multi-select support), unifying the Windows 11 primary menu and the Windows 10/11 classic menu entries; only when the sparse package is unavailable or registration fails does it fall back to writing the traditional registry keys (`HKCU\Software\Classes\*\shell\Windrop` and `Directory\shell\Windrop`), avoiding duplicate entries in the classic menu.
+  - "Send to → Windrop" shortcut; both entries open the send window with the files attached.
+- **Settings**: device name, save location, networking mode, start with Windows, and the list of always-accepted devices.
 
-## 4. æåŒ
+## 4. Packaging
 
-- `Windrop-setup.exe`ï¼ˆInno Setupï¼ŒæŒæœºå™¨å®è£ï¼ï¼šå¤åˆ¶æä»¶ã€ç­¾åå¹¶å®è£ä»£çé©±åŠ¨åŒï¼ˆä¸èªåŠ¨æŽ¥ç®¡ç½å¡ï¼ã€å®è£å¹¶å¯åŠ¨æœåŠ¡ã€æ·»åŠ é˜²ç«å¢™è§åˆ™ï¼ˆä» `fe80::/64`ï¼ã€å¼€å§èœåå¿«æ·æ¹å¼ï¼ˆå¸¦ AUMIDï¼Œç³»ç»Ÿé€šçŸ¥éœ€è¦ï¼ã€æ³¨åŒå³é®èœååŒ `Windrop:` åè®®ã€
-- å¸è½½ååæ§è¡Œï¼šè¿˜åŽŸç½å¡é©±åŠ¨ã€åˆ é™¤æœåŠ¡ã€é˜²ç«å¢™è§åˆ™åŒè¯ä¹¦ä¿¡ä»»ã€
-- åè®®å¼æŽï¼ˆAirDropã€OPPO äºä¼ ã€å°ç±³äºä¼ ã€Quick Shareã€LocalSendï¼ä¸Žç³»ç»ŸæœåŠ¡å·²å¨éƒ¨ç¨ Rust éå™å¹¶åˆå¹¶ä¸º `Windrop-engine.exe`ï¼Œä¸åéšå®è£åŒé™å¸¦ Python æˆ .NET è¿è¡Œæ¶ï¼Wi-Fi åºä»¶åœ¨å®è£æ¶æŒæ£€æµåˆ°çšç½å¡æŒéœ€ä¸è½½å¹¶åš SHA-256 æ ¡éªŒï¼Œå®è£åŒä½ç§¯ç²¾ç®€è³çº¦ 19 MBã€
+- `Windrop-setup.exe` (Inno Setup, per-machine installation): copies files, signs and installs the proxy driver package (without taking over the NIC automatically), installs and starts the service, adds firewall rules (`fe80::/64` only), creates Start menu shortcuts (with AUMID, required for system notifications), and registers the right-click menu and the `Windrop:` protocol.
+- Uninstall performs the reverse: restores the NIC driver, and removes the service, firewall rules, and certificate trust.
+- The protocol engines (AirDrop, OPPO Share, Xiaomi Share, Quick Share, LocalSend) and the system service have all been rewritten in Rust and merged into `Windrop-engine.exe`; the installer no longer bundles Python or .NET runtimes. Wi-Fi firmware is downloaded on demand at install time based on the detected NIC and verified with SHA-256, trimming the installer to about 19 MB.
 
-## 5. ç®¡éåè®®ï¼ˆJSON è¡Œï¼
+## 5. Pipe Protocol (JSON lines)
 
-å®¢æˆ·ç«¯ â æœåŠ¡ï¼š`status`ã€`set_mode`ã€`discoverable`ã€`send {files, device}`ã€`answer {id, accept}`ã€`wake`ã€
-æœåŠ¡ â å®¢æˆ·ç«¯ï¼š`state`ã€`devices`ã€`request {id, sender, files}`ã€`progress {id, done, total}`ã€`finished {id, ok, path}`ã€
-
-
+Client → Service: `status`, `set_mode`, `discoverable`, `send {files, device}`, `answer {id, accept}`, `wake`.
+Service → Client: `state`, `devices`, `request {id, sender, files}`, `progress {id, done, total}`, `finished {id, ok, path}`.

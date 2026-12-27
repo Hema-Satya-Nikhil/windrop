@@ -1,10 +1,10 @@
-﻿# AirDrop Throughput Testing
+# AirDrop Throughput Testing
 
-[Back to README](../README.md) Â· [Client and service design](CLIENT.md) Â· [Wi-Fi card compatibility](COMPATIBILITY.md)
+[Back to README](../README.md) · [Client and service design](CLIENT.md) · [Wi-Fi card compatibility](COMPATIBILITY.md)
 
 This guide describes how to produce AirDrop throughput numbers that can be compared across modes, versions and machines. It is a testing method, not a promise of a particular speed.
 
-Speed reports are only useful when the test condition and the measurement point are reproducible. A single number such as â€œ20 MB/sâ€ is not enough: the result depends on the mode, whether a Wi-Fi station is present, the station and AWDL channels, A-MPDU, the coexistence plan, the file size and whether the timer included the receiver's approval.
+Speed reports are only useful when the test condition and the measurement point are reproducible. A single number such as “20 MB/s” is not enough: the result depends on the mode, whether a Wi-Fi station is present, the station and AWDL channels, A-MPDU, the coexistence plan, the file size and whether the timer included the receiver's approval.
 
 ## Test matrix
 
@@ -12,7 +12,7 @@ Change one variable at a time. A useful first matrix is:
 
 | # | Mode | Wi-Fi station | AirDrop channel | Notes |
 |---|---|---|---|---|
-| A | Concurrent | Connected, station on channel 40 | 149 | The common â€œWi-Fi and AirDrop togetherâ€ case |
+| A | Concurrent | Connected, station on channel 40 | 149 | The common “Wi-Fi and AirDrop together” case |
 | B | Concurrent | Explicitly disconnected in Windrop | 149 | No station, but still Concurrent |
 | C | On-Demand | No station | 149 | The card is taken only for the transfer |
 | D | Concurrent | Connected, station on channel 149 | 149 | Same-channel control, if the router allows it |
@@ -20,7 +20,7 @@ Change one variable at a time. A useful first matrix is:
 For each condition:
 
 - use the same test file or the same total archive size;
-- send 2â€3 times, not once;
+- send 2–3 times, not once;
 - record every run, including failures that happened before data transfer;
 - do not compare a 95 MiB run with a 190 MiB run without saying so.
 
@@ -50,13 +50,13 @@ Keep the receiver unlocked and its AirDrop sheet open for every run. A locked ph
 3. Confirm the state in the UI: mode, channel, A-MPDU and coexistence plan.
 4. Start one send. Keep the receiver unlocked and accept the request promptly.
 5. Record the timestamps from the engine log or the send event stream.
-6. Repeat 2â€3 times with the same file and condition.
+6. Repeat 2–3 times with the same file and condition.
 7. To change condition, wait for the radio to settle again; a mode change, Wi-Fi reconnect or channel move restarts the radio and resets counters.
 8. Restore Wi-Fi after the test and confirm that it is connected before ending the session.
 
-For the explicit â€œdisconnect Wi-Fiâ€ condition:
+For the explicit “disconnect Wi-Fi” condition:
 
-- use Windrop's own Wi-Fi control, not â€œdisable the adapterâ€ in Windows;
+- use Windrop's own Wi-Fi control, not “disable the adapter” in Windows;
 - verify that the state shows no station and the AirDrop channel is unchanged;
 - do not change the router channel at the same time;
 - after the test, reconnect and confirm the station is back.
@@ -78,11 +78,11 @@ For each successful run record:
 - `total`: the archive size reported by the sender;
 - `payload`: the sum of the original file sizes, if available;
 - transfer seconds: `sent - sending`;
-- rate: `total / seconds`, in MiB/s (1024-based) and Mbit/s (8.388608Ã MiB/s);
+- rate: `total / seconds`, in MiB/s (1024-based) and Mbit/s (8.388608× MiB/s);
 - request-to-send seconds: `sending - asking`, separately;
 - whether the run was `sent`, `failed`, or `cancelled`.
 
-Do not use `asking â sent` as the transfer time. It includes the time a person takes to tap Accept and can vary by many seconds. Report it separately if it is interesting.
+Do not use `asking → sent` as the transfer time. It includes the time a person takes to tap Accept and can vary by many seconds. Report it separately if it is interesting.
 
 `total` is the archive size, not necessarily the sum of the file sizes. A small difference is normal; state which number is used for the rate.
 
@@ -156,8 +156,8 @@ Useful service/radio log lines:
 - **`25 out of step` is an initial sync count**, not a permanent failure; report the later `sync frames rewritten` value with it if available.
 - **`DELBA 0` is normal** when the PC ends the Block Ack session itself; it only counts DELBAs received from the peer.
 - **`10061` is a TCP refusal from the receiver**, usually while the phone is locked or changing screens; note the phone state instead of treating it as a rate result.
-- **Wi-Fi 40 and AirDrop 149 are different channels.** If the router is on 40, do not call the result â€œsame-channelâ€; a 149 same-channel run needs the router or hotspot on 149.
-- **One run is an anecdote.** Use 2â€3 valid runs and report the spread, not only the best number.
+- **Wi-Fi 40 and AirDrop 149 are different channels.** If the router is on 40, do not call the result “same-channel”; a 149 same-channel run needs the router or hotspot on 149.
+- **One run is an anecdote.** Use 2–3 valid runs and report the spread, not only the best number.
 
 ## Privacy
 

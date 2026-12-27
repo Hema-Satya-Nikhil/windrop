@@ -1,40 +1,36 @@
-﻿# Apple ID Plus
+# Apple ID Plus
 
-[English](APPLE-ID-PLUS.en.md)
+Apple ID Plus is Windrop's built-in account plugin for signing in to an Apple ID on Windows, obtaining an AirDrop identity, and syncing contacts. It reuses the existing Apple ID settings page, and when Apple requires verification you can use a physical security key (FIDO) through the Windows security dialog; regular accounts can still use a device verification code or an SMS verification code.
 
-Apple ID Plus æ˜¯ Windrop çšåç½®è´¦æˆ·æä»¶ï¼Œç¨äºŽåœ¨ Windows ä¸Šç™»å½ Apple IDã€èŽ·å AirDrop èº«ä»½å¹¶åŒæ­¥èç³»äººã€å®ƒæ²¿ç¨çŽ°æœçš Apple ID è®¾ç½®é¡µé¢ï¼Œæ¯æŒåœ¨ Apple è¦æ±éªŒè¯æ¶é€šè¿ Windows å®å¨å¯¹è¯æ¡ä½¿ç¨å®žä½å®å¨å¯é¥ï¼ˆFIDOï¼ï¼æ™®é€šè´¦æˆ·ä»å¯ä½¿ç¨è®¾å¤éªŒè¯ç æˆçŸ­ä¿¡éªŒè¯ç ã€
+## Installation and sign-in
 
-## å®è£ä¸Žç™»å½
+1. Open **Settings → Plugins → Accounts**, select the built-in **Apple ID Plus**, and apply the changes. The installation will ask you to confirm adding the bundled Apple Root CA to **this PC's trusted root certificate store**, so that WebView2 can verify the sign-in connection. This trust setting applies to all users on the computer; when the plugin is removed, the installer only revokes the certificates it added itself and has recorded.
+2. Open **Settings → Accounts**, enable **Apple ID Plus** in the Apple ID settings, then select **Sign in to Apple ID…**. Installing the plugin itself does not switch the sign-in method.
+3. After signing in, wait for the AirDrop identity to be ready. The identity includes an Apple-issued certificate and a validation record; if Apple temporarily does not issue the token, Windrop keeps trying in later refreshes. Once the identity is ready, you can select **Contacts Only** in the receiving settings.
 
-1. æå¼€ **è®¾ç½® â æä»¶ â è´¦å·**ï¼Œé€ä¸­åç½®çš **Apple ID Plus** å¹¶åºç¨æ´æ¹ã€å®è£ä¼šè¯·ä½ ç¡®è®¤æŠŠéšåŒæä¾çš Apple Root CA åŠ å¥ **æœ¬æœºåä¿¡ä»»çšæ ¹è¯ä¹¦åº**ï¼Œä¾ WebView2 éªŒè¯ç™»å½è¿žæŽ¥ã€æ­¤ä¿¡ä»»è®¾ç½®å¯¹çµèä¸Šçšæ€æœç¨æˆ·çŸæˆï¼ç§»é™¤æä»¶æ¶ï¼Œå®è£å™¨åªæ¤é€å®ƒèªå·±æ·»åŠ ä¸æœè®°å½çšè¯ä¹¦ã€
-2. æå¼€ **è®¾ç½® â è´¦å·**ï¼Œåœ¨ Apple ID è®¾ç½®ä¸­å¯ç¨ **Apple ID Plus**ï¼Œåé€æ© **ç™»å½ Apple IDâ€¦**ã€å®è£æä»¶æœ¬èº«ä¸ä¼šåˆæ¢ç™»å½æ¹å¼ã€
-3. ç™»å½åŽç­å¾ AirDrop èº«ä»½å°±ç»ªã€èº«ä»½åŒå« Apple ç­¾åçšè¯ä¹¦åŒéªŒè¯è®°å½ï¼è¥ Apple æšæ¶æœªåæ¾ä»¤çŒï¼ŒWindrop ä¼šåœ¨åŽç»­åˆ·æ°ä¸­ç»§ç»­å°è¯ã€èº«ä»½å°±ç»ªåŽï¼Œå¯åœ¨æŽ¥æ¶è®¾ç½®ä¸­é€æ© **ä»é™èç³»äºº**ã€
+Accounts with iCloud Advanced Data Protection (ADP) enabled can also try using Plus. Sign-in and identity issuance still depend on Apple's verification result for the account.
 
-å¼€å¯äº iCloud é«˜çº§æ°æ®ä¿æŠ¤ï¼ˆADPï¼çšè´¦æˆ·ä¹Ÿå¯ä»¥å°è¯ä½¿ç¨ Plusã€ç™»å½åŒèº«ä»½ç­¾åä»åå³äºŽ Apple å¯¹è¯¥è´¦æˆ·çšéªŒè¯ç»æžœã€
+## Contacts and sign-in options
 
-## èç³»äººä¸Žç™»å½é€é¡¹
-
-| é€é¡¹ | ä½œç¨ |
+| Option | What it does |
 | --- | --- |
-| **ä½¿ç¨åºç¨ä¸ç¨å¯ç è¯»åèç³»äºº** | åœ¨ Apple ID è®¾ç½®éŒä¿å­˜åºç¨ä¸ç¨å¯ç ï¼Œåç¹ **åˆ·æ°èº«ä»½** åŒæ­¥ iCloud èç³»äººã€æ­¤æ¨¡å¼ä½¿ç¨ CardDAVï¼Œè€Œä¸æ˜¯ç™»å½æ¶åå¾çšèç³»äººä»¤çŒã€åŒæ­¥å¤±è´¥ä¼šä¿ç™æ§èç³»äººã€å¯ç ç±å½å Windows ç¨æˆ·çš DPAPI ä¿æŠ¤ï¼å¯ç¨ TPM åŽéšè¯¥è´¦æˆ·ä¸€å¹¶å TPM ä¿æŠ¤ã€ |
-| **ç¦ç¨è¯·æ±å¤´åžé€€** | æ²¡æœèªå®šä¹è¯·æ±å¤´æ¶åºå®šä½¿ç¨ iCloud 15.11 éç½®ï¼Œä¾¿äºŽæŽæŸ¥èªåŠ¨åˆæ¢éç½®å¯¼è´çšé®é¢˜ã€åŒä¸€éç½®åçšç½ç»œéè¯ã€çŸ­ä¿¡ã€è®¾å¤éªŒè¯ç åŒå®å¨å¯é¥éªŒè¯ç§å¸¸è¿è¡Œã€é€šå¸¸ä¿ç™é»˜è®¤å³å¯ã€ |
+| **Use an app-specific password to read contacts** | Save an app-specific password in the Apple ID settings, then click **Refresh identity** to sync iCloud contacts. This mode uses CardDAV instead of the contacts token obtained during sign-in. A failed sync keeps the old contacts. The password is protected by DPAPI for the current Windows user; with TPM enabled, it is protected by the TPM together with the account. |
+| **Disable request-header fallback** | When there are no custom request headers, this pins the iCloud 15.11 configuration, making it easier to troubleshoot issues caused by automatic configuration switching. Network retries within the same configuration, as well as SMS, device verification code, and security key verification, proceed as usual. Leave this at its default in most cases. |
 
-å¦ä¸ä½¿ç¨ iCloud åŒæ­¥ï¼Œä¹Ÿå¯åœ¨ Apple ID é¡µé¢å¯¼å¥ `.vcf` èç³»äººã€å³äºŽ AirDrop èº«ä»½ã€èç³»äººæ¨¡å¼åŒå¯¼å¥ï¼Œåè§ [AirDropã€Œä»é™èç³»äººã€](wiki/Apple-ID-Contacts-Only.md)ã€
+If you don't use iCloud sync, you can also import `.vcf` contacts on the Apple ID page. For more about AirDrop identities, contact modes, and importing, see [AirDrop "Contacts Only"](wiki/Apple-ID-Contacts-Only.md).
 
-## ç¨ TPM ä¿æŠ¤æ­¤è´¦æˆ·
+## Protect this account with TPM
 
-**å¯ç¨ TPM ä¿æŠ¤**æ˜¯æ¯æŒæ­¤åŠŸèƒ½çš Windows GPUI å®¢æˆ·ç«¯æä¾çšå¯é€åŠŸèƒ½ï¼Œé»˜è®¤å³é­ï¼Œéœ€è¦å¯ç¨çš TPM 2.0ã€å®ƒæŠŠç™»å½ä¼šè¯ã€AirDrop ä»¤çŒåŒå·²ä¿å­˜çšåºç¨ä¸ç¨å¯ç ç»å®šåˆ°å½å Windows ç¨æˆ·åŠè¿™å°çµèï¼Œå¹¶è®© AirDrop ä½¿ç¨ TPM åæ°å»ºçšä¸å¯å¯¼åºç§é¥ã€å®ƒä¸»è¦é˜²æ­¢ç¦»çº¿å¤åˆ¶å­æ®ï¼å®žä½å®å¨å¯é¥ä»æŒ Apple çšç™»å½è¦æ±ä½¿ç¨ã€
+**Enable TPM protection** is an optional feature offered by the Windows GPUI client that supports it. It is off by default and requires an available TPM 2.0. It binds the sign-in session, AirDrop token, and saved app-specific password to the current Windows user and this computer, and makes AirDrop use a new, non-exportable private key created inside the TPM. It mainly prevents offline copying of credentials; physical security keys are still used according to Apple's sign-in requirements.
 
-- **å·²æœç™»å½**ï¼šä¿æŒç™»å½ï¼Œåœ¨ Apple ID Plus è®¾ç½®ä¸­ç¹å» **å¯ç¨ TPM ä¿æŠ¤**ã€Windrop ä¼šè¿ç§»å¯ç¨çšç™»å½å­æ®åŒèç³»äººåˆå¸Œï¼Œå¹¶ä¸º TPM æ°å¯é¥å Apple éæ°ç³è¯· AirDrop è¯ä¹¦ã€ç­¾åå¯èƒ½éœ€è¦å åˆéŸï¼Œè¯·ç­åˆ°è¿ç§»ç»æŸã€æˆåŠŸåŽä¼šæ¸çæ§è½¯ä»¶ç§é¥åŒæ§ç™»å½å­æ®ï¼è¿ç§»å¤±è´¥æ¶åŽŸèº«ä»½ä¿ç™ï¼Œè¥ Apple ä¼šè¯å·²å¤±æˆå¯éæ°ç™»å½åŽåè¯ã€
-- **é¦æ¬¡ç™»å½**ï¼šå¯ä»¥åˆå¯ç¨ TPM ä¿æŠ¤ï¼Œåç™»å½ä»¥åˆå»ºåä¿æŠ¤çš AirDrop èº«ä»½ã€
-- **åˆåžæ åæ¨¡å¼æˆç§»é™¤ Plus**ï¼šåˆé€€åºå TPM ä¿æŠ¤çšè´¦æˆ·ã€ä¿æŠ¤æœŸé´ Plus å¼€å³ä¿æŒå¼€å¯ï¼Œå ä¸ºè¯¥èº«ä»½çšç™»å½ä¸Žç»­æœŸä¾èµ Plusã€é€€åºåŽå¯ä»¥å³é­ Plusï¼Œå¹¶æŒæ åæ¹å¼éæ°ç™»å½ã€å¯¼å¥ Mac èº«ä»½ä¹Ÿè¯·åœ¨é€€åºåŽè¿è¡Œã€
-- **æ´æ¢çµèã€éç½® TPM æˆéè£ç³»ç»Ÿ**ï¼šè¥åŽŸå­æ®æ æ³è§£å°ï¼Œè¯·åœ¨æ°çŽ¯å¢ƒéæ°ç™»å½ã€å¤åˆ¶æ§å­æ®ç®å½ä¸èƒ½ä»£æ¿éæ°ç™»å½ã€
+- **Already signed in**: Stay signed in and click **Enable TPM protection** in the Apple ID Plus settings. Windrop migrates the available sign-in credentials and contact hashes, and requests a new AirDrop certificate for the new TPM key from Apple. Issuance may take a few minutes; please wait until the migration finishes. On success, the old software private key and old sign-in credentials are cleaned up; if the migration fails, the original identity is kept — if the Apple session has expired, sign in again and retry.
+- **First sign-in**: You can enable TPM protection first, then sign in to create a protected AirDrop identity.
+- **Switching back to standard mode or removing Plus**: Sign out of the TPM-protected account first. While protection is active, the Plus switch stays on, because the identity's sign-in and renewal depend on Plus. After signing out you can turn off Plus and sign in again using the standard method. Sign out before importing an identity from a Mac as well.
+- **Changing computers, resetting the TPM, or reinstalling the system**: If the original credentials cannot be unsealed, sign in again in the new environment. Copying the old credentials directory cannot substitute for signing in again.
 
-## å¸¸è§é®é¢˜
+## Frequently asked questions
 
-- **ç™»å½æˆåŠŸä½æšæ¶æ²¡æœ AirDrop èº«ä»½**ï¼šç­å¾ä¸€æ®µæ¶é´åŽç¹ **åˆ·æ°èº«ä»½**ï¼Œæ£€æŸ¥è¯ä¹¦åŒéªŒè¯è®°å½æ˜¯å¦å·²å°±ç»ªã€
-- **èç³»äººåŒæ­¥å¤±è´¥**ï¼šç¡®è®¤åºç¨ä¸ç¨å¯ç å±žäºŽå½åè´¦æˆ·ï¼Œåè¯ **åˆ·æ°èº«ä»½**ã€å¦æžœä½¿ç¨çšæ˜¯ç™»å½ä»¤çŒä¸ç™»å½æ¶æœªèŽ·åèç³»äººæƒé™ï¼Œéæ°ç™»å½å¯åæ¬¡ç³è¯·ã€
-- **éåˆ° `-22410`**ï¼šè¿™æ˜¯ Apple ç™»å½é˜¶æ®µçšé™è¯¯ï¼Œå¯èƒ½ä¸Žæœ¬æœº Apple è®¾å¤æ³¨åŒä¿¡æ¯æœå³ã€å¯åˆçœ [æŽéšœè¯´æ˜Ž](SUPPORT.zh-CN.md)ï¼ŒåæŒæç¤ºæ£€æŸ¥ ADIã€
-- **TPM è¿ç§»å¤±è´¥**ï¼šä¿ç™åŽŸè´¦æˆ·ï¼Œåˆè®°å½é™è¯¯æç¤ºã€è¿ç§»æ¥å¿åœ¨ `%LOCALAPPDATA%\Windrop\appleid-tpm-migration.log`ï¼åé¦ˆæ¶åªæä¾è±æåŽçšå¤±è´¥é˜¶æ®µåŒé™è¯¯ç ã€
-
-
+- **Signed in successfully but no AirDrop identity yet**: After waiting a while, click **Refresh identity** and check whether the certificate and validation record are ready.
+- **Contact sync failed**: Make sure the app-specific password belongs to the current account, then try **Refresh identity** again. If you are using the sign-in token and the contacts permission was not obtained during sign-in, signing in again will request it once more.
+- **Encountering `-22410`**: This is an error from Apple's sign-in stage and may be related to the local Apple device registration information. First see the [troubleshooting guide](SUPPORT.md), then check the ADI as instructed.
+- **TPM migration failed**: Keep the original account and record the error message first. The migration log is at `%LOCALAPPDATA%\Windrop\appleid-tpm-migration.log`; when reporting, only share the redacted failed stage and error code.

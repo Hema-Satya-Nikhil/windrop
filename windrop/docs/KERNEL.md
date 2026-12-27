@@ -1,4 +1,4 @@
-﻿# Windrop kernel driver (WiFiCx)
+# Windrop kernel driver (WiFiCx)
 
 Why: with the user-mode radio, Windows loses its Wi-Fi adapter the moment the
 card leaves Intel's driver (no Wi-Fi switch, no network list; internet only

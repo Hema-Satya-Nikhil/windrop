@@ -1,6 +1,6 @@
-﻿# alpha: architecture slimming plan / æž¶æžç²¾ç®€è®¡åˆ
+# alpha: architecture slimming plan
 
-> **Historical note / åŽå²ææ¡£è¯´æ˜Ž**ï¼šè¿™æ˜¯ 2026-12 æ©æœŸï¼ˆC# WPF æ¶ä»£ï¼çšæž¶æžç²¾ç®€è®°å½ã€èª `v3.3.0` / `v3.3.4` ç¨³å®šçˆèµ·ï¼Œå®¢æˆ·ç«¯ã€æœåŠ¡ä¸Žå­å¤§åè®®å¼æŽå·²å¨é¢éæžä¸º Rust + GPUI + `Windrop-engine.exe`ï¼Œå½åæœ€æ°æž¶æžè¯·è§ [ARCHITECTURE.zh-CN.md](ARCHITECTURE.zh-CN.md) / [ARCHITECTURE.md](ARCHITECTURE.md)ã€
+> **Historical note**: This is an architecture-slimming record from early 2026-12 (the C# WPF era). Since the stable `v3.3.0` / `v3.3.4` releases, the client, the service, and the six protocol engines have been fully rewritten in Rust + GPUI + `Windrop-engine.exe`; for the current architecture see [ARCHITECTURE.md](ARCHITECTURE.md) / [ARCHITECTURE.md](ARCHITECTURE.md).
 
 Branch `alpha` only. Nothing here ships in stable or preview releases until it
 has been tested on hardware and merged deliberately.
@@ -9,10 +9,10 @@ has been tested on hardware and merged deliberately.
 
 | Area | Lines | Problem |
 |---|---|---|
-| `app/client/App.cs` | 2377 | One class owns startup, tray, the self-test switch, every protocol's wiring and every send/answer/cancel path. Each path repeats `if Mtaâ€¦ else if LocalSendâ€¦ else if bridgeâ€¦` by ID prefix. |
+| `app/client/App.cs` | 2377 | One class owns startup, tray, the self-test switch, every protocol's wiring and every send/answer/cancel path. Each path repeats `if Mta… else if LocalSend… else if bridge…` by ID prefix. |
 | Protocol engines | MTA 2334, LocalSend 1235, Quick Share 682+1088, Huawei | All five are created at start, whether enabled or not. |
 | `app/service/Supervisor.cs` | 3043 | Mode state machine, radio launch, Wi-Fi joining, scans and give-back in one class. |
-| Service radio backends | 5 backends (2 MediaTek, 2 Realtek), card checks (`IsMt7925`, `Backend == MtkRadio`â€¦) spread through `Supervisor` | Same brand, different backends; card quirks mixed into the state machine. |
+| Service radio backends | 5 backends (2 MediaTek, 2 Realtek), card checks (`IsMt7925`, `Backend == MtkRadio`…) spread through `Supervisor` | Same brand, different backends; card quirks mixed into the state machine. |
 | Radios (C++) | iwx 26k, mt 10k, mtk 6.5k, rtw89 | Hardware-specific; merged per vendor only in staged, hardware-tested steps (below). |
 
 ## Goals
@@ -35,7 +35,7 @@ has been tested on hardware and merged deliberately.
 
 | # | Change | Check |
 |---|---|---|
-| 1 | Self-test switch in `Main` â `SelfTests` table | all client self-tests |
+| 1 | Self-test switch in `Main` → `SelfTests` table | all client self-tests |
 | 2 | `IShareProtocol`, adapters for MTA / LocalSend / Quick Share / Huawei, `ProtocolHost`; App routes answer/cancel/send/look/apply through it | build, all self-tests |
 | 3 | Lazy creation + dispose on disable in the host | build, self-tests, manual toggle test |
 | 4 | Requirements + capability probe, one log line, skip unavailable | build, self-tests |
@@ -45,21 +45,21 @@ has been tested on hardware and merged deliberately.
 
 AirDrop (the out-of-process engine with its own start/stop and retiring
 process) stays the default route for IDs no other protocol owns; it moves
-behind the same contract only after steps 2â€4 have been tested.
+behind the same contract only after steps 2–4 have been tested.
 
-## Service backend: one per vendor, chip adapters in front / æœåŠ¡ç«¯åŽç«¯ï¼šæŒåçŒç»Ÿä¸€ï¼Œåç½®èŠ¯çé€éå±
+## Service backend: one per vendor, chip adapters in front
 
 ```
-Supervisor â€â€> IChipModule (adapter, one per chip family, one shape)
+Supervisor ──> IChipModule (adapter, one per chip family, one shape)
                   Adapt()   per-chip tuning of the start: MT7925 social channel + 80 MHz,
                             AX201 SoF/HR2 channel 149 at 20 MHz
                   Traits    behaviour the Supervisor follows: stop style, slow scans,
                             panel hints, driver restore, firmware MAC, live mode switch
                   ChipArgs  chip-only flags (--mt7925, --family, Realtek --country)
-                     â
+                     │
                      v
                IVendorBackend (Intel / MediaTek / Realtek): the vendor's command-line grammar
-                     â
+                     │
                      v
                radio\*.exe  (radio pipe to awdld; stdin: quit, scan, scan-bg, rejoin, panel-open/closed)
 ```
@@ -72,7 +72,7 @@ Supervisor â€â€> IChipModule (adapter, one per chip family, one shape)
 
 - **One backend per vendor.** `RadioBackendKind` (5 values) is gone; a card
   has a `ChipKind`, and its vendor's backend builds every command line of that
-  brand. **æŒéœ€åŠ è½½**ï¼š`RadioBackends` creates a vendor backend the first time a
+  brand. `RadioBackends` creates a vendor backend the first time a
   card of that vendor is detected or picked by hand (`--selftest` checks a
   MediaTek card loads only MediaTek). Only that vendor's daemon is ever started.
 - **Adapter layer.** Every card-specific branch in `Supervisor` and
@@ -83,7 +83,7 @@ Supervisor â€â€> IChipModule (adapter, one per chip family, one shape)
   (67,628 lines). The dump before and after the refactor is byte-identical, and
   `--selftest` pins each chip's traits.
 
-### Next: radio daemons per vendor (staged, needs hardware) / ä¸ä¸€æ­¥ï¼šradio å®ˆæŠ¤è¿ç¨æŒåçŒåˆå¹¶ï¼ˆåˆé˜¶æ®µï¼Œéœ€çœŸæœºï¼
+### Next: radio daemons per vendor (staged, needs hardware)
 
 The service side no longer cares how many daemons a vendor ships. Merging them
 is C++ work on code that resets firmware and DMA, so each step ships only after

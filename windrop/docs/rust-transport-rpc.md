@@ -1,4 +1,4 @@
-﻿# Rust transport RPC
+# Rust transport RPC
 
 Start `Windrop-cli.exe daemon --events` and read stdout continuously as UTF-8 JSON Lines.
 Match responses by their top-level `id`. Events may arrive before a response. A transport
@@ -117,7 +117,7 @@ multicast discovery. It can run alongside an installed client on 53317.
   relay) and Windrop-plugin-host.exe (AppContainer). Third-party packages must
   provide an exe entry. The host does not launch Python.
 - MTA v2 scans BLE service data 3333/3334, advertises 8881, negotiates GATT
-  service 9999, then uses WSS and HTTPS ZIP on TCP 38771â€38779. The C# MtaEngine
+  service 9999, then uses WSS and HTTPS ZIP on TCP 38771–38779. The C# MtaEngine
   is now static: identifiers, read-only diagnostics and legacy test helpers only.
   The Rust worker does not implement v1 discovery, thumbnail previews, bandwidth
   probes or timestamp preservation yet. It stages ZIPs on disk.

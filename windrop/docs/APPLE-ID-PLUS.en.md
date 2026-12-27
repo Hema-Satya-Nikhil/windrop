@@ -1,13 +1,11 @@
-﻿# Apple ID Plus
-
-[ç®€ä½ä¸­æ](APPLE-ID-PLUS.md)
+# Apple ID Plus
 
 Apple ID Plus is Windrop's built-in account plugin for signing in to your Apple ID, getting an AirDrop identity, and syncing contacts on Windows. It uses the existing Apple ID settings page. When Apple asks for a hardware security key (FIDO), Windows opens a security dialog. Other accounts can still verify with a code from an Apple device or an SMS.
 
 ## Enable the plugin and sign in
 
-1. Open **Settings â Plugins â Accounts**, select **Apple ID Plus**, and apply the change. The installer asks before adding the bundled Apple Root CA to this PC's trusted root store so WebView2 can verify its sign-in connection. This trust setting applies to all Windows users on the PC. On removal, the installer removes the certificate only if it recorded that it added it.
-2. Under **Settings â Accounts**, enable **Apple ID Plus** in Apple ID settings, then select **Sign in with Apple IDâ€¦**. Enabling the plugin in the plugin list does not change your sign-in method by itself.
+1. Open **Settings → Plugins → Accounts**, select **Apple ID Plus**, and apply the change. The installer asks before adding the bundled Apple Root CA to this PC's trusted root store so WebView2 can verify its sign-in connection. This trust setting applies to all Windows users on the PC. On removal, the installer removes the certificate only if it recorded that it added it.
+2. Under **Settings → Accounts**, enable **Apple ID Plus** in Apple ID settings, then select **Sign in with Apple ID…**. Enabling the plugin in the plugin list does not change your sign-in method by itself.
 3. Wait for the Apple-issued AirDrop certificate and validation record. If the AirDrop token is temporarily unavailable, Windrop tries again during later refreshes. Once the identity is ready, you can select **Contacts Only** for receiving.
 
 You can also try Plus on an account with iCloud Advanced Data Protection (ADP). Sign-in and certificate issuance depend on Apple's verification of the account.

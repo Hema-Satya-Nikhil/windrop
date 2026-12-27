@@ -1,6 +1,6 @@
-﻿# File types, web links, and clipboard support
+# File types, web links, and clipboard support
 
-English Â· [ç®€ä½ä¸­æ](FILE-TYPES.zh-CN.md) Â· [Back to README](../README.md)
+English · [Back to README](../README.md)
 
 This document describes how Windrop's sender and receiver handle filesystem objects, web links, and clipboard items (across the Rust transfer layer `Windrop-transfer` / `Windrop-airdrop` and the GPUI desktop client). Sender validation checks the **filesystem object**, not an extension blacklist.
 
@@ -15,7 +15,7 @@ Only the following filesystem objects are refused, plus one send-level name coll
 | Directory, package, or bundle | any folder, `.app`, `.pvt`, `.photoslibrary`, `.rtfd`, `.bundle`, `.framework`, `.plugin`, `.kext`, `.xcodeproj`, `.xcworkspace`, `.playground`, `.dSYM`, `.xcassets`, `.lproj`, directory-shaped `.pkg` | `not_a_file` | Cannot send folders directly |
 | Directory reached through a junction or directory symlink | a junction such as `dir-junction` | `not_a_file` | Same as above |
 | Missing or moved path | deleted download, renamed file, unreachable network path | `not_a_file` | Cannot send this file |
-| Non-regular filesystem object | `\\.\NUL`, `CON`, `NUL`, `COM1`, `LPT1`, `\\.\pipe\â€¦`, alternate data stream `file.txt:stream`, invalid path with NUL character | `not_a_file` | Cannot send this file |
+| Non-regular filesystem object | `\\.\NUL`, `CON`, `NUL`, `COM1`, `LPT1`, `\\.\pipe\…`, alternate data stream `file.txt:stream`, invalid path with NUL character | `not_a_file` | Cannot send this file |
 | Two selected files with the same base name (case-insensitive) | `a\same.txt` + `b\same.txt` | `same_name` | Cannot send files with the same name together |
 
 The last row is a naming collision, not a file-type restriction. Directory-shaped bundles appear as directories on Windows and cannot be sent as a single item; **flat** `.pkg`, `.zip`, `.dmg`, and `.iso` files are regular files and send normally.
@@ -53,7 +53,7 @@ Common Apple UTI hints:
 
 ## Receiving, sorting, and clipboard behavior
 
-- **Auto-sort by file type:** Enable *Sort by file type* in **Settings â General** to place incoming files automatically into category subfolders (images, videos, audio, documents, archives, etc.).
+- **Auto-sort by file type:** Enable *Sort by file type* in **Settings → General** to place incoming files automatically into category subfolders (images, videos, audio, documents, archives, etc.).
 - **Media format preference:** Choose Compatible (JPEG / H.264) or Original (HEIC / HEVC) with optional automatic sibling JPG creation for HEIC / Live Photos.
 - **Plain text & Apple Notes:** Plain text and Apple Notes received via AirDrop are copied automatically to the Windows clipboard.
 - **Preserve timestamps:** Optionally keep original file modification timestamps when saving.

@@ -1,72 +1,71 @@
-﻿# è®¾è®¡ï¼šåœ¨ Windows ä¸Šç¨æˆ·æ€é©±åŠ¨ Intel AX201 è· AWDL
+# Design: Running AWDL on an Intel AX201 with a Windows user-space driver
 
-> **è¯´æ˜Ž**ï¼šè¿™æ˜¯æœ€åˆå° Intel AX201 ç§»æ¤åˆ° Windows ç¨æˆ·æ€é©±åŠ¨çšåºå±è®¾è®¡ç¬è®°ï¼Œå¶ä¸­å¯å­˜å™¨ä»£çã€ç¨æˆ·æ€ DMA ä¸Žåºä»¶å¯åŠ¨æµç¨è³ä»Šä»æ˜¯ `iwxradio/` çšåŸºç¡€ã€é¡¹ç®å½åå·²æ©å±è³ Intel / MediaTek / Realtek å¤šç½å¡ä¸Ž Rust + GPUI å¨å¥å®¢æˆ·ç«¯/å¼æŽï¼Œæœ€æ°å¨æ™¯æž¶æžè§ [ARCHITECTURE.zh-CN.md](ARCHITECTURE.zh-CN.md)ã€
+> **Note**: These are the original low-level design notes from porting the Intel AX201 to a Windows user-space driver. The register proxy, user-space DMA, and firmware boot flow remain the foundation of `iwxradio/` today. The project has since expanded to multi-vendor Intel / MediaTek / Realtek cards plus a full Rust + GPUI client/engine stack; for the latest panoramic architecture see [ARCHITECTURE.md](ARCHITECTURE.md).
 
-## 1. ä¸ºä»€ä¹ˆèƒ½æ¼èµ·æ¥
+## 1. Why the pieces fit together
 
-AirDrop åˆåå±ï¼šWi-Fi å¸§æ¶åã€AWDL åè®®ã€BLE å¤éã€AirDrop åè®®ï¼ˆmDNS + HTTPSï¼ã€
+AirDrop has four layers: Wi-Fi frame transmit/receive, the AWDL protocol, BLE wake-up, and the AirDrop protocol (mDNS + HTTPS).
 
-- **winawdl** å·²ç»åœ¨ Windows ä¸ŠæŠŠä¸Šé¢ä¸å±åšå®Œäºï¼ˆawdld = OWL çš Windows ç§»æ¤ï¼Œ`airdrop/` æ˜¯ omdrop æ¹åºæ¥çšæ¶åå¼æŽï¼ŒåŠ ä¸Š Appï¼ã€å®ƒè·Ÿæœ€åºå±åªé€šè¿ä¸€ä¸ªå½åç®¡é `\\.\pipe\winawdl-radio` äº¤æµï¼ˆ`radio_link.h`ï¼ï¼šæ¶åˆ°çšå¸§å¸¦ä¸€ä¸ª radiotap å¤´å¾€ä¸Šé€ï¼Œè¦åçšå¸§å¸¦ radiotap å¤´å¾€ä¸é€ï¼Œå¦å¤æœâ€œè®¾ä¿¡é / è®¾æœ¬æœºåœ°å€ / è®¾ BSSID è¿æ»¤â€ä¸æ¡æŽ§åˆ¶æ¶ˆæ¯ã€
-- winawdl çšæœ€åºå±æ˜¯ `winawdl_radio.exe`ï¼Œé  devourerï¼ˆRealtek ç¨æˆ·æ€é©±åŠ¨ï¼é©±åŠ¨ RTL8852CEã€
-- **ForbiddenItlwm** è¯æ˜Žäº Intel 22000 ç³»åˆåºä»¶èƒ½å½ AWDL æ¶åå™¨ï¼šä¸€ä¸ª `IWX_FW_MAC_TYPE_LISTENER` ç±»åžçš MAC ä¸Šä¸æï¼ŒèŠç¹åœ°å€è®¾æˆ AWDL åœ°å€ï¼Œæå¼€æ··æè¿æ»¤ï¼åæŒä¸€ä¸ª monitor ç«™ç¹åŒä¸€ä¸ªåé€é˜Ÿåˆã€è¿™æ · iPhone åç»™æˆä»¬çšåæ­å¸§ç±åºä»¶æŒç¡¬ä»¶æ¶åºåž ACKã€winawdl åœ¨ Realtek ä¸Šåè§£å³ ACK å°±èŠ±äºå¾ˆå¤§åŠæ°ã€
+- **winawdl** has already implemented the top three layers on Windows (awdld = a Windows port of OWL; `airdrop/` is a transmit/receive engine derived from omdrop, plus the App). It talks to the bottom layer through a single named pipe `\\.\pipe\winawdl-radio` (`radio_link.h`): received frames are passed up with a radiotap header, frames to be sent are passed down with a radiotap header, plus three control messages: "set channel / set local address / set BSSID filter".
+- winawdl's bottom layer is `winawdl_radio.exe`, which drives the RTL8852CE via devourer (a Realtek user-space driver).
+- **ForbiddenItlwm** proved that Intel 22000-series firmware can act as an AWDL transceiver: a MAC context of type `IWX_FW_MAC_TYPE_LISTENER`, with the node address set to the AWDL address and promiscuous filtering enabled; plus a monitor station and a transmit queue attached. This way, unicast frames sent to us by the iPhone get ACKed by the firmware according to hardware timing. winawdl spent enormous effort solving ACKs alone on Realtek.
 
-æ€ä»¥åªè¦å™ä¸€ä¸ªè¯´åŒæ ·ç®¡éåè®®ã€åºä¸é©±åŠ¨ Intel å¡çš `winawdl_radio.exe`ï¼Œä¸¤è¾¹å°±æ¼ä¸Šäºã€
+So as long as we write a `winawdl_radio.exe` that speaks the same pipe protocol and drives the Intel card underneath, the two sides snap together.
 
-## 2. ç»ä»¶
+## 2. Components
 
-| è·¯å¾ | åå®¹ | æ¥æº |
+| Path | Contents | Origin |
 |---|---|---|
-| `driver/regproxy/` | UMDF 2 ç¨æˆ·æ€é©±åŠ¨ï¼šæ˜ å°ç½å¡ BARï¼ŒæŒ IOCTL æ¹éè¯»å™å¯å­˜å™¨ï¼å¥æŸå³é­æ¶éæ¾é¢åˆç™»è®°çšâ€œåœ DMAâ€å™å¥ | winawdlï¼Œåªæ¹äº PCI ID åŒ BAR ä¸é™ |
-| `iwxradio/src/proxy.*` | å¯å­˜å™¨ä»£çå®¢æˆ·ç«¯ | æ°å™ |
-| `iwxradio/src/dma.*` | `AllocateUserPhysicalPages2` æ¿éå®šçš 2 MiB ç©çåï¼Œåˆæˆ DMA ç¼å²åŒºï¼ç©çåœ°å€ç´æŽ¥å½æ€»çº¿åœ°å€ | ç§ devourer çš Windows åŽç«¯æ¹å™ |
-| `iwxradio/src/fw.*` | iwlwifi TLV åºä»¶è§£æž | ç§ itlwm `iwx_read_firmware` |
-| `iwxradio/src/iwx.*` | ç¨æˆ·æ€ Intel é©±åŠ¨ | ä»Ž itlwm/ForbiddenItlwm çš `ItlIwx.cpp` ç§»æ¤ |
-| `iwxradio/src/radio_main.cpp` | ç®¡éæœåŠ¡ç«¯ + è®¾å¤çº¿ç¨ | æ°å™ï¼Œåè®®ä¸Ž winawdl å¼å®¹ |
-| `iwxradio/third_party/iwx/if_iwxreg.h` | åºä»¶æŽ¥å£ç»æžä½ä¸Žå¯å­˜å™¨å®šä¹ | ForbiddenItlwm åŽŸæ ·æ·è´ï¼ˆBSD/GPLv2 åŒè®¸å¯ï¼ |
+| `driver/regproxy/` | UMDF 2 user-space driver: maps the card's BARs, batch-reads/writes registers per IOCTL; replays pre-registered "stop DMA" writes when the handle is closed | winawdl, with only the PCI ID and BAR lower bound changed |
+| `iwxradio/src/proxy.*` | Register proxy client | Written new |
+| `iwxradio/src/dma.*` | Uses `AllocateUserPhysicalPages2` to grab locked 2 MiB physical blocks and slice them into DMA buffers; physical addresses are used directly as bus addresses | Rewritten from devourer's Windows backend |
+| `iwxradio/src/fw.*` | iwlwifi TLV firmware parsing | Follows itlwm's `iwx_read_firmware` |
+| `iwxradio/src/iwx.*` | User-space Intel driver | Ported from itlwm/ForbiddenItlwm's `ItlIwx.cpp` |
+| `iwxradio/src/radio_main.cpp` | Pipe server + device thread | Written new, protocol compatible with winawdl |
+| `iwxradio/third_party/iwx/if_iwxreg.h` | Firmware interface structs and register definitions | Copied verbatim from ForbiddenItlwm (BSD/GPLv2 dual license) |
 
-## 3. ç¨æˆ·æ€ Intel é©±åŠ¨çšå¯åŠ¨æµç¨
+## 3. Boot flow of the user-space Intel driver
 
-å¯¹åº itlwm çšå½æ°åï¼Œæ¹ä¾¿å¯¹ç§é˜è¯»ï¼š
+Named after itlwm's functions, for easy cross-reading:
 
-1. `identify`ï¼šè¯» `CSR_HW_REV`ï¼ŒæŒ Qu B0 / Qu C0 / QuZ é€åºä»¶ï¼ˆitlwm çš attach é€»è¾ï¼ã€æœ¬æœº AX201 æ˜¯ `8086:43F0`ï¼Œå­ç³»ç»Ÿ `4070`ã€
-2. `alloc_rings`ï¼šä¸€æ¬¡æ¿ 6 ä¸ª 2 MiB ç©çåï¼ˆ12 MiBï¼ï¼Œåˆåº context infoã€RX free/used åˆè¡¨åŒçŠ¶æ€å­ã€512 ä¸ª 4 KiB RX ç¼å²ã€å½ä»¤é˜Ÿåˆï¼ˆ32 ä¸ª TFDï¼ã€æ°æ®é˜Ÿåˆï¼ˆ256 ä¸ª TFD + æ¯æ§½ 4 KiB è½½è·ï¼ã€22000 ç³»åˆå¨ç¨ç¨ 64 ä½åœ°å€ï¼Œæ€ä»¥ä¸éœ€è¦ 4 GiB ä»¥ä¸çšä½Žç«¯åå­˜ï¼Œè¿™ç¹æ¯ Realtek å®½æ¾ã€
-3. `start_hw`ï¼š`iwx_prepare_card_hw` â æ¸ persistence ä½ â è½¯å¤ä½ â éæˆåžï¼ˆCNViï¼å¼ºåˆ¶çµæºé¨æŽ§ â åè½¯å¤ä½ â `iwx_apm_init`ã€PCI éç½®ç©ºé´éŒçš ASPM ç¢°ä¸åˆ°ï¼ˆUMDF æ²¡æœéç½®ç©ºé´è®¿é®ï¼ï¼Œåªè®¾ BAR éŒçš L0s ä½ï¼ŒåŒ winawdl çšç»è®ºä¸€æ ·ã€ä¸­æ­è®¾æˆ MSI æ¨¡å¼ï¼ˆ`UREG_CHICK`ï¼ï¼Œç¶åŽ**å±è½å¨éƒ¨ä¸­æ­**ï¼Œæ€æœäºä»¶éƒ½é è½®è¯¢ã€
-4. `load_firmware`ï¼šæŠŠ LMAC/UMAC/paging ååˆæ®µæ·è¿ DMA åå­˜ï¼Œå¡« context infoï¼Œå™ `CSR_CTXT_INFO_BA`ï¼Œè®¾ LTRï¼Œå™ `UREG_CPU_INIT_RUN` è®©å¡èªå·±åŽ»æåºä»¶ã€ç¶åŽè½®è¯¢ `CSR_INT` ç­ ALIVE ä½ï¼šæ­¤æ¶åºä»¶å·²ç»éå¥½æŽ¥æ¶å¼æŽï¼Œç«åˆ»æŠŠç©ºé²ç¼å²äº¤ç»™å®ƒï¼ˆ`RFH_Q0_FRBDCB_WIDX_TRG = 8`ï¼Œitlwm ä¸­æ­å¤çéŒçšåŒä¸€æ­¥ï¼ï¼Œåä»Ž RX çŽ¯éŒç­ ALIVE é€šçŸ¥ã€
-5. `run_init_sequence`ï¼š`INIT_EXTENDED_CFG(NVM)` â `NVM_ACCESS_COMPLETE` â ç­ `INIT_COMPLETE` â `NVM_GET_INFO`ï¼ˆå¤©çº¿ã€LARï¼â `TX_ANT_CONFIGURATION` â `BT_CONFIG(WIFI)` â `SOC_CONFIGURATION`ï¼ˆQu é¿å»¶è¿Ÿæ™¶æŒ¯ï¼š12000ã€LTR å»¶è¿Ÿ 2500ï¼â `DQA_ENABLE` â `POWER_TABLE`ï¼ˆå³çœçµï¼â `MCC_UPDATE`ï¼ˆå½å®¶ç ï¼ã€
-6. `start_monitor`ï¼š`PHY_CONTEXT(ADD)` â `MAC_CONTEXT(ADD, LISTENER)` â `BINDING(ADD)` â `ADD_STA(monitor)` â `SCD_QUEUE_CFG`ï¼ˆTVQMï¼Œé˜Ÿåˆå·ç±åºä»¶åˆéï¼ã€ä¹Ÿå°±æ˜¯ itlwm çš `iwx_auth` éŒ monitor åˆæ¯åŠ ä¸Š ForbiddenItlwm çš listener è®¾å®šã€
+1. `identify`: read `CSR_HW_REV` and pick the firmware by Qu B0 / Qu C0 / QuZ (itlwm's attach logic). The local AX201 is `8086:43F0`, subsystem `4070`.
+2. `alloc_rings`: grab 6 × 2 MiB physical blocks at once (12 MiB) and carve out the context info, RX free/used lists and status word, 512 × 4 KiB RX buffers, the command queue (32 TFDs), and the data queue (256 TFDs + 4 KiB payload per slot). The 22000 series uses 64-bit addresses throughout, so no low memory below 4 GiB is needed — this is more relaxed than Realtek.
+3. `start_hw`: `iwx_prepare_card_hw` → clear the persistence bit → soft reset → force power gating for integrated (CNVi) parts → another soft reset → `iwx_apm_init`. ASPM in PCI config space is out of reach (UMDF has no config-space access), so only the L0s bits in the BARs are set — same conclusion as winawdl. Interrupts are set to MSI mode (`UREG_CHICK`), then **all interrupts are masked** and every event is handled by polling.
+4. `load_firmware`: copy the LMAC/UMAC/paging segments into DMA memory, fill in the context info, write `CSR_CTXT_INFO_BA`, set LTR, and write `UREG_CPU_INIT_RUN` so the card fetches the firmware itself. Then poll `CSR_INT` for the ALIVE bit: by this point the firmware has already configured the receive engine, so immediately hand it free buffers (`RFH_Q0_FRBDCB_WIDX_TRG = 8`, the same step as in itlwm's interrupt handler), then wait for the ALIVE notification from the RX ring.
+5. `run_init_sequence`: `INIT_EXTENDED_CFG(NVM)` → `NVM_ACCESS_COMPLETE` → wait for `INIT_COMPLETE` → `NVM_GET_INFO` (antennas, LAR) → `TX_ANT_CONFIGURATION` → `BT_CONFIG(WIFI)` → `SOC_CONFIGURATION` (Qu's slow-latency crystal: 12000, LTR delay 2500) → `DQA_ENABLE` → `POWER_TABLE` (power save off) → `MCC_UPDATE` (country code).
+6. `start_monitor`: `PHY_CONTEXT(ADD)` → `MAC_CONTEXT(ADD, LISTENER)` → `BINDING(ADD)` → `ADD_STA(monitor)` → `SCD_QUEUE_CFG` (TVQM, queue number assigned by the firmware). That is, itlwm's `iwx_auth` monitor branch plus ForbiddenItlwm's listener configuration.
 
-## 4. æ¶å
+## 4. Transmit and receive
 
-- **æ¶**ï¼šå¡æŠŠæŽ¥æ¶åˆ°çšä¸œè¥¿å™è¿ RX ç¼å²ï¼ŒåæŠŠè¿åº¦å™è¿çŠ¶æ€å­ï¼ˆ`closed_rb_num`ï¼ã€è¿™ä¸¤æ ·éƒ½åœ¨æˆä»¬çš DMA åå­˜éŒï¼Œæ€ä»¥è½®è¯¢æ¶åŒ**å®Œå¨ä¸éœ€è¦å¯å­˜å™¨è®¿é®**ï¼Œåªåœ¨å¤çå®Œä¸€æ¹åŽå™ä¸€æ¬¡ `FRBDCB_WIDX_TRG`ã€æ¯ä¸ªç¼å²éŒå¯èƒ½æœå¤šä¸ªåŒï¼ŒæŒ 64 å­èŠå¯¹é½ä¾æ¬¡è§£æžï¼MPDU åŽ»æŽ Intel æè¿°ç¬¦åŒå¤´åŽå¡«åï¼ŒååŠ ä¸Š winawdl æ ¼å¼çš radiotap å¤´ï¼ˆflags + dBmï¼åç»™ä¸Šå±ã€
-- **å**ï¼š`TX_CMD`ï¼ˆgen2 æ ¼å¼ï¼éŒåºå®šé€ŸçŽï¼ˆ`TX_FLAGS_CMD_RATE`ï¼ã€å³åŠ å¯ï¼Œ802.11 å¤´æ·è¿å½ä»¤ï¼Œè½½è·åç¬ä¸€ä¸ª TBï¼æ´æ°å­èŠè®¡æ°è¡¨åŽå™ `HBUS_TARG_WRPTR`ã€å®Œæˆé€šçŸ¥éŒçš SSN å³å®šåžæ¶åˆ°åªä¸ªæ§½ã€ä¸Šå±æ²¡ç»™é€ŸçŽæ¶ï¼šåæ­æ°æ®å¸§ç¨ `--data-rate`ï¼ˆé»˜è®¤ 24 Mb/sï¼ï¼Œå¶ä½™ç¨ 6 Mb/s OFDMã€
-- å¯å­˜å™¨è®¿é®æ¯æ¬¡çº¦ 30 Âµsï¼ˆwinawdl æµçšï¼ï¼Œæ¯åä¸€å¸§åªéœ€ 1 æ¬¡ã€
+- **Receive**: the card writes received data into RX buffers and then writes progress into the status word (`closed_rb_num`). Both live in our DMA memory, so polling for packets requires **no register access at all** — `FRBDCB_WIDX_TRG` is written once only after finishing a batch. Each buffer may contain multiple packets, parsed in order at 64-byte alignment; each MPDU has the Intel descriptor and header stripped, is padded, then gets a winawdl-format radiotap header prepended (flags + dBm) and is handed to the upper layer.
+- **Transmit**: in `TX_CMD` (gen2 format) use a fixed rate (`TX_FLAGS_CMD_RATE`), disable encryption, copy the 802.11 header into the command, put the payload in a separate TB; after updating the byte-count table, write `HBUS_TARG_WRPTR`. The SSN in the completion notification determines which slot gets reclaimed. When the upper layer doesn't provide a rate: unicast data frames use `--data-rate` (default 24 Mb/s), everything else uses 6 Mb/s OFDM.
+- Register access costs about 30 µs each time (measured by winawdl), and each transmitted frame needs only 1.
 
-## 5. å®å¨
+## 5. Safety
 
-- ç½å¡äº¤ç»™ä»£çé©±åŠ¨æœŸé´ï¼ŒIntel å®˜æ¹é©±åŠ¨è¢«å¸ä¸ï¼ŒWindows æ²¡æœ Wi-Fiã€`take-card.ps1` ä¼šæ£€æŸ¥æ˜¯å¦è¿˜æœåˆ«çšç½ç»œè¿žæŽ¥ï¼Œæ²¡æœå°±æç»æ§è¡Œã€
-- ç¨æˆ·æ€ DMA çšé£Žé™©åŒ winawdl ä¸€æ ·ï¼šç®¡çå˜è¿ç¨å¯ä»¥è®©ç½å¡å™ä»»æç©çåå­˜ã€è¿™éŒæœä¸å±é˜²æŠ¤ï¼šæ­£å¸¸é€€åºæ¶ `stop()` åˆåœæŽ¥æ¶ DMAã€ååœæ€»çº¿ä¸»æŽ§ã€åå¤ä½ï¼åºä»¶åŠ è½½ååˆå¾€ä»£çé©±åŠ¨ç™»è®°â€œåœæ€»çº¿ä¸»æŽ§ + è½¯å¤ä½â€ï¼Œè¿ç¨è¢«æ€æ¶åæ ¸å³å¥æŸï¼Œé©±åŠ¨ä¼šéæ¾è¿™ä¸¤æ­¥ï¼æœ€åŽ DMA æ± åœ¨å¤ä½ä¹åŽæéŠæ¾ã€
-- ä»£çé©±åŠ¨ç¨ç¬ç«çšå®¿ä¸»è¿ç¨ï¼ˆINF çš `UmdfHostProcessSharing = ProcessSharingDisabled`ï¼ï¼Œåˆ«çš UMDF é©±åŠ¨å´©æºƒä¸ä¼šè¿žç´¯å®ƒï¼ˆ#346ï¼ã€å®ƒèªå·±çšå®¿ä¸»å´©æºƒæ¶ï¼ŒIntel radio åˆç­ Windows éå¯é©±åŠ¨ï¼ˆæœ€å¤š 10 ç§ï¼ï¼Œéæ°æå¼€åŽåœ DMAï¼Œåé€€åºå¹¶éŠæ¾åå­˜é¡µã€
-- ä¸è¦ççšæƒåµï¼šå®¿ä¸»å´©æºƒåŽé©±åŠ¨æ²¡æœéæ°èµ·æ¥ï¼Œæˆè€ radio åŒæ¶è¢«å¼ºåˆ¶ç»æŸï¼åœ¨æ¶åé€ä¸­ç¡çœ  / ä¼çœ ã€
+- While the card is handed to the proxy driver, the official Intel driver is unloaded and Windows has no Wi-Fi. `take-card.ps1` checks whether any other network connection remains and refuses to run if there is none.
+- The risks of user-space DMA are the same as in winawdl: an administrator process can make the card write arbitrary physical memory. There are three layers of protection here: on normal exit, `stop()` first stops the RX DMA, then stops bus mastering, then resets; before firmware load, "stop bus mastering + soft reset" is pre-registered with the proxy driver, so if the process is killed the kernel closes the handle and the driver replays those two steps; finally, the DMA pool is released only after the reset.
+- The proxy driver uses a dedicated host process (the INF's `UmdfHostProcessSharing = ProcessSharingDisabled`), so a crash in another UMDF driver won't drag it down (#346). When its own host crashes, the Intel radio first waits up to 10 seconds for Windows to restart the driver, reopens it, stops DMA, then exits and releases the memory pages.
+- Cases not covered: the driver fails to come back after a host crash, or the radio is force-killed at the same time; sleeping / hibernating mid-transmit/receive.
 
-## 6. å·²çŸ¥é£Žé™©ï¼ŒæŒä¼šç¢°åˆ°çšé¡ºåº
+## 6. Known risks, in the order you'll hit them
 
-1. **åºä»¶èµ·ä¸æ¥**ï¼šIntel åºä»¶æ˜¯å¡èªå·±æŒ context info åŽ»æçšï¼Œä»Žæ²¡åœ¨ AWE åå­˜ä¸Šè¯è¿ã€å¤±è´¥æ¶ä¼šæå° SecBoot çŠ¶æ€åŒ UMAC/LMAC PCã€
-2. **MAC ç±»åž**ï¼šForbiddenItlwm åœ¨ macOS ä¸Šæ˜¯ listener è·Ÿä¸€ä¸ªå³èç€çš STA å¹¶å­˜ï¼ˆcoex æ¨¡å¼ï¼ã€è¿™éŒæ²¡æœ STAï¼Œåªæœ listenerï¼å¦æžœ iPhone åæ¥çšå¸§æ²¡äººåž ACKï¼ˆéä¼ çŽé«˜ï¼ï¼Œç¨ `--mac-type ibss` æˆ `sta` è¯è¯ï¼ŒForbiddenItlwm çš BA å®žéªŒå°±ç¨è¿è¿™ä¸¤ç§ã€
-3. **5 GHz åé€**ï¼šworld åŸŸï¼ˆ`ZZ`ï¼ä¸ 5 GHz ä¸€èˆ¬æ˜¯è¢«åŠ¨ä¿¡éï¼Œåºä»¶å¯èƒ½æåã€åˆåœ¨ä¿¡é 6 ä¸ŠéªŒè¯ï¼Œåç¨ `--country CN` ä¹ç±»è¯ 149 / 44ã€
-4. **Block Ack**ï¼šiPhone åæ¥ ADDBA æ¶è¿™ä¸€çˆä¸åžåºï¼Œå®ƒä¼šé€€åžé€å¸§åé€ï¼Œæ¢ä½èƒ½ç¨ã€åŽç»­å¯ä»¥ç§ ForbiddenItlwm çš stage 4 ç»™å¯¹ç«¯å»ºä¸€ä¸ªåºä»¶ BA ä¼šè¯ã€
-5. **App**ï¼šwinawdl çš App å™æ­»äº Realtek çšç¡¬ä»¶ ID åŒé©±åŠ¨åï¼ŒçŽ°é˜¶æ®µç¨èšæœ¬å¯åŠ¨ï¼æ¹ App è¦è£ .NET 10 SDK éæ°ç¼è¯ã€
+1. **Firmware fails to boot**: Intel firmware is fetched by the card itself according to the context info, and has never been tried on AWE memory. On failure, the SecBoot status and the UMAC/LMAC PC are printed.
+2. **MAC type**: ForbiddenItlwm on macOS runs a listener coexisting with a connected STA (coex mode). Here there is no STA, only the listener; if nobody ACKs the frames from the iPhone (high retransmission rate), try `--mac-type ibss` or `sta` — ForbiddenItlwm's BA experiments used both.
+3. **5 GHz transmission**: in the world domain (`ZZ`), 5 GHz channels are generally passive, and the firmware may refuse to transmit. Verify first on channel 6, then try 149 / 44 with something like `--country CN`.
+4. **Block Ack**: this version does not respond when the iPhone sends ADDBA; it will fall back to per-frame transmission — slow but usable. Later we can set up a firmware BA session with the peer, following ForbiddenItlwm's stage 4.
+5. **App**: winawdl's App hard-codes the Realtek hardware ID and driver name, so for now it is launched by script; modifying the App requires installing the .NET 10 SDK and recompiling.
 
-## 7. Windows çˆ Intel é©±åŠ¨è°ƒç ï¼ˆ2026-11-16ï¼
+## 7. Survey of Windows Intel drivers (2026-11-16)
 
-æœ¬æœº AX201 çšåŽŸåŽé©±åŠ¨æ˜¯ Netwtw10 24.40.0.4ï¼ˆ`oem344.inf`ï¼ã€`netsh wlan show wirelesscapabilities` æŠ¥åŠï¼š
+The local AX201's stock driver is Netwtw10 24.40.0.4 (`oem344.inf`). `netsh wlan show wirelesscapabilities` reports:
 
-| èƒ½åŠ | ç»æžœ |
+| Capability | Result |
 |---|---|
-| Network monitor mode | ä¸æ¯æŒ |
-| Promiscuous Mode | ä¸æ¯æŒ |
-| IBSS | ä¸æ¯æŒ |
-| Wi-Fi Direct Device / GO / Client | æ¯æŒ |
-| 2Ã2 ç©ºé´æµ | æ¯æŒ |
+| Network monitor mode | Not supported |
+| Promiscuous Mode | Not supported |
+| IBSS | Not supported |
+| Wi-Fi Direct Device / GO / Client | Supported |
+| 2×2 spatial streams | Supported |
 
-é©±åŠ¨åŒéŒåªæœé­æºçš `Netwtw10.sys`ã€æåŒåºä»¶ `Netwfw10.dat`ï¼ˆ10â€55 MBï¼Œåå«å¤šä¸ªåºä»¶ï¼ï¼Œä»¥åŠç»™ Intel èªå®¶å·¥å·ç¨çš IHV æ©å± `IntelIHVRouter10.dll`ã€é€šè¿ WDI/NDIS çšå¬å¼€æŽ¥å£ï¼Œæ¢æ¶ä¸åˆ°ä¹Ÿåä¸åº AWDL éœ€è¦çšåŽŸå§åŽååŠ¨ä½œå¸§ï¼Œä¹Ÿæ²¡æ³æŒ AWDL çš 16 æ¶éš™è¡¨æŽ§åˆ¶ä¿¡éé©»ç™ï¼ŒWi-Fi Direct æ˜¯å¦ä¸€ç§åè®®ã€æ€ä»¥ AWDL åªèƒ½ç±æˆä»¬èªå·±çšé©±åŠ¨æ¥åšã€ä¸ºäºä¸æ­ç½ï¼Œç«™ç¹æ¨¡å¼ä¹Ÿç±æˆä»¬çšé©±åŠ¨å®žçŽ°ï¼ˆç¬¬ 2 èŠçšâ€œåŒæ¶â€æ¨¡å¼ï¼ï¼Œä¸Ž ForbiddenItlwm åœ¨ macOS ä¸Šè®©ç³»ç»Ÿç«™ç¹åŒ AWDL çå¬å±å­˜çšæ¹å¼ä¸€è´ã€
-
+The driver package contains only the closed-source `Netwtw10.sys`, the packed firmware `Netwfw10.dat` (10–55 MB, containing multiple firmwares), and the IHV extension `IntelIHVRouter10.dll` used by Intel's own tools. Through the public WDI/NDIS interfaces you can neither receive nor transmit the raw vendor action frames AWDL needs, nor control channel residency per AWDL's 16-slot schedule; Wi-Fi Direct is a different protocol altogether. So AWDL has to be done by our own driver. To keep the network available, station mode is also implemented by our driver (the "simultaneous" mode in section 2), consistent with how ForbiddenItlwm on macOS lets the system station coexist with the AWDL listener.

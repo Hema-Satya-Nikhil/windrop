@@ -1,58 +1,58 @@
-﻿# ç½å¡é€éå·¥ä½œå° Â· Card Lab
+# Network Card Adaptation Workbench · Card Lab
 
-[ç½å¡ç­çº§ä¸Žè¿å±](https://Windrop.windrop.dev/cards/) Â· [English workflow](../.agents/skills/add-wifi-card/SKILL.md) Â· [Radio SDK](../sdk/radio/README.md) Â· [è¿˜åŽŸ Wi-Fi](SUPPORT.zh-CN.md)
+[Card grades and progress](https://Windrop.windrop.dev/cards/) · [English workflow](../.agents/skills/add-wifi-card/SKILL.md) · [Radio SDK](../sdk/radio/README.md) · [Restore Wi-Fi](SUPPORT.md)
 
-**åˆè¯ä¼°ï¼Œä¸è£é©±åŠ¨ã€** åœ¨ä»åºæ ¹ç®å½ç¨ PowerShellï¼Œå·²æœå®Œæ´ ID çšäººåªéœ€ Python 3.10+ã€ç¡¬ä»¶ ID åœ¨è®¾å¤ç®¡çå™¨ â ç½ç»œé€éå™¨ â å±žæ€§ â è¯¦ç»ä¿¡æ¯ â ç¡¬ä»¶ ID ç¬¬ä¸€è¡Œã€ä¸æ˜¯è®¾å¤å®žä¾è·¯å¾ï¼ä¿ç™ SUBSYSã€REVã€MIï¼Œä¸é™åºåˆå·ã€
+**Assess first; do not install drivers.** Use PowerShell from the repository root; those who already have the complete ID only need Python 3.10+. Find the hardware ID in Device Manager → Network adapters → Properties → Details → the first line of Hardware Ids. It is not the device instance path; keep SUBSYS, REV, and MI, and do not append the serial number.
 
 ```powershell
 .\dev.ps1 doctor
-.\dev.ps1 card                         # æœ¬æœºç©çç½å¡ï¼Œå¯èƒ½å«ä»¥å¤ªç½
+.\dev.ps1 card                         # physical network adapters on this machine, possibly including Ethernet
 .\dev.ps1 card 'PCI\VEN_8086&DEV_4D40&SUBSYS_00948086'
 .\dev.ps1 handoff 'PCI\VEN_8086&DEV_4D40&SUBSYS_00948086'
 ```
 
-æ  PowerShell æ¶å¯ç¨ `python scripts/card_lab.py card 'â€¦'`ã€`python scripts/card_lab.py check`ã€ç¦»çº¿è¯»åå½åæ£€åºçˆæœ¬ï¼Œä¸è¿žæŽ¥ææœºï¼Œä¸æ´æ°é©±åŠ¨ã€å·²å®è£å¸¦æ°çˆ MCP çšå®¢æˆ·ç«¯å¯ä»¥ç¨ `diagnose â card_identify â card_plan`ï¼è¿œç«¯è´¡çŒ®ç¨ç»™å®š ID è°ƒ `card_assess`ï¼Œä¸è¦æŠŠå¼€åæœºå½ä½œæµè¯æœºã€æŒçˆæœ¬æ ¸å¯¹è¾åºã€
+Without PowerShell you can use `python scripts/card_lab.py card '…'` and `python scripts/card_lab.py check`. It reads the currently checked-out version offline, does not connect to the phone, and does not update drivers. Clients with the newer MCP installed can use `diagnose → card_identify → card_plan`; remote contributors call `card_assess` with the given ID. Do not treat the dev machine as the test machine. Check the output against the version.
 
-## çœæç»æžœ
+## Understanding the results
 
-| ç»æžœ | çŽ°åœ¨åšä»€ä¹ˆ |
+| Result | What to do now |
 |---|---|
-| listed | ç®å½æœè¿™ä¸ª IDï¼Œä¸ä»£è¡¨è¿™åæ¿å·²å®žæµã€åˆæŸ¥æœåŠ¡é€å¡ã€å°é¢åŒåºä»¶ã€ |
-| need-board / interface-mismatch | è¡¥å¨å­ç³»ç»Ÿæˆé€å¯¹ USB æŽ¥å£ã€ä¸è¦å¼ºåˆ¶å¥ç¨ç¸è¿åžå·ã€ |
-| LAN-only | ä»å±€åŸŸç½ï¼Œä¸æŽ¥ç®¡ç½å¡ã€ |
-| L1 / L2 | å·²æ ¸å®žåŒèŠ¯çåˆ«å / æ¿åžå·®å¼ã€å¯¹ç§ä¸Šæ¸¸ã€åŠ æ­£åä¾ã€ |
-| L3 / L4 / L5 | åŒææ°èŠ¯ç / æ€»çº¿æˆåºä»¶æŽ¥å£å˜åŒ / æ°åŽç«¯ã€åˆç¡®è®¤èŒƒå´åŒèµæ™ã€ |
-| research | ç¼ºè¯æ®ï¼Œåˆç™»è®°æˆè¡¥èµæ™ã€æœªçŸ¥ ID ä¸æŒåŽåçŒœç­çº§ã€ |
+| listed | The catalog contains this ID; that does not mean this board has been tested. First check the service's card selection, radio, and firmware. |
+| need-board / interface-mismatch | Complete the subsystem or pick the correct USB interface. Do not force-fit a similar model. |
+| LAN-only | LAN only; the card is not taken over. |
+| L1 / L2 | Verified same-chip alias / board-variant differences. Compare against upstream and add positive and negative examples. |
+| L3 / L4 / L5 | New chip in the same family / bus or firmware interface changes / new backend. First confirm the scope and the materials. |
+| research | Evidence is missing; register it or gather more information first. Do not guess a grade for an unknown ID based on the vendor. |
 
-è¿™æ˜¯**å¼€åéš¾åº¦**ï¼ŒåŒå®˜ç½åŸºäºŽå®žæµçšé»çŸ³ã€ééç­æ¯æŒç­çº§æ å³ã€åªæœç¡¬ä»¶ä¹Ÿå¯ä»¥è´¡çŒ®ï¼š[ç™»è®°ç¡¬ä»¶æˆåŠ å¥æµè¯](https://github.com/HEMA-SATYA-NIKHIL/Windrop/issues/new?template=new_card.yml)ã€åˆæœç´¢åŒä¸€ç¡¬ä»¶ IDï¼Œå·²æœè®°å½å°±åœ¨åŽŸå¸ç»§ç»­ã€æœªæŽæœŸçšç³è¯·å¯èƒ½å½æ¡£ï¼Œæ¿åˆ°æ°è¯æ®åŽå¯ä»¥ç»§ç»­ã€
+This is **development difficulty**, unrelated to the website's measured support grades such as Diamond and Platinum. You can also contribute with hardware only: [Register hardware or join testing](https://github.com/HEMA-SATYA-NIKHIL/Windrop/issues/new?template=new_card.yml). First search for the same hardware ID; if a record already exists, continue in the original thread. Unscheduled requests may be archived, and can continue once new evidence is obtained.
 
-## ä»Žæœ€å°æ¹åŠ¨å¼€å§
+## Start with the smallest change
 
-[åä¸ªç¤ºä¾](../examples/wifi-adapter/README.md) Â· [æŠ€æœ¯è·¯å¾](ADDING-A-CARD.md)ã€åˆè¿è¡Œ `dev.ps1 check` åŒ `dev.ps1 test`ï¼Œååªç¼è¯ç®æ åŽç«¯ï¼š
+[Four examples](../examples/wifi-adapter/README.md) · [Technical path](ADDING-A-CARD.md). First run `dev.ps1 check` and `dev.ps1 test`, then compile only the target backend:
 
 ```powershell
-.\dev.ps1 setup intel     # ä»åœ¨ç¼ºä¾èµæ¶è¿è¡Œï¼šä¼šèç½ä¸è½½é¡¹ç®ä¾èµï¼Œä¸å®è£ç³»ç»Ÿå·¥å·
-.\dev.ps1 build intel     # ä»æžå»ºæ€é€ radioï¼Œä¸å®è£
+.\dev.ps1 setup intel     # run only when dependencies are missing: downloads project dependencies online, does not install system tools
+.\dev.ps1 build intel     # builds only the selected radio, does not install
 .\dev.ps1 status .\run.log
 ```
 
-| ç®æ  | åŽç«¯ |
+| Target | Backend |
 |---|---|
 | intel | iwxradio |
-| mt | mtradio Â· MT7902 / 7925 / 7927 |
-| mtk | mtkradio Â· MT7920 / 7921 / 7922 |
+| mt | mtradio · MT7902 / 7925 / 7927 |
+| mtk | mtkradio · MT7920 / 7921 / 7922 |
 | rtl | devourer |
 | rtw89 | rtw89radio |
 
-åŽŸçŸæžå»ºéœ€ MSVC x64ã€Windows SDKã€CMake åŒ Ninjaã€setup å¤ç¨ fetch-depsï¼šrtw89 åªæå¶ä¾èµï¼Œå¶ä½™ç®æ å±ç¨å®Œæ´ä¾èµä¸è½½ï¼doctor ä¸å®è£è½¯ä»¶ã€å®Œæ´ Rust æœåŠ¡ä¸Žå¯åŠ¨åæ°å¯¹ç§ç± CI éªŒè¯ï¼Œä¸å¿æœ¬åœ°ç¼è¯å®¢æˆ·ç«¯ã€PR æ£€æŸ¥ä¸äº§åºå®è£åŒï¼Œèç³»ç»´æŠ¤è€èŽ·åæŒå®šæäº¤çšæµè¯åŒã€
+Native builds require MSVC x64, Windows SDK, CMake, and Ninja. setup reuses fetch-deps: rtw89 pulls only its own dependencies, while the other targets share the full dependency download; doctor does not install software. The full Rust service and launch-parameter comparison is verified by CI — no need to compile the client locally. PR checks do not produce installers; contact a maintainer to get a test build for a specific commit.
 
-## å¼€åã€å¸ƒå±€åŒéªŒè¯
+## Development, layout, and verification
 
-1. åˆç¡®è®¤æ€»çº¿ã€è®¾å¤ IDã€æ¿åžã€åºä»¶ API åŒä¸Šæ¸¸è¯æ®ã€Rust æœåŠ¡å¥å£ä¸º `rust/crates/Windrop-service/src/card_catalog.rs`ï¼Œç¶åŽæ£€æŸ¥ card.rsã€radio_backends.rsã€supervisor_launch.rsã€C# ç®å½ä¿ç™ä½œå¯¹ç§ã€ä¸è¦ä»ä¸ºäºé€šè¿èªæµä¿®æ¹æ°éæ­è¨€ã€
-2. ä¿®è®¢ç¸åºçš radio.jsonã€INF åŒå®è£å™¨åŒ¹éé¡¹åŽè¿è¡Œ `dev.ps1 sync`ã€å®ƒåªæ´æ° MCP ç´¢å¼ã€report çšé™æ€è¡¨ä»¥åŠ restore çš Intel/USB åˆè¡¨ã€å®¡æŸ¥ diffï¼Œå¶ä»åŽåçšæ¢å¤è¡¨ã€æœåŠ¡ã€å­ç³»ç»Ÿã€èšæœ¬ã€åºä»¶åŒ¹éä»é¡»äººå·¥æ ¸å¯¹ã€åè¿è¡Œ `check` åŒ `test`ã€æµè¯ä¸è§¦ç¢°ç¡¬ä»¶ã€
-3. ä¿®æ¹ç­çº§æ¶ç¼è¾ `docs/cards.json`ï¼Œé™åˆå¥è®°å½æˆå¯å¤æ ¸çšåŒåå®žæµï¼Œæ§è¡Œ `python scripts/card_docs.py --write` æ´æ°ä¹ç§ README ä¸Žä¸­è±æ Wikiï¼Œå¤æ ¸å®˜ç½åŒæ­¥ã€å³°å€¼ä¸ä»£æ¿å¨ç¨åé€Ÿï¼Œåˆå¹¶åžå·çšæ¦œåä¸æç»™åå¡ã€
-4. æœªç»æœºä¸»ç¡®è®¤ï¼Œä¸æŽ¥ç®¡æ­£åœ¨ä¸Šç½çšç½å¡ã€åˆå¤å¥½åŽŸåŽé©±åŠ¨åŒ[åžé€€å¥å£](SUPPORT.zh-CN.md)ï¼Œè®°å½åŸºçº¿ã€ä»å¯¹åŒä¸€æ¬¡è¿è¡Œå¯¼åºçš service.log ä½¿ç¨ statusï¼Œæœªè§å¯Ÿåˆ°çšå­æ®µä¸ä»£è¡¨å¤±è´¥ã€
-5. è¯¢é®å¯¹ç«¯æ˜¯å¦ä¸€å° Windrop è¿˜æ˜¯ææœºã€ç¨ MCP çš test_begin åŒ radio_test_status çœæœ¬æœºï¼Œåç¨ test_results å¯¹ç§ï¼åˆåˆ«åœ¨ä¸¤ç«¯æå¼€æä»¶ã€æŒéœ€æ¨¡å¼ç»æŸåŽç¡®è®¤ Windows Wi-Fi æ¢å¤ï¼Œååšç¡çœ å¤éã€åªæœæœ¬æœºè§£ç ä¸ç®ç©ºå£åé€æˆåŠŸã€
-6. è¿è¡Œ handoff æˆ MCP card_handoffï¼Œå™æ˜Žçˆæœ¬ã€æžå»ºåˆå¸Œã€ç¬¬ä¸€å¤å¤±è´¥ã€å®žæµä¸Žå¾æµï¼Œè±æåŽäº¤ç»™ä¸ä¸€ä½ã€æŠ¥åŠæˆå¤æµä¸éœ€è¦æäº¤ä»£ç ã€ä¸è¦æŠŠæ²¡æµè¿çšé¡¹ç®æå¾ã€
+1. First confirm the bus, device ID, board model, firmware API, and upstream evidence. The Rust service entry point is `rust/crates/Windrop-service/src/card_catalog.rs`, then check card.rs, radio_backends.rs, and supervisor_launch.rs. The C# catalog is kept for reference. Do not change count assertions just to pass self-tests.
+2. After revising the corresponding radio.json, INF, and installer match entries, run `dev.ps1 sync`. It only updates the MCP index, the report's static table, and the restore Intel/USB list. Review the diff: recovery tables, services, subsystems, scripts, and firmware matches for other vendors still require manual verification. Then run `check` and `test`. Tests do not touch the hardware.
+3. When changing a grade, edit `docs/cards.json`, attach the merge record or reproducible two-way real-world test results, run `python scripts/card_docs.py --write` to update the nine READMEs and the Chinese/English Wiki, and re-check the website sync. Peak speed does not stand in for average speed over the whole run, and a leaderboard entry for a combined model is not split out to individual cards.
+4. Without the owner's confirmation, do not take over a network card that is currently online. Prepare the OEM driver and the [fallback entry](SUPPORT.md) first, and record a baseline. Use status only for a service.log exported from the same run; a field that was not observed does not mean failure.
+5. Ask whether the peer is another Windrop machine or a phone. Use MCP's test_begin and radio_test_status to watch the local side, then compare with test_results; open a file on each side. After on-demand mode ends, confirm that Windows Wi-Fi is restored before doing a sleep/wake test. Local decoding alone does not count as a successful over-the-air transfer.
+6. Run handoff or MCP card_handoff, stating the version, build hash, first failure, what was tested and what remains untested; sanitize it and hand it to the next person. Reporting or retesting does not require submitting code. Do not tick boxes for items you have not tested.
 
 

@@ -1,4 +1,4 @@
-﻿# Xiaomi HyperOS Share on Intel AC 3165
+# Xiaomi HyperOS Share on Intel AC 3165
 
 This guide describes the LAN-share-only installation path for Intel Dual Band Wireless-AC 3165 (`PCI\VEN_8086&DEV_3165`) with Xiaomi / Redmi phones.
 
@@ -21,7 +21,7 @@ The installer does not install Xiaomi's official Windows companion application. 
 
 - Windows has a working Intel AC 3165 driver and is connected to the local network.
 - The Xiaomi / Redmi phone and PC are on the same Wi-Fi / LAN and can reach each other. Guest-network client isolation, VLAN isolation, VPN routing, or firewall policies can block discovery or transfers.
-- Xiaomi Share / å°ç±³äºä¼  is enabled on the phone.
+- Xiaomi Share is enabled on the phone.
 - Choose Same-account mode (sign in to your Xiaomi account once in Windrop when prompted) or Everyone mode (no sign-in). In Everyone mode, also allow Everyone/visible devices in the phone's Xiaomi Share so PC-to-phone sending can find the PC.
 
 The Xiaomi Lyra LAN path uses the normal Wi-Fi network; Bluetooth is not required for its discovery or transfer.
@@ -30,19 +30,19 @@ The Xiaomi Lyra LAN path uses the normal Wi-Fi network; Bluetooth is not require
 
 1. Install Windrop using the AC 3165 LAN-share-only installer.
 2. Enable Xiaomi Share in Settings. For Same-account mode, open Accounts and scan the Xiaomi account QR code with your Xiaomi phone and complete sign-in. This is a one-time account authorization, not a per-transfer pairing QR code. Everyone mode needs no account.
-3. In Same-account mode, open Windrop Settings â **Accounts** and confirm the Xiaomi account is signed in.
-4. Open Settings â **Sharing & relay** and confirm **Xiaomi HyperOS Share** is enabled.
-5. On the Redmi phone, enable **å°ç±³äºä¼  / Xiaomi Share** and keep the phone unlocked.
+3. In Same-account mode, open Windrop Settings → **Accounts** and confirm the Xiaomi account is signed in.
+4. Open Settings → **Sharing & relay** and confirm **Xiaomi HyperOS Share** is enabled.
+5. On the Redmi phone, enable **Xiaomi Share** and keep the phone unlocked.
 6. Keep both devices on the same local network. Windrop should discover the phone through Xiaomi Lyra mDNS.
-7. For **phone â PC**, open a file in the phone's File Manager, long-press it, choose Share / Send, and select the PC entry (Same-account mode may label it **æˆçšç¬è®°æœ¬**; Everyone mode shows the configured computer name).
-8. For **PC â phone**, use Windrop's **Send to Xiaomi phone** action and select the discovered phone.
+7. For **phone → PC**, open a file in the phone's File Manager, long-press it, choose Share / Send, and select the PC entry (Same-account mode may label it **My laptop**; Everyone mode shows the configured computer name).
+8. For **PC → phone**, use Windrop's **Send to Xiaomi phone** action and select the discovered phone.
 
 If the Lyra identity / receiver path is unavailable on a particular phone build, the older Xiaomi Share QR receiver remains as a receive-only compatibility fallback.
 
 ## Network and firewall
 
 - Xiaomi Lyra discovery uses mDNS (UDP 5353).
-- The legacy QR receiver listens on TCP 38181â€38200.
+- The legacy QR receiver listens on TCP 38181–38200.
 - Lyra transfer sessions use the phone's advertised local endpoint; keep outbound local-network traffic available.
 - Windrop's inbound firewall rules are scoped to **LocalSubnet**, not public networks.
 
@@ -54,9 +54,9 @@ Both devices must be able to exchange local-network multicast and unicast traffi
 - [ ] Windows WLAN stays connected to the original Wi-Fi network.
 - [ ] In Same-account mode, Xiaomi account sign-in completes and is retained after restarting Windrop.
 - [ ] The Redmi phone is discovered in Windrop's nearby-device list.
-- [ ] The phone's native Xiaomi Share sheet lists the PC (Same-account mode may label it **æˆçšç¬è®°æœ¬**; Everyone mode shows the configured computer name).
-- [ ] Phone â PC transfer completes and the received file opens correctly.
-- [ ] PC â phone transfer completes and the received file opens correctly.
+- [ ] The phone's native Xiaomi Share sheet lists the PC (Same-account mode may label it **My laptop**; Everyone mode shows the configured computer name).
+- [ ] Phone → PC transfer completes and the received file opens correctly.
+- [ ] PC → phone transfer completes and the received file opens correctly.
 - [ ] Large-file transfer remains stable; compare SHA-256 hashes on both ends.
 - [ ] The legacy QR receive fallback works if the Lyra receive identity is unavailable.
 
