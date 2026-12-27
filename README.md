@@ -257,7 +257,7 @@ The complete installer is Windows-specific. Follow the repository's GitHub Actio
 
 ## Project maintainer
 
-Windrop is maintained by **Hema Satya Nikhil**, a Computer Science undergraduate and developer.
+**Hema Satya Nikhil** is the creator and maintainer of Windrop. He is a Computer Science undergraduate at **Srinivasa Institute of Engineering and Technology**, interested in Windows development, systems programming, networking and building practical software.
 
 <p align="center">
   <a href="https://github.com/Hema-Satya-Nikhil">GitHub</a> ·
