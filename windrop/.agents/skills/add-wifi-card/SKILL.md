@@ -5,7 +5,7 @@ description: Assess an unlisted PCI or USB Wi-Fi adapter for Windrop, determine 
 
 # Add or adapt a Wi-Fi card for Windrop
 
-This skill is for Windrop, not the separate nekodrop-main project tree. Follow the Windrop-specific design and safety rules in windrop/docs/ADDING-A-CARD.md and windrop/docs/CARD-LAB.md. Those documents are the detailed technical source of truth; this skill gives the staged workflow.
+This skill applies only to the current Windrop source tree. Do not use exported or archived source snapshots as the implementation reference. Follow the Windrop-specific design and safety rules in windrop/docs/ADDING-A-CARD.md and windrop/docs/CARD-LAB.md. Those documents are the detailed technical source of truth; this skill gives the staged workflow.
 
 ## Stage 1: identify, without changing the driver
 

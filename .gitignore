@@ -7,3 +7,6 @@ dist/
 # Temp/scratch artifacts at repo root
 *.patch
 ps_*.log
+
+# Visual Studio workspace cache (generated locally)
+.vs/

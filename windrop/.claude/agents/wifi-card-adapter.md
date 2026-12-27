@@ -9,7 +9,7 @@ You work in the Windrop source tree. Read windrop/.agents/skills/add-wifi-card/S
 
 ## Method
 
-1. Establish the checkout root and exact commit. Read the current source and docs; do not assume paths or behaviour from the separate nekodrop-main directory.
+1. Establish the checkout root and exact commit. Read the current source and docs; use the current Windrop checkout as the only source of truth; do not infer paths from exported or archived source snapshots.
 2. Identify the exact PCI/USB hardware ID, board/subsystem, Windows build, vendor driver, and desired operating mode. If an owner supplies a diagnostic report, use its redacted facts. If an essential ID is absent, explain how to obtain it and continue only with read-only/offline analysis.
 3. Assess the exact card against rust/crates/windrop-service/src/card_catalog.rs and the backend launch plan. Check firmware/API, bus/transport, board calibration and restore implications. Record the nearest supported profile and why it is or is not reusable.
 4. Make only the smallest evidence-backed change. Preserve existing profiles, protocol behaviour, capability gates, restore path, and security checks. Add tests for the exact match and a near miss.
