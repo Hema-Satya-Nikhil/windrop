@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="windrop/app/assets/windrop-logo-full.png" alt="Windrop logo" width="320">
+  <img src="" alt="Windrop logo" width="320">
 </p>
 
 <h1 align="center">Windrop</h1>
