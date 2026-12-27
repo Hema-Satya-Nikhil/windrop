@@ -47,9 +47,9 @@ public sealed partial class App
             if (mode == "fresh")
             {
                 if (Engine.Remote is null) throw new IOException("fresh desktop initialization");
-                Settings.DeviceName = "å¨æ°å®è£PC";
+                Settings.DeviceName = "全新安装PC";
                 if (!await Settings.SaveAsync()) throw new IOException("fresh settings save");
-                AddHistory(new TransferRecord { Name = "é¦æ¬¡è®°å½.txt" });
+                AddHistory(new TransferRecord { Name = "首次记录.txt" });
                 Protocols.Dispose();
                 await desktop.FlushAsync();
                 _quitting = true;
@@ -62,7 +62,7 @@ public sealed partial class App
             Settings.Accent = "smoke";
             Settings.CustomSaveFolder = null;
             if (!await Settings.SaveAsync()) throw new IOException("upgrade settings save");
-            AddHistory(new TransferRecord { Name = "æ¡Œé¢æµè¯.txt" });
+            AddHistory(new TransferRecord { Name = "桌面测试.txt" });
             var seen = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             var sent = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             Engine.Remote.Event += o =>

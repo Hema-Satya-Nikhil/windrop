@@ -119,7 +119,7 @@ impl Ui {
             let tip = if text.is_empty() {
                 name.to_owned()
             } else {
-                format!("{name} Â· {text}")
+                format!("{name} · {text}")
             };
             let mut summary = at(30., 3., (x - 32.).max(0.), 36.)
                 .id(("plugin-summary", i))
@@ -134,7 +134,7 @@ impl Ui {
                     .truncate(),
             );
             if !text.is_empty() {
-                summary = summary.child(label(format!(" Â· {text}"), 12., SUB).min_w_0().truncate());
+                summary = summary.child(label(format!(" · {text}"), 12., SUB).min_w_0().truncate());
             }
             list = list.child(row.child(summary));
         }
@@ -184,7 +184,7 @@ impl Ui {
         for (i, a) in actions.iter().enumerate() {
             let text = format!(
                 "{}{}",
-                if a["checked"] == true { "âœ  " } else { "" },
+                if a["checked"] == true { "✓  " } else { "" },
                 string(a, "label")
             );
             let b =
@@ -278,7 +278,7 @@ impl Render for Prompt {
                 24. + pill_w,
                 20.,
                 364. - pill_w,
-                format!("{}  Â·  {}", string(v, "pluginName"), string(v, "version")),
+                format!("{}  ·  {}", string(v, "pluginName"), string(v, "version")),
                 13.,
                 INK,
             )))

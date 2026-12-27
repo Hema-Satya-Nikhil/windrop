@@ -195,7 +195,7 @@ fn choices(data: &Value, index: usize) -> Vec<(String, String)> {
                 } else {
                     "set.card.unrecognized"
                 });
-                format!("{} ({}) Â· {}", name, id.trim_start_matches("PCI\\"), tag)
+                format!("{} ({}) · {}", name, id.trim_start_matches("PCI\\"), tag)
             } else {
                 name.to_owned()
             };
@@ -613,13 +613,13 @@ impl Ui {
             let on=options.matches(frame,&feature["on"],&self.state.mcp.buffers);
             let action=feature[if on{"off"}else{"on"}].clone();
             let title=feature["name"].as_str().unwrap_or_default().to_string();
-            let hint=forms::wrap_hint(cx,format!("{} Â· {} Â· {}",pack["author"].as_str().unwrap_or_default(),feature["hint"].as_str().unwrap_or_default(),bindings.iter().map(|(k,v)|{
+            let hint=forms::wrap_hint(cx,format!("{} · {} · {}",pack["author"].as_str().unwrap_or_default(),feature["hint"].as_str().unwrap_or_default(),bindings.iter().map(|(k,v)|{
                 let label=if let Some((_,field))=Windrop_transfer::tuning::field(k){
-                    format!("{}: {} â {} {}",k,feature["off"][k],v,if Windrop_transfer::tuning::unit(field)=="KiB"{"KiB"}else{""})
+                    format!("{}: {} → {} {}",k,feature["off"][k],v,if Windrop_transfer::tuning::unit(field)=="KiB"{"KiB"}else{""})
                 }else if k=="pinChannel"{
-                    format!("{}: {} â {}",L::t("set.pinChannel"),feature["off"][k],v)
+                    format!("{}: {} → {}",L::t("set.pinChannel"),feature["off"][k],v)
                 }else{
-                    format!("{} {}",L::t(&format!("set.{k}")),if v==true{"âœ"}else{"Ã"})
+                    format!("{} {}",L::t(&format!("set.{k}")),if v==true{"✓"}else{"×"})
                 };label
             }).collect::<Vec<_>>().join(" + ")),432.);
             let lines=wrapped_height(cx,&hint,432.,12.).max(17.)*16./17.;

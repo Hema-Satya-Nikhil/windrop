@@ -730,7 +730,7 @@ mod tests {
         assert!(!ClashTun::is_tun("Meta Tunnel #2", false));
         assert!(!ClashTun::is_tun("Meta Tunneling", true));
         assert!(!ClashTun::is_tun("Tailscale Tunnel", true));
-        assert!(!ClashTun::is_tun("ä¸­æé€éå™¨", true));
+        assert!(!ClashTun::is_tun("中文适配器", true));
 
         assert!(ClashTun::may_turn_on(false, ""));
         assert!(ClashTun::may_turn_on(false, ClashTun::AUTO));

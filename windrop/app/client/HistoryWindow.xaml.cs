@@ -60,7 +60,7 @@ public partial class HistoryWindow : Window
         if ((sender as FrameworkElement)?.Tag is not TransferRecord r) return;
         if (MediaHelper.CopyToClipboard(r.Paths, r.Url, out var label, out var error, preferText: r.IsReceived))
         {
-            StatusText.Text = "âœ " + L.F("clip.copied", label);
+            StatusText.Text = "✓ " + L.F("clip.copied", label);
             if (sender is Button btn && btn.Content is TextBlock tb)
             {
                 var prev = tb.Text;

@@ -164,7 +164,7 @@ impl FileTimestamps {
         Self::sanitize_utc(Some(dt))
     }
 
-    /// Parses an ISO-8601 UTC or offset timestamp (`YYYY-MM-DDTHH:MM:SS[.fff][Z|Â±HH:MM]`).
+    /// Parses an ISO-8601 UTC or offset timestamp (`YYYY-MM-DDTHH:MM:SS[.fff][Z|±HH:MM]`).
     pub fn parse_iso_utc(text: &str) -> Option<SystemTime> {
         let s = text.trim();
         if !s.is_ascii() || s.len() < 19 {

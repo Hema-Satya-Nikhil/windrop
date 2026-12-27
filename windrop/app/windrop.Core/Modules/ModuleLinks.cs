@@ -520,7 +520,7 @@ internal sealed class ModuleLinks(Action<JsonObject> post, Func<long> pending, A
         finally { deferral.Complete(); }
     }
 
-    /// <summary>The far end's address, the last part of Windows' device id ("â€¦-0a:1b:2c:3d:4e:5f").</summary>
+    /// <summary>The far end's address, the last part of Windows' device id ("…-0a:1b:2c:3d:4e:5f").</summary>
     static string DeviceAddress(GattSession session)
     {
         var id = session.DeviceId.Id;

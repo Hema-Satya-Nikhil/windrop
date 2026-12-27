@@ -168,12 +168,12 @@ fn sample(name: &str, mut state: Value) -> Value {
             let mut d = json!({"id":format!("peer{i}"),"name":device,"model":device,"address":"","protocol":"airdrop","protocolLabel":"AirDrop","isMta":false,"unsupported":false,"deviceKind":kind,"artIconUrl":null,"status":if i==0{String::new()}else{L::t(&format!("send.{status}")).replace("{0:P0}","42%")},"progress":if i==1{0.42}else{0.0},"busy":i==1,"stale":false,"confirmCancel":false,"isDefault":false,"canCancel":i==1,"state":status,"forAsk":false});
             if i == 1 {
                 d["status"] = json!(format!(
-                    "{} Â· 48.5 MB/s",
+                    "{} · 48.5 MB/s",
                     L::t("send.sending").replace("{0:P0}", "42%")
                 ));
             }
             if i == 0 && name != "main-done" {
-                d["ask"] = json!({"id":"rx","sender":device,"model":device,"what":L::f("what.photos",&[&3]),"wants":L::f("ask.wants",&[&L::f("what.photos",&[&3])]),"status":if name=="main-receiving"{format!("{} Â· 46.2 MB/s",L::t("req.receivingPct").replace("{0:P0}","60%"))}else{String::new()},"progress":0.6,"receiveProgressKnown":true,"receiving":name=="main-receiving"});
+                d["ask"] = json!({"id":"rx","sender":device,"model":device,"what":L::f("what.photos",&[&3]),"wants":L::f("ask.wants",&[&L::f("what.photos",&[&3])]),"status":if name=="main-receiving"{format!("{} · 46.2 MB/s",L::t("req.receivingPct").replace("{0:P0}","60%"))}else{String::new()},"progress":0.6,"receiveProgressKnown":true,"receiving":name=="main-receiving"});
             }
             devices.push(d);
         }
@@ -360,7 +360,7 @@ pub(super) fn motion() -> Result<(), Box<dyn std::error::Error>> {
         .setup(|app| {
             WebviewWindowBuilder::new(app, "motion", WebviewUrl::App("index.html?snapshot".into()))
                 .inner_size(420., 700.)
-                .title("Windrop Â· Animation test")
+                .title("Windrop · Animation test")
                 .center()
                 .always_on_top(true)
                 .build()?;

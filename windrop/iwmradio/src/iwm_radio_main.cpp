@@ -827,7 +827,7 @@ int main(int argc, char **argv) {
       }
     }
 
-    /* TX A-MPDU (Block Ack transmit) state machine â€” runs OUTSIDE dev.poll() */
+    /* TX A-MPDU (Block Ack transmit) state machine — runs OUTSIDE dev.poll() */
     if (tx_agg_enabled && client_addr_set && dev.healthy()) {
       const uint64_t t = now_us();
       const uint32_t mgmt_rate =

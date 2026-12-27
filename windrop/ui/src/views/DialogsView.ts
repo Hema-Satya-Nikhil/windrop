@@ -150,7 +150,7 @@ export class DialogsView {
     let lead = rawAsk.trim();
     let body = (d?.detail ?? (this.extra.detail as string) ?? '').trim();
     if (!body) {
-      const qMark = Math.max(rawAsk.indexOf('?'), rawAsk.indexOf('ï¼Ÿ'));
+      const qMark = Math.max(rawAsk.indexOf('?'), rawAsk.indexOf('？'));
       if (qMark >= 0 && qMark < rawAsk.length - 1) {
         lead = rawAsk.slice(0, qMark + 1).trim();
         body = rawAsk.slice(qMark + 1).trim();
@@ -233,7 +233,7 @@ export class DialogsView {
     const d = (this.init?.kind === 'warning' ? this.init : null) as WarningDialogInitDto | null;
     const dialogId = d?.dialogId ?? '';
     const title = d?.title || (this.extra.title as string) || t('send.folderTitle');
-    const lead = d?.message || (this.extra.message as string) || f('send.folderLead', 'è§åˆ™');
+    const lead = d?.message || (this.extra.message as string) || f('send.folderLead', '规则');
     const body = d?.detail || (this.extra.detail as string) || t('send.unsupportedType');
     const buttons: DialogButtonDto[] = d?.buttons?.length ? d.buttons : [{ label: t('dialog.confirm'), primary: true }];
 

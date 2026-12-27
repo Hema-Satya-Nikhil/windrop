@@ -89,7 +89,7 @@ internal static partial class AppleIdSession
         psi.Environment["APPLEID_OUT"] = Out;
         psi.Environment["APPLEID_LOG"] = LogFile;
         psi.Environment["APPLEID_CC"] = ContactsVcf.CountryCode();
-        // Hand-set sign-in headers (Settings â Apple ID â Advanced); unset keeps the defaults.
+        // Hand-set sign-in headers (Settings → Apple ID → Advanced); unset keeps the defaults.
         var s = App.Instance.Settings;
         if (CleanHeader(s.AppleIdClientInfo) is { } clientInfo) psi.Environment["APPLEID_CLIENT_INFO"] = clientInfo;
         if (CleanHeader(s.AppleIdUserAgent) is { } userAgent) psi.Environment["APPLEID_USER_AGENT"] = userAgent;

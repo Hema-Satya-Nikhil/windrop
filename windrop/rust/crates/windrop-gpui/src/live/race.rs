@@ -30,7 +30,7 @@ fn sample_file(d: &Desktop) -> PathBuf {
 }
 fn snapshot(d: &Desktop, run: &str) -> Result<PathBuf> {
     if run.len() != 64 || !run.bytes().all(|b| b.is_ascii_hexdigit()) {
-        return Err("æ æˆçšæ¯èµç¼å·".into());
+        return Err("无效的比赛编号".into());
     }
     Ok(data(d).join(format!("{run}.nekotune")))
 }
@@ -41,7 +41,7 @@ fn load(path: &Path) -> Value {
         .unwrap_or_default()
 }
 fn save(path: &Path, value: &Value) -> Result {
-    let parent = path.parent().ok_or("æ æˆç®å½")?;
+    let parent = path.parent().ok_or("无效目录")?;
     let write = || -> std::io::Result<()> {
         fs::create_dir_all(parent)?;
         let mut file = tempfile::NamedTempFile::new_in(parent)?;
@@ -56,7 +56,7 @@ fn post(d: &Desktop, mut m: Value) -> Result {
     d.core
         .race_command(&m)
         .then_some(())
-        .ok_or_else(|| "è¯·æ£€æŸ¥ç«žé€Ÿæä»¶åŠèç½æƒé™".into())
+        .ok_or_else(|| "请检查竞速插件及联网权限".into())
 }
 fn path(s: &Snapshot) -> &str {
     text(&s.race["file"], "path")
@@ -176,7 +176,7 @@ impl Bridge {
             "folder" if !self.active() => {
                 let dir = PathBuf::from(text(&m, "folder"));
                 if !dir.is_dir() {
-                    return Err("è¯·é€æ©æœæˆç®å½".into());
+                    return Err("请选择有效目录".into());
                 }
                 if s.race["file"]["folder"] != m["folder"] {
                     let file = json!({"folder":dir});
@@ -189,7 +189,7 @@ impl Bridge {
                 let tx = tx.clone();
                 self.epoch += 1;
                 let epoch = self.epoch;
-                s.race["busy"] = json!("æ­£åœ¨çŸæˆ 0%");
+                s.race["busy"] = json!("正在生成 0%");
                 tokio::task::spawn_blocking(move || {
                     let file = sample::create(&folder, |n| {
                         tx.send(json!({"op":"progress","epoch":epoch,"percent":n}))
@@ -204,7 +204,7 @@ impl Bridge {
                     let _ = tx.send(result);
                 });
             }
-            "progress" => s.race["busy"] = json!(format!("æ­£åœ¨çŸæˆ {}%", m["percent"])),
+            "progress" => s.race["busy"] = json!(format!("正在生成 {}%", m["percent"])),
             "generated" => {
                 save(&sample_file(d), &m["file"])?;
                 s.race["file"] = m["file"].clone();
@@ -221,27 +221,27 @@ impl Bridge {
             }
             "arm" if !self.active() => {
                 if !s.race["protocol"].is_string() {
-                    return Err("åˆåˆ°è®¾ç½®å¯ç¨ä¼ è¾åè®®".into());
+                    return Err("先到设置启用传输协议".into());
                 }
                 if !can_arm(text(&s.race, "protocol"), &m["dir"]) {
                     return Err(
-                        "è¯¥åè®®ä¸æ¯æŒæ­¤æ¹åã€å°ç±³æ«ç ä»æ¯æŒæŽ¥æ¶ï¼Œåé€è¯·é€å°ç±³ Lyraã€".into(),
+                        "该协议不支持此方向。小米扫码仅支持接收，发送请选小米 Lyra。".into(),
                     );
                 }
                 if s.wifi["modeChanging"] == true {
-                    return Err("æ­£åœ¨åˆæ¢ç½ç»œæ¨¡å¼ï¼Œè¯·ç¨åŽåè¯".into());
+                    return Err("正在切换网络模式，请稍后再试".into());
                 }
                 m["mode"] = measured_mode(&s.wifi);
                 m["protocol"] = s.race["protocol"].clone();
                 m["card"] = json!(label(s));
                 if path(s).is_empty() {
-                    return Err("è¯·åˆçŸæˆç«žé€Ÿæä»¶".into());
+                    return Err("请先生成竞速文件".into());
                 }
                 if label(s).len() < 2 || !s.wifi["hardwareId"].is_string() {
-                    return Err("å°šæœªè¯åˆ«åˆ°æ çº¿ç½å¡".into());
+                    return Err("尚未识别到无线网卡".into());
                 }
                 if m["dir"] == 0 && !d.staged.lock().unwrap().is_empty() {
-                    return Err("è¯·åˆå¤çä¸»é¡µå¾åé€çšæä»¶".into());
+                    return Err("请先处理主页待发送的文件".into());
                 }
                 self.epoch += 1;
                 self.profile = tune(s);
@@ -253,18 +253,18 @@ impl Bridge {
                 if next["mode"].is_string()
                     && (next["mode"] != measured_mode(&s.wifi) || s.wifi["modeChanging"] == true)
                 {
-                    return Err("ç½ç»œæ¨¡å¼åçŸå˜åŒï¼Œè¯·éè·".into());
+                    return Err("网络模式发生变化，请重跑".into());
                 }
                 if self.profile != tune(s)
                     || next["card"] != label(s)
                     || next["protocol"] != s.race["protocol"]
                 {
-                    return Err("ç½å¡æˆéç½®åçŸå˜åŒï¼Œè¯·éè·".into());
+                    return Err("网卡或配置发生变化，请重跑".into());
                 }
                 if next["op"] == "finish" {
                     save(&snapshot(d, text(&next, "run"))?, &self.profile)?;
                 }
-                s.race["busy"] = json!("æ­£åœ¨æ ¸éªŒâ€¦");
+                s.race["busy"] = json!("正在核验…");
                 post(d, next)?;
             }
             "cancel" | "logout" => {
@@ -277,7 +277,7 @@ impl Bridge {
                     let profile = load(&snapshot(d, text(&m, "run"))?);
                     let radio = json!({"hardwareId":profile["profile"]["card"],"supportedOptions":tuning::FLAGS});
                     if !tuning::validate(&profile, &radio) {
-                        return Err("æœ¬è½®éç½®ä¸å­˜åœ¨æˆæ ¡éªŒå¤±è´¥".into());
+                        return Err("本轮配置不存在或校验失败".into());
                     }
                     s.race["preview"] = profile;
                 }
@@ -285,13 +285,13 @@ impl Bridge {
             "submit" | "share" | "withdraw" | "remove" | "poster" => {
                 let run = text(&s.race["view"]["record"]["proof"], "run");
                 if m["run"] != run {
-                    return Err("æˆç»©å·²åˆæ¢".into());
+                    return Err("成绩已切换".into());
                 }
                 let mut args = json!({"op":op,"run":run});
                 if op == "share" || op == "submit" && m["share"] == true {
                     let profile = load(&snapshot(d, run)?);
                     if !profile.is_object() || profile != s.race["preview"] {
-                        return Err("éç½®åçŸå˜åŒï¼Œè¯·éæ°ç¡®è®¤".into());
+                        return Err("配置发生变化，请重新确认".into());
                     }
                     args["profile"] = profile;
                 }
@@ -299,11 +299,11 @@ impl Bridge {
                     self.poster = Some(PathBuf::from(text(&m, "path")))
                 }
                 post(d, args)?;
-                s.race["busy"] = json!("å¤çä¸­â€¦");
+                s.race["busy"] = json!("处理中…");
             }
             "login" => {
                 post(d, json!({"op":op}))?;
-                s.race["busy"] = json!("å¤çä¸­â€¦");
+                s.race["busy"] = json!("处理中…");
             }
             _ => {}
         }
@@ -313,7 +313,7 @@ impl Bridge {
         let digest = text(&s.race["file"], "hash").to_owned();
         let tx = tx.clone();
         let epoch = self.epoch;
-        s.race["busy"] = json!("æ ¡éªŒç«žé€Ÿæä»¶â€¦");
+        s.race["busy"] = json!("校验竞速文件…");
         tokio::task::spawn_blocking(move || {
             let msg = match sample::verify(&path, &digest) {
                 Ok(()) => json!({"op":"verified","next":next,"epoch":epoch}),
@@ -344,8 +344,8 @@ impl Bridge {
             return Ok(());
         }
         let legacy = json!({"schema":"nekopage/1","route":"upgrade","icon":"speed","sections":[
-          {"rows":[{"title":"æ´æ°ç«žé€Ÿæä»¶","hint":"ä»Žååºå®è£æ°çˆå³å¯ä½¿ç¨æä»¶é¡µé¢ï¼Œå·²æœæˆç»©ä¼šä¿ç™ã€",
-            "buttons":[{"id":"store","native":"store","label":"æå¼€ååº"}]}]}]});
+          {"rows":[{"title":"更新竞速插件","hint":"从商店安装新版即可使用插件页面，已有成绩会保留。",
+            "buttons":[{"id":"store","native":"store","label":"打开商店"}]}]}]});
         s.apps.mount(
             WORKER,
             &L::t("set.tab.race"),
@@ -370,7 +370,7 @@ impl Bridge {
                     || a["mode"].is_string() && a["mode"] != measured_mode(&s.wifi)
                     || s.wifi["modeChanging"] == true
                 {
-                    return Err("æœ¬è½®å·²åæ¶ˆ".into());
+                    return Err("本轮已取消".into());
                 }
                 snapshot(d, text(a, "run"))?;
                 self.protocol = text(a, "protocol").into();
@@ -378,7 +378,7 @@ impl Bridge {
                 if a["dir"] == 0 {
                     let mut files = d.staged.lock().unwrap();
                     if !files.is_empty() {
-                        return Err("è¯·åˆå¤çä¸»é¡µå¾åé€çšæä»¶".into());
+                        return Err("请先处理主页待发送的文件".into());
                     }
                     files.push(path(s).into());
                 }
@@ -402,7 +402,7 @@ impl Bridge {
                         .join("io.github.HEMA-SATYA-NIKHIL.race/card.png");
                     let png = fs::read(src).map_err(|e| e.to_string())?;
                     if png.len() > 2_000_000 || !png.starts_with(b"\x89PNG\r\n\x1a\n") {
-                        return Err("å¾çæ æˆ".into());
+                        return Err("图片无效".into());
                     }
                     fs::OpenOptions::new()
                         .create_new(true)
@@ -410,7 +410,7 @@ impl Bridge {
                         .open(target)
                         .and_then(|mut f| f.write_all(&png))
                         .map_err(|e| e.to_string())?;
-                    s.race["notice"] = json!("åˆäº«å¡çå·²ä¿å­˜");
+                    s.race["notice"] = json!("分享卡片已保存");
                 }
             }
             _ => {}
@@ -499,7 +499,7 @@ impl Bridge {
         if matches!(state, "declined" | "failed" | "cancelled" | "lost")
             || ev == "answered" && matches!(text(m, "how"), "declined" | "expired" | "left")
         {
-            return Err("ç«žé€Ÿä¼ è¾æœªå®Œæˆ".into());
+            return Err("竞速传输未完成".into());
         }
         let progress =
             matches!(state, "sending" | "incoming") || state == "finishing" && self.start.is_some();
@@ -517,17 +517,17 @@ impl Bridge {
             .or_else(|| m["sent"].as_u64())
             .unwrap_or(self.done);
         if n < self.done || n > sample::BYTES {
-            return Err("ä¼ è¾è®¡æ°ä¸ä¸€è´".into());
+            return Err("传输计数不一致".into());
         }
         if progress && self.start.is_none() {
             if n > sample::BYTES / 20 {
-                return Err("ç¼ºå°èµ·å§è®¡æ¶äºä»¶".into());
+                return Err("缺少起始计时事件".into());
             }
             self.start = Some(now);
             self.log(d, s, "start", 0);
         }
         let elapsed = now
-            .duration_since(self.start.ok_or("ç¼ºå°è®¡æ¶äºä»¶")?)
+            .duration_since(self.start.ok_or("缺少计时事件")?)
             .as_micros() as u64;
         let before = self.done;
         self.done = n;
@@ -541,15 +541,15 @@ impl Bridge {
             || m["allFilesSent"] == false
             || (!receiving && self.done != sample::BYTES)
         {
-            return Err("ä¼ è¾é¿åº¦æˆè€æ¶ä¸ç¬¦åˆè§åˆ™".into());
+            return Err("传输长度或耗时不符合规则".into());
         }
         let target = if receiving {
             let Some([name]) = m["names"].as_array().map(Vec::as_slice) else {
-                return Err("ä»æ¯æŒåæä»¶".into());
+                return Err("仅支持单文件".into());
             };
-            let name = name.as_str().ok_or("ç¼ºå°æä»¶å")?;
+            let name = name.as_str().ok_or("缺少文件名")?;
             if Path::new(name).file_name().and_then(|n| n.to_str()) != Some(name) {
-                return Err("æä»¶åæ æˆ".into());
+                return Err("文件名无效".into());
             }
             m["folder"]
                 .as_str()

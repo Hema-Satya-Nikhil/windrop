@@ -209,16 +209,16 @@ def run(app, module):
             if data.exists():
                 shutil.rmtree(data)
             run_desktop("fresh")
-            assert json.loads(settings.read_bytes())["DeviceName"] == "å¨æ°å®è£PC"
-            assert json.loads((data / "history.json").read_bytes())[0]["Name"] == "é¦æ¬¡è®°å½.txt"
+            assert json.loads(settings.read_bytes())["DeviceName"] == "全新安装PC"
+            assert json.loads((data / "history.json").read_bytes())[0]["Name"] == "首次记录.txt"
 
             # 2) Legacy upgrade + reconnect + MTA routing + clean worker exit.
             if (data / "history.json").exists():
                 (data / "history.json").unlink()
             settings.write_text(json.dumps({
                 "Language": "fr", "Ask": False, "FutureField": "keep",
-                "SaveFolder": str(app / "æ§é»˜è®¤ç®å½"),
-                "CustomSaveFolder": str(app / "ä¸­ææ§ç®å½"),
+                "SaveFolder": str(app / "旧默认目录"),
+                "CustomSaveFolder": str(app / "中文旧目录"),
             }), encoding="utf-8")
             run_desktop("upgrade")
             doc = json.loads(settings.read_bytes())
@@ -226,7 +226,7 @@ def run(app, module):
             assert doc["AutoAcceptMode"] == "everyone"
             assert "SaveFolder" not in doc and "CustomSaveFolder" not in doc
             history = json.loads((data / "history.json").read_bytes())
-            assert history[0]["Name"] == "æ¡Œé¢æµè¯.txt" and len(history) == 1
+            assert history[0]["Name"] == "桌面测试.txt" and len(history) == 1
 
             # Verify no lingering worker processes hold locks on the binaries after exit.
             for name in ("Windrop-cli.exe", "Windrop-airdrop.exe", "Windrop-mta.exe"):

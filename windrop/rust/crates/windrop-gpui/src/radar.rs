@@ -111,11 +111,11 @@ pub(super) fn compact_routes(count:&str,labels:&[serde_json::Value],fits:impl Fn
     let mut shown=String::new();
     let mut best=count.to_owned();
     for (i,label) in labels.iter().enumerate(){
-        if i>0 {shown.push_str(" Â· ");}
+        if i>0 {shown.push_str(" · ");}
         shown.push_str(label.as_str().unwrap_or_default());
         let left=labels.len()-i-1;
         let suffix=if left>0 {format!(" +{left}")}else{String::new()};
-        let full=format!("{count} Â· {shown}{suffix}");
+        let full=format!("{count} · {shown}{suffix}");
         let short=format!("{shown}{suffix}");
         if fits(&full){best=full}
         else if fits(&short){best=short}
@@ -140,7 +140,7 @@ fn linked_caption_fits_both_edges_without_partial_protocols(){
         let (x,width)=caption_box(dx,45.,406.,2,160.);
         assert!(x.abs()+width/2.<=195.);
         assert!(x.abs()-width/2.>=7.);
-        assert_eq!(compact_routes("2/2",labels,|s|s.chars().count() as f32*6.<=width),"2/2 Â· AirDrop Â· LocalSend");
+        assert_eq!(compact_routes("2/2",labels,|s|s.chars().count() as f32*6.<=width),"2/2 · AirDrop · LocalSend");
     }
     assert_eq!(compact_routes("2/2",labels,|s|s.len()<=11),"AirDrop +1");
     assert_eq!(compact_routes("2/2",labels,|s|s.len()<=5),"2/2");
@@ -553,8 +553,8 @@ impl Ui {
             Vec::new()
         } else {
             vec![
-                json!({"id":"phone","name":"iPhone","deviceKind":"phone","state":if response==3{"sent"}else{""},"status":match response{2=>L::t("req.declined"),3=>L::t("req.received"),_=>String::new()},"ask":if response<2{json!({"id":"demo","wants":L::f("ask.wants",&[&L::f("what.photos",&[&3])]),"receiving":response==1,"progress":0.6,"status":format!("{} Â· 46.2 MB/s",L::f("req.receivingPct",&[&0.6]))})}else{serde_json::Value::Null}}),
-                json!({"id":"mac","name":"MacBook Air","deviceKind":"laptop","busy":true,"progress":0.42,"status":format!("{} Â· 48.5 MB/s",L::f("send.sending",&[&0.42]))}),
+                json!({"id":"phone","name":"iPhone","deviceKind":"phone","state":if response==3{"sent"}else{""},"status":match response{2=>L::t("req.declined"),3=>L::t("req.received"),_=>String::new()},"ask":if response<2{json!({"id":"demo","wants":L::f("ask.wants",&[&L::f("what.photos",&[&3])]),"receiving":response==1,"progress":0.6,"status":format!("{} · 46.2 MB/s",L::f("req.receivingPct",&[&0.6]))})}else{serde_json::Value::Null}}),
+                json!({"id":"mac","name":"MacBook Air","deviceKind":"laptop","busy":true,"progress":0.42,"status":format!("{} · 48.5 MB/s",L::f("send.sending",&[&0.42]))}),
                 json!({"id":"pad","name":"iPad Pro","deviceKind":"tablet","state":"sent","status":L::t("send.sent")}),
                 json!({"id":"pro","name":"iPhone 15 Pro Max","state":"declined","status":L::t("send.declined")}),
             ]
@@ -773,11 +773,11 @@ impl Ui {
                 .unwrap_or_else(|| self.state.error.clone());
             let detail = match (detail.as_str(), L::code()) {
                 ("DMA memory is fragmented. Restart Windows and try again.", "zh") =>
-                    "ä½Žåœ°å€åå­˜ç¢Žçè¿å¤šï¼Œæ æ³åˆé DMA ç¼å²åŒºã€è¯·éå¯ Windows åŽéè¯ã€".to_owned(),
+                    "低地址内存碎片过多，无法分配 DMA 缓冲区。请重启 Windows 后重试。".to_owned(),
                 ("DMA memory is fragmented. Restart Windows and try again.", "zh-Hant") =>
-                    "ä½Žä½å€è¨˜æ¶é«ç¢ŽçéŽå¤šï¼Œç¡æ³åˆé DMA ç·©è¡å€ã€è«éæ°åŸå Windows å¾Œåè©¦ã€".to_owned(),
+                    "低位址記憶體碎片過多，無法分配 DMA 緩衝區。請重新啟動 Windows 後再試。".to_owned(),
                 ("DMA memory is fragmented. Restart Windows and try again.", "th") =>
-                    "à¸«à¸™à¹ˆà¸§à¸¢à¸à¸§à¸²à¸¡à¸ˆà¸³ DMA à¸à¸£à¸°à¸ˆà¸±à¸à¸à¸£à¸°à¸ˆà¸²à¸¢ à¹ƒà¸«à¹à¸£à¸µà¸ªà¸à¸²à¸£à¹Œà¸ Windows à¹à¸¥à¹à¸§à¸¥à¸­à¸à¸­à¸µà¸à¸à¸£à¸±à¹à¸".to_owned(),
+                    "หน่วยความจำ DMA กระจัดกระจาย ให้รีสตาร์ต Windows แล้วลองอีกครั้ง".to_owned(),
                 _ => detail,
             };
             return Some((L::t("status.error"), detail, RED));
@@ -830,7 +830,7 @@ impl Ui {
     }
     // RadarView.OnHostPreviewKeyDown: Esc drops an armed cancel without cancelling the transfer.
     // SendWindow.xaml:72 IsCancel makes Esc close the Send window (only once nothing is armed).
-    // Ctrl+V stages the clipboard like ç²˜è´´.
+    // Ctrl+V stages the clipboard like 粘贴.
     fn radar_keys(&mut self, e: &KeyDownEvent, win: &mut Window, cx: &mut Context<Self>) {
         let key = e.keystroke.key.as_str();
         if self.links_ui.open(){
@@ -1046,13 +1046,13 @@ impl Ui {
         };
         let (mut root,top)=if !send && self.state.race["dir"].is_number(){
             let name=race::protocol_name(self.state.race["protocol"].as_str().unwrap_or(""));
-            let caption=format!("ç«žé€Ÿ Â· {name} Â· {}",if self.state.race["busy"].is_string(){"æ­£åœ¨æ ¡éªŒ"}else if self.state.race["dir"]==0{"åé€ 1 GB"}else{"ç­å¾æŽ¥æ¶ 1 GB"});
+            let caption=format!("竞速 · {name} · {}",if self.state.race["busy"].is_string(){"正在校验"}else if self.state.race["dir"]==0{"发送 1 GB"}else{"等待接收 1 GB"});
             let qr=self.state.race["protocol"]=="xiaomi" && self.state.race["dir"]==1 && !self.state.race["busy"].is_string();
             let mut banner=panel(12.,top,width-24.,40.,8.,TINT)
                 .child(txt(14.,20.,width - if qr {234.} else {128.},caption.to_owned(),12.,TEAL))
-                .child(click(button(width-102.,6.,66.,28.,"åæ¶ˆ",false),91901,cx,|s,_,_|s.dispatch(live::Action::Race(serde_json::json!({"op":"cancel"})))));
+                .child(click(button(width-102.,6.,66.,28.,"取消",false),91901,cx,|s,_,_|s.dispatch(live::Action::Race(serde_json::json!({"op":"cancel"})))));
             if qr {
-                banner=banner.child(click(button(width-210.,6.,100.,28.,"æ˜¾ç¤ºäºŒç»´ç ",true),91902,cx,
+                banner=banner.child(click(button(width-210.,6.,100.,28.,"显示二维码",true),91902,cx,
                     |ui,_,cx| crate::xiaomi_share::open(ui,cx)));
             }
             (root.child(banner),top+44.)
@@ -1203,7 +1203,7 @@ impl Ui {
                     else if a["phase"]=="timeout"{L::f("def.timeout",&[&names("pendingNames")])}
                     else{names("reasons")};
                 let message = if (waiting || a["phase"] == "timeout") && !names("reasons").is_empty() {
-                    format!("{} Â· {}", names("reasons"), message)
+                    format!("{} · {}", names("reasons"), message)
                 } else { message };
                 root=root.child(panel(16.,top+8.,408.,46.,8.,TINT))
                     .child(icon(34.,top+31.,if waiting{"\u{e735}"}else{"\u{e7ba}"},13.,TEAL))
@@ -1219,7 +1219,7 @@ impl Ui {
                     16.,
                     height - 25.,
                     250.,
-                    if self.demo{format!("{} Â· Win+Shift+D",L::t("send.hint"))}else if self.state.hotkey.is_empty(){L::t("send.hint")}else{format!("{} Â· {}",L::t("send.hint"),self.state.hotkey)},
+                    if self.demo{format!("{} · Win+Shift+D",L::t("send.hint"))}else if self.state.hotkey.is_empty(){L::t("send.hint")}else{format!("{} · {}",L::t("send.hint"),self.state.hotkey)},
                     12.,
                     SUB,
                 ))

@@ -2082,7 +2082,7 @@ mod tests {
         let bom_txt = dir.path().join("note.txt");
         std::fs::write(&bom_txt, b"\xEF\xBB\xBFhello \xe4\xb8\xad\xe6\x96\x87").unwrap();
         let prep = prepare_zip(std::slice::from_ref(&bom_txt), &cancel).unwrap();
-        assert_eq!(prep.specs[0].text_content.as_deref(), Some("hello ä¸­æ"));
+        assert_eq!(prep.specs[0].text_content.as_deref(), Some("hello 中文"));
 
         // Invalid UTF-8
         let bad_utf8 = dir.path().join("bad.txt");
@@ -2498,7 +2498,7 @@ mod tests {
             let tls_cfg = build_server_tls_config(&[]).unwrap();
             let listener = TcpListener::bind(("127.0.0.1", 0)).unwrap();
             let port = listener.local_addr().unwrap().port();
-            let text = "ä½ å¥½ MTA v1\nç¬¬äºŒè¡Œ https://example.com/x".to_owned();
+            let text = "你好 MTA v1\n第二行 https://example.com/x".to_owned();
             let text_for_srv = text.clone();
             let download_hit = Arc::new(AtomicBool::new(false));
             let dl_hit_srv = Arc::clone(&download_hit);

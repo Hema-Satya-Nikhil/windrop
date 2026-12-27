@@ -168,10 +168,10 @@ pub(super) fn run(args: &[String]) -> Result<bool, Box<dyn std::error::Error>> {
             let mut s = Settings::default();
             s.set_device_name("", "PC");
             check!(s.follow_pc_name("Laptop") && s.device_name == "Laptop");
-            s.set_device_name("ç§ã®PC", "Laptop");
+            s.set_device_name("私のPC", "Laptop");
             check!(!s.follow_pc_name("New"));
             s.save(&root.join("s.json"))?;
-            check!(Settings::load(&root.join("s.json")).device_name == "ç§ã®PC");
+            check!(Settings::load(&root.join("s.json")).device_name == "私のPC");
         }
         "timestamps" => {
             use Windrop_transfer::time::*;
@@ -217,17 +217,17 @@ pub(super) fn run(args: &[String]) -> Result<bool, Box<dyn std::error::Error>> {
             check!((0..=1720).contains(&x) && (0..=980).contains(&y));
         }
         "drop-data" => {
-            let wide: Vec<_> = "https://example.org/çŒ«\0"
+            let wide: Vec<_> = "https://example.org/猫\0"
                 .encode_utf16()
                 .flat_map(u16::to_le_bytes)
                 .collect();
-            check!(ole_drop::decode_clipboard_text_bytes(&wide, true) == "https://example.org/çŒ«");
+            check!(ole_drop::decode_clipboard_text_bytes(&wide, true) == "https://example.org/猫");
             check!(ole_drop::parse_file_group_descriptor_w(&[1, 0, 0, 0])
                 .0
                 .is_empty());
             let mut descriptor = vec![0u8; 596];
             descriptor[0] = 1;
-            for (i, b) in "çŒ«.txt\0"
+            for (i, b) in "猫.txt\0"
                 .encode_utf16()
                 .flat_map(u16::to_le_bytes)
                 .enumerate()
@@ -236,7 +236,7 @@ pub(super) fn run(args: &[String]) -> Result<bool, Box<dyn std::error::Error>> {
             }
             check!(
                 ole_drop::parse_file_group_descriptor_w(&descriptor).0
-                    == [(0, "çŒ«.txt".to_string())]
+                    == [(0, "猫.txt".to_string())]
             );
         }
         "preview-size" => tokio::runtime::Runtime::new()?.block_on(async {
@@ -260,7 +260,7 @@ pub(super) fn run(args: &[String]) -> Result<bool, Box<dyn std::error::Error>> {
             check!(clipboard::repair_legacy_bgra_alpha(&mut bgra) && bgra[3] == 255);
             let png = clipboard::encode_bgra_to_png_exact(2, 1, &bgra).ok_or("PNG encoding")?;
             check!(png.starts_with(b"\x89PNG"));
-            check!(clipboard::build_cf_hdrop_bytes(&[root.join("çŒ«.txt")]).ends_with(&[0u8; 4]));
+            check!(clipboard::build_cf_hdrop_bytes(&[root.join("猫.txt")]).ends_with(&[0u8; 4]));
         }
         "shell" => {
             check!(Windrop_win_shell::single_instance::current_user_sid().is_some());
@@ -455,9 +455,9 @@ pub(super) async fn desktop_smoke(mode: &str) -> Test {
     match mode {
         "fresh" => {
             check!(core.history().is_empty());
-            core.update_settings(&json!({"DeviceName":"å¨æ°å®è£PC"}))?;
+            core.update_settings(&json!({"DeviceName":"全新安装PC"}))?;
             core.save_history(&[TransferRecord {
-                name: "é¦æ¬¡è®°å½.txt".into(),
+                name: "首次记录.txt".into(),
                 ..Default::default()
             }])?;
         }
@@ -498,7 +498,7 @@ pub(super) async fn desktop_smoke(mode: &str) -> Test {
                 }
             }
             core.save_history(&[TransferRecord {
-                name: "æ¡Œé¢æµè¯.txt".into(),
+                name: "桌面测试.txt".into(),
                 ..Default::default()
             }])?;
         }

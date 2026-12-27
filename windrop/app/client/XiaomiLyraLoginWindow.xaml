@@ -72,7 +72,7 @@
                 <Image x:Name="QrImage" Stretch="Uniform"
                        RenderOptions.BitmapScalingMode="NearestNeighbor"
                        AutomationProperties.Name="Xiaomi account login QR code"/>
-                <TextBlock x:Name="QrPlaceholder" Text="Requesting a QR code from Xiaomiâ€¦"
+                <TextBlock x:Name="QrPlaceholder" Text="Requesting a QR code from Xiaomi…"
                            Foreground="#666666" HorizontalAlignment="Center"
                            VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="210"
                            TextAlignment="Center"/>
@@ -83,7 +83,7 @@
                          FontWeight="SemiBold" TextWrapping="Wrap" LineHeight="21"/>
               <TextBlock Text="Scan only for the first sign-in or when changing accounts. Successful sign-in enables Xiaomi Share automatically; keep the phone and PC on the same LAN. Credentials stay in the current Windows user profile." Style="{StaticResource Sub12}"
                          TextWrapping="Wrap" LineHeight="18" Margin="0,8,0,0"/>
-              <TextBlock Text="In Same-account mode HyperOS normally labels this PC as â€œMy laptopâ€ in the phone's Share sheet; Everyone mode shows the custom computer name." Style="{StaticResource Sub12}"
+              <TextBlock Text="In Same-account mode HyperOS normally labels this PC as “My laptop” in the phone's Share sheet; Everyone mode shows the custom computer name." Style="{StaticResource Sub12}"
                          TextWrapping="Wrap" LineHeight="18" Margin="0,8,0,0"
                          Foreground="{DynamicResource Warn}"/>
               <TextBlock x:Name="StatusText" Style="{StaticResource Sub12}"

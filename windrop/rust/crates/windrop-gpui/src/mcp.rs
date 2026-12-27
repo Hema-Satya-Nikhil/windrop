@@ -70,7 +70,7 @@ fn profile_dialog(s: &mut Ui, w: &mut Window, cx: &mut Context<Ui>, export: bool
                 }
                 s.prefs.message.clear();
                 let ask = format!(
-                    "{} Â· {}\n{}\n{}",
+                    "{} · {}\n{}\n{}",
                     L::t("mcp.import"),
                     L::t("mcp.profiles"),
                     profile["card"].as_str().unwrap_or_default(),

@@ -68,9 +68,9 @@ pub(super) async fn exercise(d: &Desktop, id: &str, probe: &Probe) {
     let protocol = format!("plugin:{id}");
     let frame = |name: &str, args: Value| json!({"event":"plugin.call","protocol":protocol,"data":{"name":name,"id":name,"args":args}});
     let action = |src: &str, key: &str| json!({"pluginId":protocol,"actionId":key,"source":src,"peerId":format!("{protocol}:peer1")});
-    let actions = json!([{"id":"run","label":"æ§è¡Œ","primary":true},{"id":"off","label":"ç¦ç¨","enabled":false}]);
+    let actions = json!([{"id":"run","label":"执行","primary":true},{"id":"off","label":"禁用","enabled":false}]);
     d.dispatch_plugin_call(
-        &frame("set_bar", json!({"text":"å·¥ä½œä¸­","actions":actions})),
+        &frame("set_bar", json!({"text":"工作中","actions":actions})),
         |_| unreachable!(),
     )
     .await;
@@ -98,9 +98,9 @@ pub(super) async fn exercise(d: &Desktop, id: &str, probe: &Probe) {
             assert_eq!(cmd["peer"], format!("{protocol}:peer1"));
         }
     }
-    let args = json!({"title":"æ é¢˜","text":"è¯·ç¡®è®¤","buttons":["åæ¶ˆ","ç¡®å®š"],"input":{"label":"åç§°","value":"æµè¯","maxLength":4}});
+    let args = json!({"title":"标题","text":"请确认","buttons":["取消","确定"],"input":{"label":"名称","value":"测试","maxLength":4}});
     d.dispatch_plugin_call(&frame("show_dialog", args.clone()), |v| {
-        assert_eq!(v["title"], "æ é¢˜");
+        assert_eq!(v["title"], "标题");
         Ok(())
     })
     .await;

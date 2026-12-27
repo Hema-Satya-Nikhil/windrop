@@ -96,7 +96,7 @@ try
 
     using (var client = new RustCoreBridge.DaemonSession(() => Launch(false), TimeSpan.FromSeconds(5)))
     {
-        var settings = new JsonObject { ["DeviceName"] = "æµè¯" };
+        var settings = new JsonObject { ["DeviceName"] = "测试" };
         var saved = await client.CallAsync("settings.set", settings);
         Check((bool?)saved?["result"]?["saved"] == true, "save");
         async Task ExpectEvent(string name)
@@ -108,26 +108,26 @@ try
         Check((bool?)status?["result"]?["settingsLoaded"] == true, "runtime settings");
         Check((await client.CallAsync("plugins.reload"))?["result"]?["plugins"] != null, "reload");
         await ExpectEvent("plugins.changed");
-        Check((string?)(await client.CallAsync("settings.get"))?["result"]?["DeviceName"] == "æµè¯", "round trip");
+        Check((string?)(await client.CallAsync("settings.get"))?["result"]?["DeviceName"] == "测试", "round trip");
         // Verify desktop.load / desktop.save (unknown field preservation, optional key reset, Chinese path).
         var settingsFile = Path.Combine(root.FullName, "Windrop", "settings.json");
         var rawDoc = JsonNode.Parse(File.ReadAllText(settingsFile))!.AsObject();
         rawDoc["FutureKey"] = "keep-me";
-        rawDoc["CustomSaveFolder"] = Path.Combine(root.FullName, "æ§ä¸­æç®å½");
+        rawDoc["CustomSaveFolder"] = Path.Combine(root.FullName, "旧中文目录");
         rawDoc["PluginSettings"] = new JsonObject { ["demo"] = new JsonObject { ["k"] = "v" } };
         File.WriteAllText(settingsFile, rawDoc.ToJsonString());
         var deskLoaded = await client.CallAsync("desktop.load");
         Check((string?)deskLoaded?["result"]?["FutureKey"] == "keep-me", "desktop.load unknown field");
-        var chineseFolder = Path.Combine(root.FullName, "ä¸­ææŽ¥æ¶ç®å½");
+        var chineseFolder = Path.Combine(root.FullName, "中文接收目录");
         var deskSaved = await client.CallAsync("desktop.save", new JsonObject
         {
-            ["settings"] = new JsonObject { ["DeviceName"] = "ä¸­æä¸»æœº", ["Language"] = "zh" },
+            ["settings"] = new JsonObject { ["DeviceName"] = "中文主机", ["Language"] = "zh" },
             ["folder"] = chineseFolder,
         });
         Check((bool?)deskSaved?["result"]?["saved"] == true, "desktop.save");
         await ExpectEvent("settings.changed");
         var deskAfter = await client.CallAsync("desktop.load");
-        Check((string?)deskAfter?["result"]?["DeviceName"] == "ä¸­æä¸»æœº", "desktop.save device name");
+        Check((string?)deskAfter?["result"]?["DeviceName"] == "中文主机", "desktop.save device name");
         Check((string?)deskAfter?["result"]?["FutureKey"] == "keep-me", "desktop.save preserves unknown");
         Check(deskAfter?["result"]?["CustomSaveFolder"] is null && deskAfter?["result"]?["PluginSettings"] is null,
             "desktop.save clears omitted optional keys");
@@ -138,15 +138,15 @@ try
             {
                 new JsonObject
                 {
-                    ["Id"] = "h1", ["Direction"] = "received", ["Peer"] = "ææœº",
-                    ["Name"] = "æŠ¥åŠ.pdf", ["Paths"] = new JsonArray { Path.Combine(chineseFolder, "æŠ¥åŠ.pdf") },
+                    ["Id"] = "h1", ["Direction"] = "received", ["Peer"] = "手机",
+                    ["Name"] = "报告.pdf", ["Paths"] = new JsonArray { Path.Combine(chineseFolder, "报告.pdf") },
                     ["Status"] = "done",
                 }
             }
         });
         Check((bool?)histSaved?["result"]?["saved"] == true, "history.save");
         var histList = await client.CallAsync("history.list");
-        Check((string?)histList?["result"]?[0]?["Name"] == "æŠ¥åŠ.pdf", "history.list round trip");
+        Check((string?)histList?["result"]?[0]?["Name"] == "报告.pdf", "history.list round trip");
         // Verify corrupt settings.json is never overwritten.
         File.WriteAllText(settingsFile, "{corrupt");
         Check((bool?)(await client.CallAsync("desktop.load"))?["ok"] == false, "corrupt desktop.load rejected");

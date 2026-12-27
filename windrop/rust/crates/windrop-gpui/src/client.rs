@@ -119,7 +119,7 @@ impl Ui {
                     peer: r.peer.clone(),
                     name: r.name.clone(),
                     detail: format!(
-                        "{} Â· {}{}",
+                        "{} · {}{}",
                         if r.is_sent() {
                             L::f("hist.to", &[&r.peer])
                         } else {
@@ -127,7 +127,7 @@ impl Ui {
                         },
                         Windrop_core::history::TransferRecord::format_bytes(r.bytes),
                         if r.failed() {
-                            format!(" Â· {}", L::t("main.incomplete"))
+                            format!(" · {}", L::t("main.incomplete"))
                         } else {
                             String::new()
                         }

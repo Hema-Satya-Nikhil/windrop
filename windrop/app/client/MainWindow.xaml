@@ -54,9 +54,9 @@
         <!-- macOS-style traffic light on the left (shown when theme chrome.titleBar == "macos") -->
         <StackPanel x:Name="MacLights" DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center"
                     Margin="0,0,8,0" Visibility="Collapsed">
-          <Button Style="{DynamicResource MacTrafficDot}" Background="#FF5F57" Tag="âœ•" Click="Close_Click"
+          <Button Style="{DynamicResource MacTrafficDot}" Background="#FF5F57" Tag="✕" Click="Close_Click"
                   AutomationProperties.Name="Close"/>
-          <Button Style="{DynamicResource MacTrafficDot}" Background="#FEBC2E" Tag="âˆ’" Click="Close_Click"
+          <Button Style="{DynamicResource MacTrafficDot}" Background="#FEBC2E" Tag="−" Click="Close_Click"
                   Opacity="0.85" AutomationProperties.Name="Minimize"/>
           <Button Style="{DynamicResource MacTrafficDot}" Background="#28C840" Tag="+" IsEnabled="False"
                   Opacity="0.45" Margin="0"/>
@@ -284,8 +284,8 @@
                   </StackPanel>
                   <TextBlock x:Name="glyph" DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="{Binding Glyph}" Foreground="{DynamicResource Accent}" Margin="0,0,10,0" VerticalAlignment="Center"/>
                   <TextBlock FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center">
-                    <Run Text="{Binding PeerLabel, Mode=OneWay}" FontWeight="SemiBold"/><Run Text=" Â· " Foreground="{DynamicResource Text3}"/><Run
-                         Text="{Binding Name, Mode=OneWay}" Foreground="{DynamicResource Text2}"/><Run Text=" Â· " Foreground="{DynamicResource Text3}"/><Run
+                    <Run Text="{Binding PeerLabel, Mode=OneWay}" FontWeight="SemiBold"/><Run Text=" · " Foreground="{DynamicResource Text3}"/><Run
+                         Text="{Binding Name, Mode=OneWay}" Foreground="{DynamicResource Text2}"/><Run Text=" · " Foreground="{DynamicResource Text3}"/><Run
                          x:Name="tail" Text="{Binding WhenText, Mode=OneWay}" Foreground="{DynamicResource Text3}"/>
                   </TextBlock>
                 </DockPanel>

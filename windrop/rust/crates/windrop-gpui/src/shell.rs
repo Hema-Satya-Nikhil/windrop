@@ -503,9 +503,9 @@ mod transfer_tests {
         };
         assert_eq!(check(&s).0, Idle);
         s.devices.push(
-            json!({"id":"tx","busy":true,"state":"sending","status":"åé€ä¸­ 19%","progress":0.19}),
+            json!({"id":"tx","busy":true,"state":"sending","status":"发送中 19%","progress":0.19}),
         );
-        assert_eq!(check(&s), (Sending, "åé€ä¸­ 19%".into(), 1));
+        assert_eq!(check(&s), (Sending, "发送中 19%".into(), 1));
         s.devices
             .push(json!({"id":"ask","forAsk":true,"ask":{"id":"r1","receiving":false}}));
         let waiting = check(&s);

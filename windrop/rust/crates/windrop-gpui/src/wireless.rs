@@ -312,7 +312,7 @@ impl Ui {
             if sec.is_empty() {
                 L::t("wifi.connected")
             } else {
-                format!("{} Â· {}", L::t("wifi.connected"), security(sec))
+                format!("{} · {}", L::t("wifi.connected"), security(sec))
             }
         } else if wifi["radio"] == "on" {
             L::t("wifi.pick")
@@ -505,7 +505,7 @@ fn localize_wifi_error(raw: &str) -> String {
                 top - 18.,
                 200.,
                 if scan {
-                    format!("{} Â· {}", L::t("wifi.nearby"), L::t("wifi.scanning"))
+                    format!("{} · {}", L::t("wifi.nearby"), L::t("wifi.scanning"))
                 } else {
                     L::t("wifi.nearby")
                 },
@@ -635,7 +635,7 @@ fn localize_wifi_error(raw: &str) -> String {
                 37.,
                 37.,
                 255.,
-                format!("{} Â· {dbm} dBm", security(sec)),
+                format!("{} · {dbm} dBm", security(sec)),
                 11.,
                 SUB,
             ));
@@ -776,15 +776,15 @@ mod tests {
     fn title_follows_connection() {
         let mut v = example();
         assert_eq!(title(&v), "Office-5G");
-        v["ssid"] = json!("æ°ç½ç»œ");
-        assert_eq!(title(&v), "æ°ç½ç»œ");
+        v["ssid"] = json!("新网络");
+        assert_eq!(title(&v), "新网络");
         v["wifi"] = json!("joining");
         assert_eq!(title(&v), "Wi-Fi");
         v["wifi"] = json!("connected");
         v["effectiveMode"] = json!("ondemand");
         assert_eq!(title(&v), "Wi-Fi");
         v["stationRetained"] = json!(true);
-        assert_eq!(title(&v), "æ°ç½ç»œ");
+        assert_eq!(title(&v), "新网络");
         v["radio"] = json!("off");
         v["stationRetained"] = json!(false);
         assert_eq!(title(&v), "Wi-Fi");

@@ -35,7 +35,7 @@ pub(super) fn shell_display_path(path: &std::path::Path) -> std::path::PathBuf {
             || part.contains(':')
             || matches!(stem.as_str(), "CON" | "AUX" | "PRN" | "NUL" | "CONIN$" | "CONOUT$")
             || stem.strip_prefix("COM").or_else(|| stem.strip_prefix("LPT"))
-                .is_some_and(|n| matches!(n.as_bytes(), [b'0'..=b'9']) || matches!(n, "Â¹" | "Â²" | "Â³"))
+                .is_some_and(|n| matches!(n.as_bytes(), [b'0'..=b'9']) || matches!(n, "¹" | "²" | "³"))
     }) {
         return path.into();
     }
@@ -49,13 +49,13 @@ fn history_shell_paths_preserve_special_names_and_convert_drive_and_unc() {
     for (source, expected) in [
         (r"\\?\D:\Users\demo\Downloads\Windrop\a.jpg", r"D:\Users\demo\Downloads\Windrop\a.jpg"),
         (r"\\?\UNC\server\share\dir\a.jpg", r"\\server\share\dir\a.jpg"),
-        (r"\\?\C:\ç¸åŒ\å®žåµ ç§ç.MOV", r"C:\ç¸åŒ\å®žåµ ç§ç.MOV"),
+        (r"\\?\C:\相册\实况 照片.MOV", r"C:\相册\实况 照片.MOV"),
         (r"\\?\D:\", r"D:\"),
     ] {
         assert_eq!(shell_display_path(Path::new(source)).as_os_str(), expected);
     }
     // A non-BMP character contributes two UTF-16 units. Drive root is 3.
-    let below = format!(r"C:\{}\{}", "x".repeat(125), "ðŸ·".repeat(65));
+    let below = format!(r"C:\{}\{}", "x".repeat(125), "📷".repeat(65));
     assert_eq!(below.encode_utf16().count(), 259);
     let extended = format!(r"\\?\{below}");
     assert_eq!(shell_display_path(Path::new(&extended)), Path::new(&below));
@@ -207,16 +207,16 @@ fn history_actions(sent: bool, failed: bool, has_payload: bool) -> (bool, bool) 
 /// Native display name for a locale code (same labels as the WPF LanguageBox).
 fn language_name(code: &str) -> &str {
     match code {
-        "zh" => "ç®€ä½ä¸­æ",
+        "zh" => "简体中文",
         "en" => "English",
-        "zh-Hant" => "ç¹é«ä¸­æ",
-        "fr" => "FranÃ§ais",
-        "es" => "EspaÃ±ol",
-        "ko" => "íœêµ­ì´",
-        "ja" => "æ¥æœ¬èªž",
-        "ru" => "Ð ÑƒÑÑÐºÐ¸Ð¹",
-        "uk" => "Ð£ÐºÑ€Ð°ÑÐ½ÑÑŒÐºÐ°",
-        "th" => "à¹à¸à¸¢",
+        "zh-Hant" => "繁體中文",
+        "fr" => "Français",
+        "es" => "Español",
+        "ko" => "한국어",
+        "ja" => "日本語",
+        "ru" => "Русский",
+        "uk" => "Українська",
+        "th" => "ไทย",
         other => other,
     }
 }
@@ -401,13 +401,13 @@ impl Ui {
                     .items_center()
                     .overflow_hidden()
                     .child(label(r.peer.clone(), 12., INK).font_weight(FontWeight::MEDIUM).max_w(px(108.)).truncate().flex_none())
-                    .child(label(format!(" Â· {}", r.name), 12., SUB).min_w_0().truncate())
+                    .child(label(format!(" · {}", r.name), 12., SUB).min_w_0().truncate())
                     .when(r.failed, |s| {
-                        s.child(label(" Â· ", 12., SUB))
+                        s.child(label(" · ", 12., SUB))
                             .child(label(L::t("main.incomplete"), 12., RED))
                     })
                     .when(self.demo && !r.failed, |s| {
-                        s.child(label(" Â· 14:37", 12., SUB))
+                        s.child(label(" · 14:37", 12., SUB))
                     }),
             )
         }
@@ -745,8 +745,8 @@ impl Ui {
         root.child(d)
     }
 
-    /// è¯­è¨€ä¸æé¢æ¿ï¼šæŒåœ¨è®¾ç½®çªå£æ ¹èŠç¹ä¸Šï¼Œé¿åè¢«æ»šåŠ¨è§å£è£åªï¼Œ
-    /// åŒæ¶ä¿è¯å®ƒç»åœ¨é¡µèšåŒå¶å®ƒå¡çä¹ä¸Šã€
+    /// 语言下拉面板：挂在设置窗口根节点上，避免被滚动视口裁剪，
+    /// 同时保证它画在页脚和其它卡片之上。
     fn language_overlay(&self, d: Div, which: u8, anchor:f32, height:f32, cx: &mut Context<Self>) -> Div {
         let font_menu = which == 2;
         let choices = if font_menu { fonts::choices() } else { locale_choices() };

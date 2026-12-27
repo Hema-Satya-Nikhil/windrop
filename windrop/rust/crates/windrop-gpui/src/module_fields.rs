@@ -51,7 +51,7 @@ pub struct Fields {
     /// the store writes at install (`{reviewed, source}`), as the reference does.
     trust: BTreeMap<String, (bool, String)>,
 }
-/// `PluginInstaller.SourceFile` beside the manifest: `{"source":â€¦,"reviewed":â€¦}`.
+/// `PluginInstaller.SourceFile` beside the manifest: `{"source":…,"reviewed":…}`.
 /// A module installed by hand has none, which the reference reads as unverified
 /// (`SettingsWindow.Store.cs` `InstalledSource`).
 fn installed_source(directory: &std::path::Path) -> (bool, String) {
@@ -250,7 +250,7 @@ impl Ui {
         let fields = &self.prefs.shop.fields;
         let base = 300000 + i * 2048;
         // The reference tags every module with where it came from (`SourceBadges`):
-        // ç¬¬ä¸æ¹, then å·²å®¡æ ¸ / æ¥æºï¼šâ€¦ Â· æœªå®¡æ ¸ / æœªå®¡æ ¸, read from the marker the
+        // 第三方, then 已审核 / 来源：… · 未审核 / 未审核, read from the marker the
         // store writes at install.
         let (reviewed, source) = if protocol {
             fields.trust.get(&id).cloned().unwrap_or_default()

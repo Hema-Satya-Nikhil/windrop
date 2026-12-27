@@ -115,7 +115,7 @@ fn payload(
         L::f("send.summary", &[&item.name, &count, &(count - 1)])
     } else if item.bytes > 0 {
         format!(
-            "{} Â· {}",
+            "{} · {}",
             item.name,
             TransferRecord::format_bytes(item.bytes)
         )
@@ -202,7 +202,7 @@ mod tests {
     fn mixed_text_wins_over_url_hint_only_for_trusted_files() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("share.TXT");
-        let text = "  æ é¢˜ https://example.org/\r\nç¬¬äºŒè¡Œ  ";
+        let text = "  标题 https://example.org/\r\n第二行  ";
         std::fs::write(&path, text).unwrap();
         let paths = vec![path.to_string_lossy().into_owned()];
         let msg = json!({"urls":["https://example.org/"]});
@@ -236,7 +236,7 @@ mod tests {
             url,
             ..Default::default()
         };
-        let cover = dir.path().join("é¢è§ˆ #.jpg");
+        let cover = dir.path().join("预览 #.jpg");
         std::fs::write(&cover, b"fixture").unwrap();
         let preview = LinkPreview {
             title: Some("A & B".into()),

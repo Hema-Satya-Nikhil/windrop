@@ -48,10 +48,10 @@ internal static class XiaomiShareSelfTest
 
         var networkKey = Guid.NewGuid().ToString("N");
         var qr = XiaomiShareEngine.BuildPairingPayload(
-            "æµè¯çµè", "192.0.2.20", 38181, "02:11:22:33:44:55", "Home-WiFi", networkKey);
+            "测试电脑", "192.0.2.20", 38181, "02:11:22:33:44:55", "Home-WiFi", networkKey);
         using var outerDoc = JsonDocument.Parse(Convert.FromBase64String(qr));
         var outer = outerDoc.RootElement;
-        if (outer.GetProperty("nm").GetString() != "æµè¯çµè" ||
+        if (outer.GetProperty("nm").GetString() != "测试电脑" ||
             outer.TryGetProperty("pt", out _))
             throw new InvalidOperationException("Xiaomi QR outer payload is wrong");
         using var apDoc = JsonDocument.Parse(Convert.FromBase64String(outer.GetProperty("ap").GetString()!));

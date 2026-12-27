@@ -103,7 +103,7 @@ class LinkExtractionTests(unittest.TestCase):
     def test_bilibili_share_text_extracts_url(self):
         ask = {
             'TransferType': {'links': True},
-            'Items': ['ã€å®žæµ Windows åŽŸçŸéšç©ºæŠé€ã€ https://b23.tv/abc1234ï¼'],
+            'Items': ['【实测 Windows 原生隔空投送】 https://b23.tv/abc1234）'],
         }
         self.assertEqual(transfer.extract_web_links(ask), ['https://b23.tv/abc1234'])
 
@@ -129,7 +129,7 @@ class LinkExtractionTests(unittest.TestCase):
         ask = {
             'TransferType': {'files': True},
             'Files': [{'FileName': 'cover.jpeg'}],
-            'Items': ['ã€è§é¢æ é¢˜ã€ https://b23.tv/mixed123'],
+            'Items': ['【视频标题】 https://b23.tv/mixed123'],
         }
         self.assertEqual(transfer.extract_web_links(ask), ['https://b23.tv/mixed123'])
 

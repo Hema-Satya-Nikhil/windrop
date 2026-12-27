@@ -540,7 +540,7 @@ mod platform {
     const DIIDFLAG_NOFINISHINSTALLUI: u32 = 0x2;
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
-    /// `{4d36e972-e325-11ce-bfc1-08002be10318}` â€ Windows Net device setup class GUID.
+    /// `{4d36e972-e325-11ce-bfc1-08002be10318}` — Windows Net device setup class GUID.
     const NET_CLASS_GUID: GUID = GUID {
         data1: 0x4d36_e972,
         data2: 0xe325,

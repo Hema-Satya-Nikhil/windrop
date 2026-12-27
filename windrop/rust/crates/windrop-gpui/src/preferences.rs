@@ -332,7 +332,7 @@ impl Ui {
                     let desc=L::t(if module=="xiaomi" && xiaomi_everyone { "mx.mode.everyoneHint" } else { desc_key });
                     let badge=L::t("aid.experimental");
                     if module=="xiaomi" {
-                        let (next,height)=self.xiaomi_card(list,top,format!("{title}  Â·  {badge}"),desc,cx);
+                        let (next,height)=self.xiaomi_card(list,top,format!("{title}  ·  {badge}"),desc,cx);
                         list=next; top+=height+forms::GAP;
                         continue
                     }
@@ -458,7 +458,7 @@ impl Ui {
                 checks.child(self.switch(9, cy - 10., cx));
                 list = checks.place(list, &mut top);
                 list = self.about_support(list, &mut top, cx);
-                // æ´æ°ä¸è½½æºï¼ˆåŒ WPF UpdateSourceBoxï¼ï¼šauto / github / mirrorsã€
+                // 更新下载源（同 WPF UpdateSourceBox）：auto / github / mirrors。
                 // Snapshot has no update_source field, so the draft reads the
                 // saved value from settings.json (same as RelayDraft::load).
                 let draft = with_update_source(self, |d| d.clone());
@@ -523,10 +523,10 @@ impl Ui {
         list
     }
 
-    /// è®¾ç½® â€º äºä¼ ä¸Žä¸­ç»§ â€º ä¸­ç»§ï¼šæŒè§åˆ™è½¬åã€
+    /// 设置 › 互传与中继 › 中继：按规则转发。
     ///
-    /// å¡çèªå·±ç»´æŠ¤èç¨¿çŠ¶æ€ï¼ˆè§åˆ™è¡¨ã€æ¥æº/åŽ»åé€æ©ã€æ«æã€ä¿ç™æœ¬åœ°ï¼ï¼Œ
-    /// ä¿å­˜æ¶ç± `save()` å™åž `RelayRules` / `MtaRelayKeepLocal` / `RelayOn`ã€
+    /// 卡片自己维护草稿状态（规则表、来源/去向选择、扫描、保留本地），
+    /// 保存时由 `save()` 写回 `RelayRules` / `MtaRelayKeepLocal` / `RelayOn`。
     pub(super) fn relay_card(
         &self,
         mut list: Div,
@@ -547,7 +547,7 @@ impl Ui {
             .map(|r| Relay::blocker(r, &settings))
             .collect::<Vec<_>>();
 
-        // æµç¨å¾ï¼šå·¦åˆæ¥æºã€ä¸­é´æœ¬æœºã€å³åˆåŽ»åï¼æ¥æº/åŽ»åä¸æˆªæ­ï¼ˆåŒ WPF RelayFlowï¼ã€
+        // 流程图：左列来源、中间本机、右列去向；来源/去向不截断（同 WPF RelayFlow）。
         let mut srcs: Vec<RelayEnd> = Vec::new();
         let mut tgts: Vec<RelayEnd> = Vec::new();
         for r in &draft.rules {
@@ -562,7 +562,7 @@ impl Ui {
         let lane = 46.;
         let rows_h = lane * rows as f32 - 10.;
         let no_rules = draft.rules.is_empty();
-        // æ²¡æœè§åˆ™æ¶åªç»ä¸¤è¡Œæå­ï¼ˆåŒ WPF çš 48 é«˜ç©ºç»å¸ƒï¼ã€
+        // 没有规则时只画两行文字（同 WPF 的 48 高空画布）。
         let flow_h = if no_rules { 48. } else { 22. + rows_h + 28. };
 
         let mut rules_h = 0.;
@@ -603,7 +603,7 @@ impl Ui {
         list=list.child(forms::note(32.,y+36.,432.,detail,hint));
         if !on {return (list,h)}
 
-        // åˆæ é¢˜ä¸Žæµç¨å¾
+        // 列标题与流程图
         if no_rules {
             list = list.child(center(276., fy + 16., 470., L::t("relay.noRulesFlow"), 12.5, SUB));
             list = list.child(txt(X, fy + 38., 470., L::t("relay.others"), 10.5, SUB));
@@ -614,8 +614,8 @@ impl Ui {
             let t0 = fy + 22.;
             let mid = t0 + rows_h / 2.;
             let lane_y = |i: usize| t0 + i as f32 * lane + 18.;
-            // æ¯æ¡è§åˆ™ä¸€æ ¹æ²çº¿ï¼šæ¥æºæ¡å³ç¼˜ â æœ¬æœºå·¦ç¼˜ï¼Œæœ¬æœºå³ç¼˜ â åŽ»åæ¡å·¦ç¼˜ã€
-            // å¯ç¨ç»ç®æ è² 2px å®žçº¿ï¼Œè¢«æŒ¡ä½çšç»ç°è² 1.5px è™šçº¿ï¼ˆåŒ WPF Arrowï¼ã€
+            // 每条规则一根曲线：来源框右缘 → 本机左缘，本机右缘 → 去向框左缘。
+            // 可用画目标色 2px 实线，被挡住的画灰色 1.5px 虚线（同 WPF Arrow）。
             let arrows = draft
                 .rules
                 .iter()
@@ -732,7 +732,7 @@ impl Ui {
             ));
         }
 
-        // è§åˆ™è¡¨
+        // 规则表
         let mut ry = rules_y;
         if draft.rules.is_empty() {
             list = list.child(txt(X, ry + 13., W, L::t("relay.noRules"), 11.5, SUB));
@@ -747,7 +747,7 @@ impl Ui {
                 X + 13.,
                 ry + line,
                 306.,
-                format!("{} â {}", r.from.name, r.to.name),
+                format!("{} → {}", r.from.name, r.to.name),
                 12.5,
                 INK,
             ));
@@ -758,7 +758,7 @@ impl Ui {
                     .justify_end()
                     .child(label(
                         format!(
-                            "{} Â· {}",
+                            "{} · {}",
                             RelayEnd::protocol_label(&r.from.protocol),
                             RelayEnd::protocol_label(&r.to.protocol)
                         ),
@@ -771,13 +771,13 @@ impl Ui {
                     X + 13.,
                     ry + 34.,
                     430.,
-                    format!("âš  {why}"),
+                    format!("⚠ {why}"),
                     10.5,
                     WARN,
                 ));
             }
             list = list.child(click(
-                center(X + W - 16., ry + rh / 2., 22., "âœ", 12., SUB),
+                center(X + W - 16., ry + rh / 2., 22., "✕", 12., SUB),
                 ID + 400 + i,
                 cx,
                 move |s, _, _| {
@@ -792,7 +792,7 @@ impl Ui {
             ry += rh + 6.;
         }
 
-        // æ¥æº / åŽ»å
+        // 来源 / 去向
         let (ft, fc) = match &draft.from {
             Some(e) => (e.label(), INK),
             None => (L::t("relay.from"), SUB),
@@ -809,7 +809,7 @@ impl Ui {
         list = list.child(click(at(X, py, 205., 30.), ID + 100, cx, move |s, _, _| {
             with_relay(s, |d| d.open = if d.open == Some(0) { None } else { Some(0) });
         }));
-        list = list.child(center(251., py + 15., 24., "â", 12., SUB));
+        list = list.child(center(251., py + 15., 24., "→", 12., SUB));
         list = list.child(panel(266., py, 205., 30., 6., if open_to { TINT } else { PANEL }));
         list = list.child(txt(276., py + 15., 168., tt, 12., tc));
         list = list.child(icon(455., py + 15., "\u{e70d}", 9., SUB));
@@ -817,7 +817,7 @@ impl Ui {
             with_relay(s, |d| d.open = if d.open == Some(1) { None } else { Some(1) });
         }));
 
-        // æ·»åŠ  / åŒå / æ«æ
+        // 添加 / 双向 / 扫描
         list = list.child(click(
             chip(X, by, 96., 30., L::t("relay.add"), true),
             ID + 102,
@@ -843,8 +843,8 @@ impl Ui {
                 d.scanning = true;
                 d.status.clear();
             });
-            // æ«æåªå¼€ 8 ç§åçŽ°ã€æ²¡æœä¸»çªå£æ¶ä¸è¦æŠŠä¾§é¢æ¿æåºæ¥ï¼Œç»æŸåŽæŠŠåçŽ°å³åžåŽ»ï¼
-            // æœä¸»çªå£æ¶ shell ç¨ `visible || looking` ç®¡ç€ Lookï¼Œè¿™éŒä¸åŠ¨å®ƒã€
+            // 扫描只开 8 秒发现。没有主窗口时不要把侧面板拉出来，结束后把发现关回去；
+            // 有主窗口时 shell 用 `visible || looking` 管着 Look，这里不动它。
             let visible = main_panels_open(cx);
             if let Some(l) = s.live.clone() {
                 l.send(live::Action::Look(true, visible));
@@ -888,7 +888,7 @@ impl Ui {
         };
         list = list.child(para(X, sy, W, 34., st, 11., sc));
 
-        // ä¿ç™æœ¬åœ°
+        // 保留本地
         list = list.child(at(X, sep, W, 1.).bg(rgb(EDGE)));
         let keep = draft.keep;
         list = list.child(click(
@@ -901,7 +901,7 @@ impl Ui {
         ));
         list=list.child(txt(56.,ky+10.,408.,L::t("mta.keepLocal"),13.,INK))
             .child(forms::note(56.,ky+24.,408.,keep_h,keep_hint));
-        // è®¾å¤ä¸æï¼šåˆåºå¨éƒ¨ç«¯ç¹ï¼Œæ¾ä¸ä¸æ¶é™åˆ¶åœ¨å¡çåæ»šåŠ¨ï¼ˆåŒ WPF ComboBoxï¼ã€
+        // 设备下拉：列出全部端点，放不下时限制在卡片内滚动（同 WPF ComboBox）。
         if let Some(which) = draft.open {
             let pick_x = if which == 0 { X } else { 266. };
             let n = ends.len();
@@ -965,7 +965,7 @@ impl Ui {
         (list, h)
     }
 
-    /// ä¸­ç»§å¯é€çšè®¾å¤ç«¯ç¹ï¼šå·²æœè§åˆ™éŒçšç«¯ç¹ + å½ååçŽ°çšè®¾å¤ã€
+    /// 中继可选的设备端点：已有规则里的端点 + 当前发现的设备。
     fn relay_ends(&self, rules: &[RelayRule]) -> Vec<RelayEnd> {
         let mut out: Vec<RelayEnd> = Vec::new();
         let mut push = |e: RelayEnd| {
@@ -1001,7 +1001,7 @@ impl Ui {
         out
     }
 
-    /// ç¨çŒé¢ä¸Šå°šæœªä¿å­˜çšå¼€å³å€¼æ¼ä¸€ä»½è®¾ç½®ï¼Œä¾ `Relay::blocker` åˆ¤æ­è§åˆ™å¯ç¨æ€§ã€
+    /// 用界面上尚未保存的开关值拼一份设置，供 `Relay::blocker` 判断规则可用性。
     fn relay_settings(&self) -> Settings {
         let o = |i: usize| self.options.get(i).copied().unwrap_or(false);
         Settings {
@@ -1016,8 +1016,8 @@ impl Ui {
     }
 }
 
-/// ä¸­ç»§ç¼è¾å™¨èç¨¿ã€`Ui` ä¸èƒ½åŠ å­æ®µï¼ŒçŠ¶æ€å°±è·Ÿç€è¿™éŒèµ°ï¼
-/// æ¯ä¸ªè®¾ç½®çªå£ä¸€ä¸ª `owner`ï¼Œæ¢çªå£æ¶ä»Žç£ç˜éæ°è¯»ã€
+/// 中继编辑器草稿。`Ui` 不能加字段，状态就跟着这里走；
+/// 每个设置窗口一个 `owner`，换窗口时从磁盘重新读。
 #[derive(Clone, Default)]
 struct RelayDraft {
     owner: u64,
@@ -1068,7 +1068,7 @@ impl RelayDraft {
     }
 }
 
-/// æ´æ°ä¸è½½æºèç¨¿ï¼ˆåŒ `RelayDraft`ï¼ŒæŒè®¾ç½®çªå£ owner å­˜ï¼Œé¿åæ¹åŠ¨ main.rs çš `Ui`ï¼ã€
+/// 更新下载源草稿（同 `RelayDraft`，按设置窗口 owner 存，避免改动 main.rs 的 `Ui`）。
 #[derive(Clone, Default)]
 pub(super) struct UpdateSourceDraft {
     pub(super) owner: u64,
@@ -1079,8 +1079,8 @@ pub(super) struct UpdateSourceDraft {
 
 static UPDATE_SOURCE: std::sync::Mutex<Option<UpdateSourceDraft>> = std::sync::Mutex::new(None);
 
-/// ä¸Ž WPF `UpdateSourceBox` / `Updater.Mirrors` ç¸åŒçšæœé™é€é¡¹éåˆï¼š
-/// `auto`ã€`github`ï¼ŒååŠ ä¸Šæ¯ä¸ªéœåƒæº URLã€
+/// 与 WPF `UpdateSourceBox` / `Updater.Mirrors` 相同的有限选项集合：
+/// `auto`、`github`，再加上每个镜像源 URL。
 fn update_source_choices() -> Vec<(String, String)> {
     let mut out = vec![
         ("auto".to_string(), L::t("set.updateSource.auto")),
@@ -1093,7 +1093,7 @@ fn update_source_choices() -> Vec<(String, String)> {
     out
 }
 
-/// è¯»åå½åè®¾ç½®çªå£çšèç¨¿ï¼æ°çªå£é¦æ¬¡è®¿é®æ¶ä»Ž settings.json å `update_source`ã€
+/// 读取当前设置窗口的草稿；新窗口首次访问时从 settings.json 取 `update_source`。
 pub(super) fn with_update_source<T>(ui: &Ui, f: impl FnOnce(&mut UpdateSourceDraft) -> T) -> T {
     let mark = relay_mark(ui);
     let mut slot = UPDATE_SOURCE.lock().unwrap_or_else(|e| e.into_inner());
@@ -1150,7 +1150,7 @@ fn with_relay<T>(ui: &Ui, f: impl FnOnce(&mut RelayDraft) -> T) -> T {
     f(draft)
 }
 
-/// æ·»åŠ è§åˆ™ï¼ˆ`both` æ¶åŒæ¶åŠ ä¸€æ¡ååè§åˆ™ï¼ï¼Œç»æžœå™è¿çŠ¶æ€è¡Œã€
+/// 添加规则（`both` 时同时加一条反向规则），结果写进状态行。
 fn relay_push(ui: &mut Ui, both: bool) {
     with_relay(ui, |d| {
         let (Some(from), Some(to)) = (d.from.clone(), d.to.clone()) else {
@@ -1187,14 +1187,14 @@ fn relay_push(ui: &mut Ui, both: bool) {
                 },
             );
             if first == Some(true) || back == Some(true) {
-                // ä¸Ž WPF ä¸€è´ï¼šåŒåéƒ½åŠ åŽåªè¦æœä¸€æ¡é¡¶æŽäºæ§è§åˆ™ï¼Œå°±æç¤ºæ§æ¥æºæ¹èµ°æ°è®¾å¤ã€
+                // 与 WPF 一致：双向都加后只要有一条顶掉了旧规则，就提示旧来源改走新设备。
                 d.status = L::f("relay.replacedSome", &[&from.name, &to.name]);
             }
         }
     });
 }
 
-/// å½åæœæ²¡æœä¸»é¢æ¿ / åé€çªå£ï¼ˆshell çš `visible`ï¼ã€
+/// 当前有没有主面板 / 发送窗口（shell 的 `visible`）。
 fn main_panels_open(cx: &gpui::App) -> bool {
     cx.windows()
         .iter()

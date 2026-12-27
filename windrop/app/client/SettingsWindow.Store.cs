@@ -12,13 +12,13 @@ using System.Windows.Media.Imaging;
 namespace Windrop;
 
 /// <summary>
-/// Settings â Plugins: the modules on this PC. Windrop's own modules are turned
+/// Settings → Plugins: the modules on this PC. Windrop's own modules are turned
 /// on and off here (a new install has only AirDrop; one UAC prompt per change
 /// set, then Windrop restarts; nothing is downloaded), and installed third-party
-/// modules are switched, updated or removed. Settings â Store: modules online
+/// modules are switched, updated or removed. Settings → Store: modules online
 /// (the reviewed official store and sources the user added), installing from a
 /// file and submitting a module. A third-party protocol module's own settings
-/// show in Settings â Sharing & relay beside Quick Share and LocalSend; other modules'
+/// show in Settings → Sharing & relay beside Quick Share and LocalSend; other modules'
 /// settings show under their entry here. docs/MODULE-GUIDE.md.
 /// </summary>
 public partial class SettingsWindow
@@ -153,7 +153,7 @@ public partial class SettingsWindow
                 if (file is null || next is null) { failed.Add($"{entry.Manifest.DisplayName}: {problem}"); continue; }
                 op.AddRange([file, await Task.Run(() => PluginInstaller.Sha256(file)), entry.Source, entry.Reviewed ? "reviewed" : "unreviewed"]);
                 ids.Add(next.Id);
-                var line = $"{next.DisplayName}  {now.Version} â {next.Version}" + (entry.Reviewed ? "" : $" ({L.F("store.fromSource", entry.Source)})");
+                var line = $"{next.DisplayName}  {now.Version} → {next.Version}" + (entry.Reviewed ? "" : $" ({L.F("store.fromSource", entry.Source)})");
                 if (NewPermissions(now, next) is { } added) line += "\n    " + added;
                 lines.Add(line);
             }
@@ -315,7 +315,7 @@ public partial class SettingsWindow
     {
         var on = !A.Settings.PluginsOff.Contains(m.Id);
         var (reviewed, source) = InstalledSource(directory);
-        var meta = string.Join(" Â· ", new[] { "v" + m.Version, m.Publisher, m.Homepage }.Where(s => s.Length > 0));
+        var meta = string.Join(" · ", new[] { "v" + m.Version, m.Publisher, m.Homepage }.Where(s => s.Length > 0));
         if (m.Api >= 2 && m.Permissions.Count > 0) meta += "\n" + L.F("store.detail.permissions", PermissionText(m));
         var enable = new CheckBox { IsChecked = on, VerticalAlignment = VerticalAlignment.Center, IsEnabled = !_storeBusy, ToolTip = L.T("store.enable") };
         enable.SetResourceReference(StyleProperty, "WinToggle");
@@ -652,7 +652,7 @@ public partial class SettingsWindow
     FrameworkElement OnlineCard(StoreEntry entry, PluginBridgeEngine? installed)
     {
         var m = entry.Manifest;
-        var meta = string.Join(" Â· ", new[] { "v" + m.Version, m.Publisher, entry.Size > 0 ? SizeText(entry.Size) : "", entry.Repo }.Where(s => s.Length > 0));
+        var meta = string.Join(" · ", new[] { "v" + m.Version, m.Publisher, entry.Size > 0 ? SizeText(entry.Size) : "", entry.Repo }.Where(s => s.Length > 0));
         if (m.Permissions.Count > 0) meta += "\n" + L.F("store.detail.permissions", PermissionText(m));
         FrameworkElement action;
         if (!m.FitsVersion(RunningVersion))
@@ -669,7 +669,7 @@ public partial class SettingsWindow
     /// <summary>A theme in the online store: its preview, and Install, Use or In use.</summary>
     FrameworkElement OnlineThemeCard(ThemeEntry entry)
     {
-        var meta = string.Join(" Â· ", new[] { entry.Version.Length > 0 ? "v" + entry.Version : "", entry.Author, entry.Size > 0 ? SizeText(entry.Size) : "" }
+        var meta = string.Join(" · ", new[] { entry.Version.Length > 0 ? "v" + entry.Version : "", entry.Author, entry.Size > 0 ? SizeText(entry.Size) : "" }
             .Where(s => s.Length > 0));
         var mine = Theme.Find(entry.Id) is { IsBuiltIn: false };
         FrameworkElement action;
@@ -890,7 +890,7 @@ public partial class SettingsWindow
         if (m.Firewall.Count > 0) details.Add(L.F("store.detail.firewall", string.Join(", ", m.Firewall.Select(f => $"{f.Protocol.ToUpperInvariant()} {f.Ports}"))));
         if (m.Api >= 2) details.Add(L.F("store.detail.permissions", m.Permissions.Count > 0 ? PermissionText(m) : L.T("perm.none")));
         else details.Add(L.T("store.detail.api1"));
-        details.Add("SHA-256 " + sha[..16] + "â€¦");
+        details.Add("SHA-256 " + sha[..16] + "…");
         var trust = reviewed ? L.T("store.reviewedNote") : L.T("store.unverified");
         var now = A.Plugins.Engines.FirstOrDefault(e => e.Manifest.Id == m.Id)?.Manifest;
         if (now is not null && NewPermissions(now, m) is { } added) details.Insert(0, added);

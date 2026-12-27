@@ -166,7 +166,7 @@ def sync(write=False):
     print(len(data["bindings"]),"binding IDs; manifest/INF and generated tables agree")
 
 def handoff(r):
-    print("# Windrop Â· "+r["key"]+" / board or MI: "+(r["board_or_mi"] or "â€")+" / REV: "+(r["revision"] or "â€"))
+    print("# Windrop · "+r["key"]+" / board or MI: "+(r["board_or_mi"] or "—")+" / REV: "+(r["revision"] or "—"))
     print("Assessment:",r["level"],r.get("family",""),r.get("backend",""))
     if "issue" in r:
         print("Related: #"+str(r["issue"]))

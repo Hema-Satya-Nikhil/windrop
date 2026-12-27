@@ -47,7 +47,7 @@ public sealed class Device : Observable
     public bool Unsupported => Protocol == "mta1";
     /// <summary>What to show while nothing is being sent.</summary>
     public string IdleStatus => L.T(Stale ? "dev.staleWaiting" : Unsupported ? "dev.mtaV1" : "dev.ready");
-    /// <summary>A PC seen through LocalSend ("LocalSend Â· Windows"), which used to get the phone icon (#365).</summary>
+    /// <summary>A PC seen through LocalSend ("LocalSend · Windows"), which used to get the phone icon (#365).</summary>
     bool IsPcModel => Model.Contains("Windows", StringComparison.OrdinalIgnoreCase) ||
                       Model.Contains("Linux", StringComparison.OrdinalIgnoreCase) ||
                       Model.Contains("Computer", StringComparison.OrdinalIgnoreCase);

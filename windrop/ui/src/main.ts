@@ -309,9 +309,9 @@ async function measureMotion(): Promise<void> {
     if (phase === 1 || (sent && !check) || (stored && !pulse)) {
       handleStateUpdate({ ...base, model: { ...base.model, savedPulseSeq: base.model.savedPulseSeq + Number(stored) },
         devices: base.devices.map((d, i) => i === 0 && d.ask ? { ...d,
-          ask: stored ? null : { ...d.ask, progress, status: 'æŽ¥æ¶ä¸­ ' + Math.round(progress * 100) + '%' } }
+          ask: stored ? null : { ...d.ask, progress, status: '接收中 ' + Math.round(progress * 100) + '%' } }
           : i === 1 ? { ...d, busy: !sent, state: sent ? 'sent' : 'sending', progress,
-            status: sent ? 'å·²åé€' : 'åé€ä¸­ ' + Math.round(progress * 100) + '%' } : d) });
+            status: sent ? '已发送' : '发送中 ' + Math.round(progress * 100) + '%' } : d) });
     }
     const running = document.getAnimations().filter(a => a.playState === 'running');
     observed = Math.max(observed, running.length);
@@ -345,7 +345,7 @@ async function boot(): Promise<void> {
       if (shot.extra?.motion && time >= 360 && active?.kind === 'main') {
         latestState = { ...latestState,
           model: { ...latestState.model, savedPulseSeq: shot.extra.motion === 'receive' ? 1 : 0 },
-          devices: latestState.devices.map(d => d.busy ? { ...d, busy: false, state: 'sent' as const, progress: 1, status: 'âœ' } : d)
+          devices: latestState.devices.map(d => d.busy ? { ...d, busy: false, state: 'sent' as const, progress: 1, status: '✓' } : d)
         };
         active.view.update(latestState);
       }

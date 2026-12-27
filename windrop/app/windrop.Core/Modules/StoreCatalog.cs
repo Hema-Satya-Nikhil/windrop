@@ -89,7 +89,7 @@ public static class StoreCatalog
 
     /// <summary>
     /// Reads an index.json: {"format": 1, "plugins": [{"manifest": {plugin.json},
-    /// "download": "https://â€¦", "sha256": "â€¦", "size": n, "repo": "owner/name"}]}.
+    /// "download": "https://…", "sha256": "…", "size": n, "repo": "owner/name"}]}.
     /// Entries that do not check out are skipped, and why goes to <paramref name="problems"/>.
     /// </summary>
     public static List<StoreEntry> ParseIndex(string json, string source, bool reviewed, List<string>? problems = null)

@@ -173,7 +173,7 @@ export class HistoryView {
       const w = whenText(r.when);
       if (w) parts.push(w);
     }
-    const detailLine = parts.join(' Â· ');
+    const detailLine = parts.join(' · ');
 
     const actions = h('div.nd-history-actions');
     if (canCopy) {
@@ -181,7 +181,7 @@ export class HistoryView {
       copyBtn.append(svgEl(iconSvg('copy', 12)));
       copyBtn.addEventListener('click', () => {
         void copyHistoryItem(r.id);
-        this.flashStatus(`âœ ${f('clip.copied', r.name)}`);
+        this.flashStatus(`✓ ${f('clip.copied', r.name)}`);
         copyBtn.replaceChildren(svgEl(iconSvg('check', 12)));
         window.setTimeout(() => copyBtn.replaceChildren(svgEl(iconSvg('copy', 12))), 1200);
       });
@@ -239,7 +239,7 @@ export class HistoryView {
   private askClear(): void {
     if (this.confirmOverlay) return;
     const ask = t('hist.clearAsk');
-    const qMark = Math.max(ask.indexOf('?'), ask.indexOf('ï¼Ÿ'));
+    const qMark = Math.max(ask.indexOf('?'), ask.indexOf('？'));
     const lead = qMark >= 0 && qMark < ask.length - 1 ? ask.slice(0, qMark + 1).trim() : ask.trim();
     const body = qMark >= 0 && qMark < ask.length - 1 ? ask.slice(qMark + 1).trim() : '';
 

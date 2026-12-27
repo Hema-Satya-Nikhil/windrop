@@ -1293,8 +1293,8 @@ mod tests {
         assert_eq!(PluginManifest::pick_text(&map, "DE"), Some("Hallo"));
 
         let mut only = BTreeMap::new();
-        only.insert("ja".to_string(), "ããã«ã¡ã¯".to_string());
-        assert_eq!(PluginManifest::pick_text(&only, "fr"), Some("ããã«ã¡ã¯"));
+        only.insert("ja".to_string(), "こんにちは".to_string());
+        assert_eq!(PluginManifest::pick_text(&only, "fr"), Some("こんにちは"));
 
         let mut ui_key = BTreeMap::new();
         ui_key.insert("en".to_string(), "ignored".to_string());

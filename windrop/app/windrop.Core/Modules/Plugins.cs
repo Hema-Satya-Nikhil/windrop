@@ -181,7 +181,7 @@ public sealed record PluginManifest(
     public IReadOnlyList<PluginSetting> Settings { get; init; } = [];
     /// <summary>One of Windrop's own modules (only from the manifests built into Windrop.exe).</summary>
     public bool Builtin { get; init; }
-    /// <summary>For a built-in module: its name in modules.json (quickshare, radar, â€¦).</summary>
+    /// <summary>For a built-in module: its name in modules.json (quickshare, radar, …).</summary>
     public string Module { get; init; } = "";
     /// <summary>For a built-in module: the top-level names in {app} that only it has.</summary>
     public IReadOnlyList<string> Files { get; init; } = [];

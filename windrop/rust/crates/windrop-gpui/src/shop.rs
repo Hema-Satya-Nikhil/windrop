@@ -58,7 +58,7 @@ fn card_text(cx: &App, y: f32, width: f32, value: String, size: f32) -> (Div, f3
 }
 fn catalog_source(v: &Value, reviewed: bool) -> String {
     format!(
-        "{} Â· {} Â· {}",
+        "{} · {} · {}",
         text(v, "author"),
         text(v, "source"),
         L::t(if reviewed { "store.reviewed" } else { "store.notReviewed" })
@@ -96,12 +96,12 @@ fn grants(v: &Value) -> String {
 }
 fn describe(v: &Value) -> String {
     let source = if v["reviewed"] == true {
-        format!("{} Â· {}", text(v, "source"), L::t("store.reviewed"))
+        format!("{} · {}", text(v, "source"), L::t("store.reviewed"))
     } else {
         L::f("store.fromSource", &[&text(v, "source")])
     };
     format!(
-        "{} {} Â· {}\n{}\n{}\n{}",
+        "{} {} · {}\n{}\n{}\n{}",
         text(v, "name"),
         L::f("store.detail.version", &[&text(v, "version")]),
         L::f("store.detail.publisher", &[&text(v, "author")]),
@@ -444,7 +444,7 @@ impl Ui {
         ))
         .h(px(y + 55.))
     }
-    // ååºçŠ¶æ€è¡Œï¼šæ¥æºé™è¯¯ã€ç®å½éŒå±å ä¸ªæ¨¡ååŒä¸»é¢˜ã€æä½œæ˜¯å¦è¿˜åœ¨è·ã€å¯¹é½ SettingsWindow çš OnlineStatusã€
+    // 商店状态行：来源错误、目录里共几个模块和主题、操作是否还在跑。对齐 SettingsWindow 的 OnlineStatus。
     fn store_status(&self) -> String {
         let catalog = &self.prefs.shop.catalog;
         if self.prefs.installed.is_null() {
@@ -531,7 +531,7 @@ impl Ui {
                 11.,
                 SUB,
             ))
-            .child(click(button(414.,60.+hint_h,106.,28.,match L::code() {"zh"=>"å¼€åææ¡£","zh-Hant"=>"éç™¼æä»¶","ja"=>"éç™ºã¬ã¤ãƒ","ko"=>"ê°œë°œ ë¬¸ìœ","es"=>"GuÃ­a de API","fr"=>"Guide API","ru"=>"API Ð¿Ð»Ð°Ð³Ð¸Ð½Ð¾Ð²","uk"=>"API Ð¿Ð»Ð°Ð³ÑÐ½ÑÐ²","th"=>"à¹€à¸­à¸à¸ªà¸²à¸£à¸™à¸±à¸à¸žà¸±à¸à¸™à¸²",_=>"Developer docs"},false),
+            .child(click(button(414.,60.+hint_h,106.,28.,match L::code() {"zh"=>"开发文档","zh-Hant"=>"開發文件","ja"=>"開発ガイド","ko"=>"개발 문서","es"=>"Guía de API","fr"=>"Guide API","ru"=>"API плагинов","uk"=>"API плагінів","th"=>"เอกสารนักพัฒนา",_=>"Developer docs"},false),
                128810,cx,|_,_,cx|cx.open_url("https://github.com/HEMA-SATYA-NIKHIL/Windrop-store/blob/main/DEVELOPERS.md")));
         let sources = strings(&self.prefs.installed["sources"]);
         let mut y = 16. + header_h + 10.;
@@ -548,7 +548,7 @@ impl Ui {
                 31.,
                 y + 22.,
                 400.,
-                format!("{} Â· HEMA-SATYA-NIKHIL/Windrop-store", L::t("store.source.title")),
+                format!("{} · HEMA-SATYA-NIKHIL/Windrop-store", L::t("store.source.title")),
                 13.,
                 INK,
             )));
@@ -665,12 +665,12 @@ impl Ui {
                 .chain(available.map(|p| (p, false))).enumerate()
             {
                 let source = if installed {
-                    format!("{} Â· {}", text(p, "author"), L::t("store.installed"))
+                    format!("{} · {}", text(p, "author"), L::t("store.installed"))
                 } else {
                     catalog_source(p, text(p, "source") == StoreCatalog::OFFICIAL)
                 };
                 let hardware = strings(&p["hardware"]).join(&L::t("store.listSep"));
-                let detail = format!("{} Â· {}", L::t("set.card"), hardware);
+                let detail = format!("{} · {}", L::t("set.card"), hardware);
                 let h;
                 (d, h) = catalog_card(d, cx, y, p, detail, source);
                 let label = L::t(if installed { "store.uninstall" } else { "store.add" });
@@ -724,7 +724,7 @@ impl Ui {
                         31.,
                         y + 46.,
                         390.,
-                        format!("{} Â· {}", text(t, "author"), text(t, "source")),
+                        format!("{} · {}", text(t, "author"), text(t, "source")),
                         11.,
                         SUB,
                     ));
@@ -775,7 +775,7 @@ mod tests {
         gpui::Application::new().run(|cx| {
             for w in [388.,431.,490.] {
                 for text in ["Taildrop".into(), "line one\nline two\nline three".into(),
-                    "é€šè¿ååµŒ Tailscale Taildrop åœ¨è®¾å¤é´æ¶åæä»¶ã€".repeat(7),
+                    "通过内嵌 Tailscale Taildrop 在设备间收发文件。".repeat(7),
                     "This plugin shares files with your other devices. ".repeat(8)] {
                     let (_, height) = super::card_text(cx, 0., w, text.clone(), 12.);
                     println!("width={w} chars={} height={height}", text.chars().count());

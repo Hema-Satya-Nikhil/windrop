@@ -52,32 +52,32 @@ pub fn category_for_path(path: impl AsRef<Path>) -> &'static str {
 /// Returns the 7 localized folder names for `language`, falling back to `"en"`.
 pub fn localized_names(language: &str) -> &'static [&'static str; 7] {
     match language {
-        "zh" => &["ç¨åº", "åŽç¼©åŒ", "ææ¡£", "éŸ³ä¹", "è§é¢", "å¾ç", "å¶ä»"],
-        "zh-Hant" => &["ç¨å¼", "å£ç¸®æª", "æä»¶", "éŸ³æ¨", "å½±ç", "åœç", "å¶ä»"],
+        "zh" => &["程序", "压缩包", "文档", "音乐", "视频", "图片", "其他"],
+        "zh-Hant" => &["程式", "壓縮檔", "文件", "音樂", "影片", "圖片", "其他"],
         "ja" => &[
-            "ãƒãƒ­ã°ãƒ©ãƒ ",
-            "åœ§ç¸®ãƒã¡ã¤ãƒ«",
-            "ãƒã­ãƒ¥ãƒ¡ãƒ³ãƒˆ",
-            "éŸ³æ¥½",
-            "åç»",
-            "ç»åƒ",
-            "ãã®ä»",
+            "プログラム",
+            "圧縮ファイル",
+            "ドキュメント",
+            "音楽",
+            "動画",
+            "画像",
+            "その他",
         ],
         "ko" => &[
-            "íë¡œê·¸ëž¨",
-            "ìì¶ íŒŒì¼",
-            "ë¬¸ìœ",
-            "ìŒì",
-            "ë™ì˜ìƒ",
-            "ì¬ì§",
-            "ê¸°íƒ€",
+            "프로그램",
+            "압축 파일",
+            "문서",
+            "음악",
+            "동영상",
+            "사진",
+            "기타",
         ],
         "fr" => &[
             "Programmes",
             "Archives",
             "Documents",
             "Musique",
-            "VidÃ©os",
+            "Vidéos",
             "Images",
             "Autres",
         ],
@@ -85,37 +85,37 @@ pub fn localized_names(language: &str) -> &'static [&'static str; 7] {
             "Programas",
             "Comprimidos",
             "Documentos",
-            "MÃºsica",
-            "VÃ­deos",
-            "ImÃ¡genes",
+            "Música",
+            "Vídeos",
+            "Imágenes",
             "Otros",
         ],
         "ru" => &[
-            "ÐŸÑ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ñ",
-            "ÐÑ€ÑÐ¸Ð²Ñ",
-            "ÐÐ¾ÐºÑƒÐ¼ÐµÐ½ÑÑ",
-            "ÐœÑƒÐ·ÑÐºÐ°",
-            "ÐÐ¸Ð´ÐµÐ¾",
-            "Ð˜Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ñ",
-            "ÐŸÑ€Ð¾ÑÐµÐµ",
+            "Программы",
+            "Архивы",
+            "Документы",
+            "Музыка",
+            "Видео",
+            "Изображения",
+            "Прочее",
         ],
         "uk" => &[
-            "ÐŸÑ€Ð¾Ð³Ñ€Ð°Ð¼Ð¸",
-            "ÐÑ€ÑÑÐ²Ð¸",
-            "ÐÐ¾ÐºÑƒÐ¼ÐµÐ½ÑÐ¸",
-            "ÐœÑƒÐ·Ð¸ÐºÐ°",
-            "ÐÑÐ´ÐµÐ¾",
-            "ÐÐ¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð½Ñ",
-            "ÐÐ½ÑˆÐµ",
+            "Програми",
+            "Архіви",
+            "Документи",
+            "Музика",
+            "Відео",
+            "Зображення",
+            "Інше",
         ],
         "th" => &[
-            "à¹à¸à¸£à¹à¸à¸£à¸¡",
-            "à¹à¸Ÿà¸¥à¹Œà¸šà¸µà¸šà¸­à¸±à¸",
-            "à¹€à¸­à¸à¸ªà¸²à¸£",
-            "à¹€à¸žà¸¥à¸",
-            "à¸§à¸´à¸à¸µà¹à¸­",
-            "à¸£à¸¹à¸à¸ à¸²à¸ž",
-            "à¸­à¸·à¹ˆà¸™ à¹",
+            "โปรแกรม",
+            "ไฟล์บีบอัด",
+            "เอกสาร",
+            "เพลง",
+            "วิดีโอ",
+            "รูปภาพ",
+            "อื่น ๆ",
         ],
         _ => &[
             "Programs",
@@ -491,20 +491,20 @@ mod tests {
         assert_eq!(category_for_path("raw.bin"), "Others");
 
         assert_eq!(localized_category_name("Programs", "en"), "Programs");
-        assert_eq!(localized_category_name("Compressed", "zh"), "åŽç¼©åŒ");
-        assert_eq!(localized_category_name("Video", "zh-Hant"), "å½±ç");
-        assert_eq!(localized_category_name("Pictures", "ja"), "ç»åƒ");
-        assert_eq!(localized_category_name("Music", "ko"), "ìŒì");
+        assert_eq!(localized_category_name("Compressed", "zh"), "压缩包");
+        assert_eq!(localized_category_name("Video", "zh-Hant"), "影片");
+        assert_eq!(localized_category_name("Pictures", "ja"), "画像");
+        assert_eq!(localized_category_name("Music", "ko"), "음악");
         assert_eq!(localized_category_name("Documents", "fr"), "Documents");
         assert_eq!(localized_category_name("Others", "es"), "Otros");
-        assert_eq!(localized_category_name("Programs", "ru"), "ÐŸÑ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ñ");
-        assert_eq!(localized_category_name("Pictures", "uk"), "ÐÐ¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð½Ñ");
-        assert_eq!(localized_category_name("Pictures", "th"), "à¸£à¸¹à¸à¸ à¸²à¸ž");
+        assert_eq!(localized_category_name("Programs", "ru"), "Программы");
+        assert_eq!(localized_category_name("Pictures", "uk"), "Зображення");
+        assert_eq!(localized_category_name("Pictures", "th"), "รูปภาพ");
     }
 
     #[test]
     fn numbered_name_clamps_utf16_without_splitting_surrogates() {
-        let emoji = "ðŸ˜€"; // 2 UTF-16 code units
+        let emoji = "😀"; // 2 UTF-16 code units
         let stem = emoji.repeat(130); // 260 UTF-16 code units
         let path = PathBuf::from(format!("{stem}.jpg"));
         let res = numbered_name(&path, " (12)").unwrap();

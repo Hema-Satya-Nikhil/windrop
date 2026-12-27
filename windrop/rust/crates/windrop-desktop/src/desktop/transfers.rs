@@ -63,7 +63,7 @@ impl Meter {
                 } else {
                     (1024., "KB/s")
                 };
-                base.push_str(&format!(" Â· {:.1} {unit}", bps / divisor));
+                base.push_str(&format!(" · {:.1} {unit}", bps / divisor));
             }
         }
         base
@@ -828,7 +828,7 @@ impl Transfers {
                         )?;
                         return Ok(false);
                     }
-                    what.push_str(" Â· ");
+                    what.push_str(" · ");
                     what.push_str(&L::f("qs.pin", &[&pin]));
                 }
                 let s = core.settings().map_err(err)?;
@@ -1757,7 +1757,7 @@ mod transfer_parity {
         meter.update(1024, t + std::time::Duration::from_millis(100));
         assert_eq!(meter.label("42%".into(), true), "42%");
         meter.update(262144, t + std::time::Duration::from_millis(250));
-        assert_eq!(meter.label("42%".into(), true), "42% Â· 1.0 MB/s");
+        assert_eq!(meter.label("42%".into(), true), "42% · 1.0 MB/s");
         assert_eq!(meter.label("42%".into(), false), "42%");
         let tmp = tempfile::tempdir().unwrap();
         let core = CoreRuntime::new(
@@ -1834,7 +1834,7 @@ fn mtav1_unsupported_peer_projects_status_blocks_send_and_joins_yield_workers() 
                 "event": "peer",
                 "id": "mtav1:80f1",
                 "name": "vivo X200",
-                "model": "vivo Â· MTA v1",
+                "model": "vivo · MTA v1",
                 "unsupported": true
             }
         }),
@@ -1901,7 +1901,7 @@ fn mtav1_stored_text_and_url_feed_link_and_auto_copy_policy() {
     .unwrap();
 
     // 1. Plain UTF-8 text file received via MTA v1.
-    let plain_text = "ä½ å¥½ MTA v1\nç¬¬äºŒè¡Œ";
+    let plain_text = "你好 MTA v1\n第二行";
     let plain_path = recv_dir.join("note.txt");
     std::fs::write(&plain_path, plain_text).unwrap();
     let plain_paths = vec![plain_path.to_string_lossy().into_owned()];

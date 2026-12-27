@@ -2,7 +2,7 @@
 // Copyright (c) 2026 HEMA SATYA NIKHIL
 // Windrop - Native File Transfer for Windows
 // All rights reserved.
-//! Shared channel/snapshot contract between `Windrop-win-shell` and `Windrop-desktop` (SPEC Â§3.3 & Â§3.5.5).
+//! Shared channel/snapshot contract between `Windrop-win-shell` and `Windrop-desktop` (SPEC §3.3 & §3.5.5).
 
 use Windrop_core::l10n::L;
 use serde::{Deserialize, Serialize};
@@ -59,7 +59,7 @@ impl RgbaColor {
     }
 }
 
-/// Resolved native Direct2D & DWM theme tokens (SPEC Â§3.5.5).
+/// Resolved native Direct2D & DWM theme tokens (SPEC §3.5.5).
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct NativeThemeTokens {
     pub theme_id: String,
@@ -420,9 +420,9 @@ pub struct ShellLocalizedStrings {
     pub drag_send_one: String,     // "Send to {0}"
     pub drag_send_many: String,    // "Send to {0} devices"
     pub drag_send_more: String,    // "Also send to {0} device(s)"
-    pub drag_sending_many: String, // "Sending to {0} device(s)â€¦"
+    pub drag_sending_many: String, // "Sending to {0} device(s)…"
     pub drag_retry_failed: String, // "Retry unfinished ({0})"
-    pub drag_all_done: String,     // "All sent ({0}) Â· Close"
+    pub drag_all_done: String,     // "All sent ({0}) · Close"
     pub drag_pick_device_first: String,
     pub drag_drop_now: String,
     pub drag_pin: String,
@@ -621,7 +621,7 @@ pub struct ShellPluginMenuGroup {
     pub items: Vec<ShellPluginMenuItem>, // max 3 items per plugin
 }
 
-/// Snapshot consumed by native Direct2D TrayMenu & DragFloatWindow + TrayGlyph (SPEC Â§3.3).
+/// Snapshot consumed by native Direct2D TrayMenu & DragFloatWindow + TrayGlyph (SPEC §3.3).
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct ShellUiSnapshot {
     #[serde(default)]
@@ -843,7 +843,7 @@ pub enum ShellEvent {
     },
     DragFloatAddFiles,
     DragFloatClear,
-    /// Remove one staged path (the Ã on a staged chip).
+    /// Remove one staged path (the × on a staged chip).
     DragFloatRemoveStaged(String),
     /// Remove every staged path that no longer points at a sendable file.
     DragFloatStripInvalid,

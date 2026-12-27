@@ -332,7 +332,7 @@ pub fn make_status(msg_id: u32, status: &TransferStatus) -> WsMessage {
     }
 }
 
-/// Generate a Wi-Fi Direct Spec Â§3.2.1 compliant `DIRECT-XX-YYYYYY` SSID.
+/// Generate a Wi-Fi Direct Spec §3.2.1 compliant `DIRECT-XX-YYYYYY` SSID.
 #[must_use]
 pub fn generate_random_ssid() -> String {
     const CHARS: &[u8] = b"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";

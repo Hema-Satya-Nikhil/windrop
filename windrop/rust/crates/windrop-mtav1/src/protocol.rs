@@ -330,7 +330,7 @@ impl MtaV1Accumulator {
         let model = if brand == "MTA v1" {
             "MTA v1".to_string()
         } else {
-            format!("{brand} Â· MTA v1")
+            format!("{brand} · MTA v1")
         };
 
         Some(MtaV1Sighting {
@@ -399,7 +399,7 @@ mod tests {
         assert_eq!(sighting.peer_id, "mtav1:80ff");
         assert_eq!(sighting.name, "vivo X100");
         assert_eq!(sighting.brand, "vivo");
-        assert_eq!(sighting.model, "vivo Â· MTA v1");
+        assert_eq!(sighting.model, "vivo · MTA v1");
         assert!(sighting.supports_5ghz);
 
         // Honor (brand 81 = 0x51) & Meizu (brand 50 = 0x32)
@@ -500,7 +500,7 @@ mod tests {
             .expect("fallback name sighting");
         assert_eq!(sighting.name, "Honor Phone");
         assert!(sighting.peer_id.starts_with("mtav1:n:"));
-        assert_eq!(sighting.model, "Honor Â· MTA v1");
+        assert_eq!(sighting.model, "Honor · MTA v1");
     }
 
     #[test]

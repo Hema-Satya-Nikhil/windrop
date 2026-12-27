@@ -3234,7 +3234,7 @@ int IwxDevice::mac_ctxt_cmd(uint32_t action) {
    *
    * When IN_PROMISC is cleared for a Block Ack peer station without TX
    * aggregation (!_promisc && _ba_station && !_agg_active), the MAC context
-   * must still carry kAwdlBssid and basic ACK rates â€” leaving bssid_addr as
+   * must still carry kAwdlBssid and basic ACK rates — leaving bssid_addr as
    * kBroadcast while IN_PROMISC is off made AX211/AX210 firmware drop unicast
    * AWDL frames (ICMP, TCP ACKs, mDNS QU replies) (#30, #118, #122). */
   const bool same_chan_sta = same_channel_station();
@@ -3608,7 +3608,7 @@ bool IwxDevice::start_monitor(uint8_t channel, unsigned width_mhz, const uint8_t
   if (late_listener() && (_station_beside || _be201_txagg)) {
     /* BE201: MAC 0 (and its link, station and queue) must not exist while the
      * client's link makes its inactive -> active transition. PHY 0 alone is
-     * harmless (docs/BE200.md Â§6); the rest is added after association. */
+     * harmless (docs/BE200.md §6); the rest is added after association. */
     if (!err)
       _log("station: listener deferred: PHY 0 on channel " + std::to_string(_channel) + " at " +
            std::to_string(_width) + " MHz");
@@ -3734,7 +3734,7 @@ bool IwxDevice::start_monitor(uint8_t channel, unsigned width_mhz, const uint8_t
   return err == 0;
 }
 
-/* ---- BE201 late listener: the sequence of docs/BE200.md Â§6 ---- */
+/* ---- BE201 late listener: the sequence of docs/BE200.md §6 ---- */
 
 iwx_listener::State IwxDevice::listener_state() const {
   bool objects = _vsta_added || _vsta_queue || _vsta_assoc || _mac_added || _link_added ||

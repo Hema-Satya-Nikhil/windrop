@@ -1587,7 +1587,7 @@ mod tests {
         assert_eq!(ad[10], 2);
         assert_eq!(&ad[12..19], b"Neko PC");
         assert_eq!(&ad[19..], b"\x0a\x03\x01\x13\x88");
-        let long = advertisement([1, 2, 3, 4], 5000, "ä¸€ä¸ªéžå¸¸éžå¸¸éžå¸¸é¿çšè®¾å¤å");
+        let long = advertisement([1, 2, 3, 4], 5000, "一个非常非常非常长的设备名");
         assert!(long[11] <= 15);
     }
 

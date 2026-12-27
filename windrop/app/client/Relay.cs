@@ -49,7 +49,7 @@ public sealed record RelayEnd(string Protocol, string Key, string Name)
         Protocol == protocol &&
         (Protocol == LocalSend ? peerId == Key : string.Equals(sender.Trim(), Key.Trim(), StringComparison.OrdinalIgnoreCase));
 
-    public string Label => $"{Name} Â· {ProtocolLabel(Protocol)}";
+    public string Label => $"{Name} · {ProtocolLabel(Protocol)}";
 
     public static string ProtocolLabel(string protocol) => protocol switch
     {

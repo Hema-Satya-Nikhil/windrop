@@ -47,7 +47,7 @@ internal static class IncomingFileName
 
         var stem = leaf.Split('.', 2)[0].TrimEnd(' ');
         if (DeviceNames.Contains(stem) ||
-            (stem.Length == 4 && "123456789Â¹Â²Â³".Contains(stem[3]) &&
+            (stem.Length == 4 && "123456789¹²³".Contains(stem[3]) &&
              (stem.StartsWith("COM", StringComparison.OrdinalIgnoreCase) ||
               stem.StartsWith("LPT", StringComparison.OrdinalIgnoreCase))))
             return "_" + leaf;

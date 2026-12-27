@@ -113,13 +113,13 @@ public partial class MainWindow : Window
             label.Inlines.Add(new System.Windows.Documents.Run(plugin.Manifest.DisplayName) { FontWeight = FontWeights.SemiBold });
             if (bar.Text.Length > 0)
             {
-                var sep = new System.Windows.Documents.Run(" Â· ");
+                var sep = new System.Windows.Documents.Run(" · ");
                 sep.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "Text3");
                 var body = new System.Windows.Documents.Run(bar.Text);
                 body.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "Text2");
                 label.Inlines.Add(sep);
                 label.Inlines.Add(body);
-                label.ToolTip = plugin.Manifest.DisplayName + " â€ " + bar.Text;
+                label.ToolTip = plugin.Manifest.DisplayName + " — " + bar.Text;
             }
             row.Children.Add(label);
 
@@ -191,7 +191,7 @@ public partial class MainWindow : Window
         if (rules.Count > 0)
         {
             var working = Relay.Working(rules, A.Settings).Count;
-            RelayPairText.Text = rules.Count == 1 && working == 1 ? $"{rules[0].From.Name} â {rules[0].To.Name}"
+            RelayPairText.Text = rules.Count == 1 && working == 1 ? $"{rules[0].From.Name} → {rules[0].To.Name}"
                                : working == rules.Count ? L.F("relay.rulesCount", rules.Count)
                                : L.F("relay.rulesSome", working, rules.Count);
         }

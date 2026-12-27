@@ -5,7 +5,7 @@ using System.Text.Json;
 namespace Windrop;
 
 /// <summary>
-/// Optional parts, turned on in the plugin store (Settings â Plugins). Setup and
+/// Optional parts, turned on in the plugin store (Settings → Plugins). Setup and
 /// the store write {app}\modules.json (a new install has only AirDrop and radar):
 ///   { "modules": ["quickshare", "themes", "radar", "list", ...] }
 /// Device views (radar, list, grid) are modules too: one or more (at least one;

@@ -16,7 +16,7 @@ const BLOCK: usize = 1_000_000;
 fn invalid() -> io::Error {
     io::Error::new(
         io::ErrorKind::InvalidData,
-        "ç«žé€Ÿæä»¶ä¸å®Œæ´æˆå·²æ´æ¹ï¼Œè¯·éæ°çŸæˆ",
+        "竞速文件不完整或已更改，请重新生成",
     )
 }
 pub fn create(
@@ -26,7 +26,7 @@ pub fn create(
     if !dir.is_dir() {
         return Err(io::Error::new(
             io::ErrorKind::NotFound,
-            "è¯·é€æ©å­˜åœ¨çšæä»¶å¤¹",
+            "请选择存在的文件夹",
         ));
     }
     let mut part = Builder::new()

@@ -145,7 +145,7 @@ pub(super) fn cards(book: &Book, peers: &[Value], ignored: &[String]) -> Vec<Val
             let hits = book.suggestions(p, peers);
             if !hits.is_empty() && !ignored.iter().any(|x| p["generation"] == *x) {
                 raw["protocolLabel"] = json!(format!(
-                    "{} Â· {}",
+                    "{} · {}",
                     L::t("link.restore"),
                     field(p, "protocolLabel")
                 ));
@@ -185,18 +185,18 @@ pub(super) fn cards(book: &Book, peers: &[Value], ignored: &[String]) -> Vec<Val
         card["routeLabels"] = json!(members.iter().map(|p|field(p,"protocolLabel")).collect::<Vec<_>>());
         card["onlineCount"] = json!(format!("{}/{}",count,group.entries.len()));
         card["protocolLabel"] = json!(format!(
-            "{}/{} Â· {}",
+            "{}/{} · {}",
             count,
             group.entries.len(),
             members
                 .iter()
                 .map(|v| field(v, "protocolLabel"))
                 .collect::<Vec<_>>()
-                .join(" Â· ")
+                .join(" · ")
         ));
         if !field(main, "status").is_empty() {
             card["status"] = json!(format!(
-                "{} Â· {}",
+                "{} · {}",
                 field(main, "protocolLabel"),
                 field(main, "status")
             ))
@@ -234,7 +234,7 @@ fn description(p: &Value) -> String {
         .rev()
         .collect::<String>();
     format!(
-        "{} Â· {} Â· {} Â· â€¦{}",
+        "{} · {} · {} · …{}",
         field(p, "protocolLabel"),
         field(p, "name"),
         field(p, "model"),
@@ -370,7 +370,7 @@ impl Ui {
                     row(
                         format!(
                             "{}  {}",
-                            if book.mute_suggestions { "â" } else { "âœ" },
+                            if book.mute_suggestions { "○" } else { "✓" },
                             L::t("link.suggest")
                         ),
                         true
@@ -384,7 +384,7 @@ impl Ui {
                 for g in &book.groups {
                     let id = g.id.clone();
                     add!(
-                        row(format!("{}   Â·   {}   â€º", g.name, g.entries.len()), false),
+                        row(format!("{}   ·   {}   ›", g.name, g.entries.len()), false),
                         move |s, _, cx| s.edit_group(&id, cx)
                     );
                 }
@@ -422,7 +422,7 @@ impl Ui {
                         let p = e.resolve(peers);
                         let (status, explain) = route_status(e, p, peers);
                         let text = format!(
-                            "{}. {} Â· {} {}",
+                            "{}. {} · {} {}",
                             i + 1,
                             e.label,
                             L::t(status),
@@ -437,7 +437,7 @@ impl Ui {
                             let files = files.clone();
                             add!(
                                 row(
-                                    format!("{}  â€º  {}", text, L::t("link.send")),
+                                    format!("{}  ›  {}", text, L::t("link.send")),
                                     best == Some(i)
                                 ),
                                 move |s, _, _| s.linked_transfer(&peer, files.clone())
@@ -472,7 +472,7 @@ impl Ui {
                             add!(
                                 row(
                                     format!(
-                                        "{} â {} Â· #{}",
+                                        "{} → {} · #{}",
                                         L::t("link.restore"),
                                         b.groups[i].name,
                                         j + 1
@@ -496,7 +496,7 @@ impl Ui {
                 for (i, e) in g.entries.iter().enumerate() {
                     let p = e.resolve(peers);
                     let (status, explain) = route_status(e, p, peers);
-                    let text = format!("{}. {} Â· {} Â· {}", i + 1, e.label, L::t(status), e.name);
+                    let text = format!("{}. {} · {} · {}", i + 1, e.label, L::t(status), e.name);
                     let mut line = div()
                         .flex()
                         .flex_none()
@@ -523,7 +523,7 @@ impl Ui {
                     ));
                     n += 1;
                     line = line.child(click(
-                        row("â".into(), false).w(px(34.)),
+                        row("↑".into(), false).w(px(34.)),
                         n,
                         cx,
                         move |s, _, _| {
@@ -534,7 +534,7 @@ impl Ui {
                     ));
                     n += 1;
                     line = line.child(click(
-                        row("Ã".into(), false).w(px(34.)),
+                        row("×".into(), false).w(px(34.)),
                         n,
                         cx,
                         move |s, _, _| {
@@ -582,7 +582,7 @@ impl Ui {
                 }) {
                     let entry = Entry::capture(p);
                     add!(
-                        row(format!("ï¼ {}", description(p)), false),
+                        row(format!("＋ {}", description(p)), false),
                         move |s, _, _| s.links_ui.draft().entries.push(entry.clone())
                     );
                 }
@@ -623,7 +623,7 @@ impl Ui {
         .shadow(motion::popup_shadow(1.))
         .child(strong(txt(16., 23., width - 66., title, 14., INK)))
         .child(click(
-            at(width - 44., 6., 34., 34.).child(txt(10., 16., 23., "Ã", 18., SUB)),
+            at(width - 44., 6., 34., 34.).child(txt(10., 16., 23., "×", 18., SUB)),
             119999,
             cx,
             |s, _, _| s.links_ui.close(),

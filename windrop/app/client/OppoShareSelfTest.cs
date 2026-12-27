@@ -45,7 +45,7 @@ internal static class OppoShareSelfTest
                 {
                     var text = L.T(key);
                     Check(text.Contains("OPPO", StringComparison.Ordinal), $"{code} {key} names OPPO");
-                    foreach (var wrong in new[] { "vivo", "Xiaomi", "å°ç±³", "Honor", "è£è€€", "æ¦®è€€", "Alliance", "äºä¼ èçŸ", "äºå³è¯çŸ", "Android Share" })
+                    foreach (var wrong in new[] { "vivo", "Xiaomi", "小米", "Honor", "荣耀", "榮耀", "Alliance", "互传联盟", "互傳聯盟", "Android Share" })
                         Check(!text.Contains(wrong, StringComparison.OrdinalIgnoreCase), $"{code} {key} mentions {wrong}");
                 }
                 Check(DefaultTarget.ProtocolLabel("mta2") == L.T("store.item.mta") && RelayEnd.ProtocolLabel("mta2") == L.T("store.item.mta"), $"{code} one name everywhere");

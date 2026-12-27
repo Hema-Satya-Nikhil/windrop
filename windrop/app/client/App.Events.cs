@@ -92,7 +92,7 @@ public sealed partial class App
         var fallback = (string?)o["concurrentFallback"] ?? "";
         Model.Detail = radio == "error" ? (string?)o["detail"] ?? "" :
             fallback != "" ? L.F("wifi.fallback", UnsupportedNetworkText(fallback)) :
-            wifi == "" ? "" : wifi.StartsWith("unsupported") ? "Wi-Fiï¼š" + wifi[13..] : "Wi-Fiï¼š" + WifiText(wifi);
+            wifi == "" ? "" : wifi.StartsWith("unsupported") ? "Wi-Fi：" + wifi[13..] : "Wi-Fi：" + WifiText(wifi);
         Model.ModeNotice = radio == "error" || fallback != "" || wifi.StartsWith("unsupported") || wifi == "failed"
             ? Model.Detail : mode == "concurrent" && stateMode == "ondemand" ? L.T("mode.effectiveOnDemand") : "";
         _quickModes?.Observe(Model.Mode);
@@ -259,7 +259,7 @@ public sealed partial class App
                 {
                     if ((string?)o["pin"] is not { Length: 4 } pin || !pin.All(char.IsAsciiDigit))
                     { Protocols.Answer(id, false); break; }
-                    what += " Â· " + L.F("qs.pin", pin);
+                    what += " · " + L.F("qs.pin", pin);
                 }
                 _askSender[id] = sender;
                 if (!string.IsNullOrEmpty(preview)) _askIcon[id] = preview;
@@ -354,7 +354,7 @@ public sealed partial class App
                 inc.Progress = incTotal > 0 ? Math.Clamp(incDone / incTotal, 0, 1) : 0;
                 var rxBase = incTotal > 0 ? L.F("req.receivingPct", inc.Progress) : L.T("req.receiving");
                 var rxRate = Settings.ShowTransferSpeed ? UpdateSpeed(_rxSpeed, id, incDone) : null;
-                inc.Status = rxRate is not null ? $"{rxBase} Â· {rxRate}" : rxBase;
+                inc.Status = rxRate is not null ? $"{rxBase} · {rxRate}" : rxBase;
                 inc.Receiving = true;
                 if (IsAirDropRequestId(id) && _airDropActive.Add(id)) SyncMtaRadioYield();
                 Service.Touch();
@@ -459,7 +459,7 @@ public sealed partial class App
                     d.Status = state switch
                     {
                         "asking" => L.T("send.asking"),
-                        "sending" => txRate is not null ? $"{L.F("send.sending", d.Progress)} Â· {txRate}" : L.F("send.sending", d.Progress),
+                        "sending" => txRate is not null ? $"{L.F("send.sending", d.Progress)} · {txRate}" : L.F("send.sending", d.Progress),
                         "sent" or "done" => partial ? partialSummary : L.T("send.sent"),
                         "declined" => L.T("send.declined"),
                         "cancelled" => L.T("send.cancelled"),

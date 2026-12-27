@@ -213,7 +213,7 @@ mod upgrade_parity {
                 ("DeviceNameFromPc", _) => json!("PC-OLD"),
                 ("RelayRules", _) => json!([{"From":"airdrop\none\nPhone","To":"localsend\ntwo\nPC"}]),
                 ("PluginSettings", _) => json!({"sample":{"token":"fixture"}}),
-                (_, "string" | "string?") => json!(format!("æ§-{name}")),
+                (_, "string" | "string?") => json!(format!("旧-{name}")),
                 (_, "List<string>") => json!([format!("item-{name}")]),
                 (_, "double") => json!(152.75),
                 (_, "bool") => json!(!serde_json::to_value(Settings::default()).unwrap()[name].as_bool().unwrap()),
@@ -243,7 +243,7 @@ mod upgrade_parity {
     #[test]
     fn legacy_profile_survives_settings_save_and_restart(){
         let temp=tempfile::tempdir().unwrap();
-        let data=temp.path().join("ç¨æˆ·æ°æ®");
+        let data=temp.path().join("用户数据");
         let app=temp.path().join("Program Files/Windrop");
         let paths=AppPaths::new(&data,&app);
         let id="org.Windrop.sample.folder-drop";
@@ -258,10 +258,10 @@ mod upgrade_parity {
         let bom=|text:&str|format!("\u{feff}{text}");
         fs::write(plugin.join("plugin.json"),bom(include_str!("../../../../docs/plugins/folder-drop/plugin.json"))).unwrap();
         fs::write(app.join("modules.json"),bom(r#"{"modules":["grid","localsend"]}"#)).unwrap();
-        fs::write(&paths.history,bom(r#"[{"Peer":"åŽå²è®¾å¤","Name":"æµè¯æä»¶","Bytes":42}]"#)).unwrap();
-        let before=json!({"DeviceName":"æ§è®¾å¤","AppleIdOn":true,"Receive":"contacts","DeviceView":"grid",
-            "SaveFolder":"E:\\æ¶ä»¶ç®±","PluginsOff":[id],"LegacyUnknown":{"v":7},
-            "PluginSettings":{(id):{"old":"åŽŸå€¼","existing":"obsolete"}}});
+        fs::write(&paths.history,bom(r#"[{"Peer":"历史设备","Name":"测试文件","Bytes":42}]"#)).unwrap();
+        let before=json!({"DeviceName":"旧设备","AppleIdOn":true,"Receive":"contacts","DeviceView":"grid",
+            "SaveFolder":"E:\\收件箱","PluginsOff":[id],"LegacyUnknown":{"v":7},
+            "PluginSettings":{(id):{"old":"原值","existing":"obsolete"}}});
         fs::write(&paths.settings,bom(&before.to_string())).unwrap();
         let store=ModuleSettingsStore::new(data.join("module-settings"));
         fs::create_dir_all(store.folder()).unwrap();
@@ -270,20 +270,20 @@ mod upgrade_parity {
         let cipher=NoopDpapiCipher;
         let repo=SettingsRepository(paths.settings.clone());
         let mut settings=repo.load().unwrap();
-        assert_eq!(settings.device_name,"æ§è®¾å¤");
+        assert_eq!(settings.device_name,"旧设备");
         assert!(store.migrate_from_settings(&mut settings,&cipher));
-        repo.update(&json!({"PluginSettings":null,"DeviceNameFromPc":null,"DeviceName":"æ°è®¾å¤"})).unwrap();
+        repo.update(&json!({"PluginSettings":null,"DeviceNameFromPc":null,"DeviceName":"新设备"})).unwrap();
         let after=SettingsRepository(paths.settings.clone()).load().unwrap();
-        assert_eq!(after.device_name,"æ°è®¾å¤");
+        assert_eq!(after.device_name,"新设备");
         assert!(after.apple_id_on && after.receive=="contacts");
         assert_eq!(after.device_view,"grid");
-        assert_eq!(after.save_folder,"E:\\æ¶ä»¶ç®±");
+        assert_eq!(after.save_folder,"E:\\收件箱");
         assert_eq!(after.plugins_off,[id]);
         assert_eq!(repo.document().unwrap()["LegacyUnknown"]["v"],7);
-        assert_eq!(TransferHistory::load(&paths.history)[0].peer,"åŽå²è®¾å¤");
+        assert_eq!(TransferHistory::load(&paths.history)[0].peer,"历史设备");
         assert_eq!(PluginHost::load(&paths.plugins).engines.len(),1);
         assert_eq!(load_enabled_modules(&app.join("modules.json")).installed_views(),["grid"]);
-        assert_eq!(store.load(id,&cipher)["old"],"åŽŸå€¼");
+        assert_eq!(store.load(id,&cipher)["old"],"原值");
         assert_eq!(store.load(id,&cipher)["existing"],"new");
         assert!(fs::read_to_string(&path).unwrap().contains("dpapi:untouched"));
         assert!(AppleIdentity::present(&data.join("appleid")));

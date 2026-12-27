@@ -26,7 +26,7 @@ pub fn relay_label(s: &Config) -> String {
     if valid < n {
         L::f("relay.rulesSome", &[&valid, &n])
     } else if n == 1 {
-        format!("{} â {}", rules[0].from.name, rules[0].to.name)
+        format!("{} → {}", rules[0].from.name, rules[0].to.name)
     } else {
         L::f("relay.rulesCount", &[&n])
     }
@@ -272,15 +272,15 @@ mod tests {
         use serde_json::json;
         L::use_lang("zh");
         let mut frame = json!({"radio":"on","mode":"concurrent","channel":149});
-        assert_eq!(channel_tip(&frame, false), "AirDrop å·²å¼€å¯ Â· ä¿¡é 149");
+        assert_eq!(channel_tip(&frame, false), "AirDrop 已开启 · 信道 149");
         frame["channel"] = json!(0);
-        assert_eq!(channel_tip(&frame, false), "å·²å°±ç»ª");
+        assert_eq!(channel_tip(&frame, false), "已就绪");
         frame["mode"] = json!("off");
-        assert_eq!(channel_tip(&frame, false), "å·²æšåœ");
-        assert_eq!(channel_tip(&frame, true), "å·²æšåœ");
+        assert_eq!(channel_tip(&frame, false), "已暂停");
+        assert_eq!(channel_tip(&frame, true), "已暂停");
         frame["modeChanging"] = json!(true);
-        assert_eq!(channel_tip(&frame, false), "æ­£åœ¨åˆæ¢â€¦");
-        assert_eq!(channel_tip(&json!(null), false), "æœåŠ¡æœªè¿è¡Œ");
+        assert_eq!(channel_tip(&frame, false), "正在切换…");
+        assert_eq!(channel_tip(&json!(null), false), "服务未运行");
     }
 
     #[test]

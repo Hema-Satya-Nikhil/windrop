@@ -307,7 +307,7 @@ class RadarNode {
     this.status = h('div.nd-peer-status');
     this.body.append(this.icon, this.name, this.status);
 
-    // The request: wants to sendâ€¦, accept / decline.
+    // The request: wants to send…, accept / decline.
     this.bubble = h('div.nd-ask-bubble', { role: 'group' });
     const notch = (dir: 'up' | 'down') =>
       svgEl(
@@ -1248,7 +1248,7 @@ export class RadarView {
 
   /**
    * Two rings that grow from the hub and fade, half a period apart (2.8 s,
-   * CubicEase out, 0.26 â 1 scale, 0.26 â 0 opacity). Each starts transparent,
+   * CubicEase out, 0.26 → 1 scale, 0.26 → 0 opacity). Each starts transparent,
    * so the second one shows nothing during its delay.
    */
   private setRipple(on: boolean): void {

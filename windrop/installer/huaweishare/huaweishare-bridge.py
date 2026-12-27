@@ -40,7 +40,7 @@ def use_chinese():
     import ctypes
     return ctypes.windll.kernel32.GetUserDefaultUILanguage() & 0x3FF == 0x04
 
-KINDS = ({'phone': 'ææœº', 'tablet': 'å¹³æ¿', 'computer': 'çµè'} if use_chinese()
+KINDS = ({'phone': '手机', 'tablet': '平板', 'computer': '电脑'} if use_chinese()
          else {'phone': 'phone', 'tablet': 'tablet', 'computer': 'computer'})
 
 def emit(event, **data):

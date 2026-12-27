@@ -756,7 +756,7 @@ def strip_docs(root: Path) -> None:
     # docs/SUPPORT.md & docs/SUPPORT.zh-CN.md
     for name, heading in [
         ("docs/SUPPORT.md", r"### FlClash and mihomo TUN"),
-        ("docs/SUPPORT.zh-CN.md", r"### FlClash ä¸Ž mihomo TUN"),
+        ("docs/SUPPORT.zh-CN.md", r"### FlClash 与 mihomo TUN"),
     ]:
         p = root / name
         t = read_text(p)
@@ -766,7 +766,7 @@ def strip_docs(root: Path) -> None:
 
     # docs/wiki/FAQ-and-Troubleshooting*.md
     for name, heading in [
-        ("docs/wiki/FAQ-and-Troubleshooting.md", r"### å¼€äº FlClash æˆ mihomo çš TUN åŽç½é¡µæä¸å¼€"),
+        ("docs/wiki/FAQ-and-Troubleshooting.md", r"### 开了 FlClash 或 mihomo 的 TUN 后网页打不开"),
         ("docs/wiki/FAQ-and-Troubleshooting-en.md", r"### Web pages fail with FlClash or mihomo TUN on"),
     ]:
         p = root / name
@@ -797,7 +797,7 @@ def strip_docs(root: Path) -> None:
     p = root / "docs/HOW-IT-WORKS.md"
     write_text(p, sub_optional(read_text(p), r";\s*built-in Clash TUN switching plugin", ""))
     p = root / "docs/HOW-IT-WORKS.zh-CN.md"
-    write_text(p, sub_optional(read_text(p), r"ï¼\s*åç½® Clash TUN èåŠ¨æä»¶", ""))
+    write_text(p, sub_optional(read_text(p), r"；\s*内置 Clash TUN 联动插件", ""))
 
     # docs/PLUGINS.md
     p = root / "docs/PLUGINS.md"
@@ -811,7 +811,7 @@ def strip_docs(root: Path) -> None:
 
     p = root / "docs/CREDITS.zh-CN.md"
     t = sanitize_contributor_handle(read_text(p))
-    t = sub_optional(t, r"å¯é€ä¸€é® Clash TUN åºç«™ç½å¡èåŠ¨ï¼ˆ\[#196\]\([^)]+\)ï¼ï¼Œ", "")
+    t = sub_optional(t, r"可选一键 Clash TUN 出站网卡联动（\[#196\]\([^)]+\)），", "")
     write_text(p, t)
 
     # docs/BACKEND-MODULAR-ROADMAP.md
@@ -820,7 +820,7 @@ def strip_docs(root: Path) -> None:
     t = re.sub(r"(?m)^[ \t]*- `app/flclash-link/[^\r\n]*\r?\n", "", t)
     t = sub_optional(t, r"Quick Share, Huawei Share, Clash TUN, ", "Quick Share, Huawei Share,            ")
     t = re.sub(r"(?m)^1\. \*\*`kind: \"integration\"`[^\r\n]*(?:Clash|flclash)[^\r\n]*\r?\n", "", t)
-    t = sub_optional(t, r" Â· clash-egress/", "")
+    t = sub_optional(t, r" · clash-egress/", "")
     t = sub_optional(t, r"`flclash-link` duplicate COM `SWbemLocator` WMI, ", "")
     t = sub_optional(t, r"`Clash TUN`, ", "")
     write_text(p, t)
@@ -830,19 +830,19 @@ def strip_docs(root: Path) -> None:
     t = sanitize_contributor_handle(read_text(p))
     # Surgical inline cleanups on mixed bullets so non-Clash changelog items remain readable.
     inline_cleanups = [
-        (r"ï¼æ´æ°æˆå¸è½½æ¶ä¼šæ¸çæ§çˆç™åœ¨å¼€å§èœåéŒçšä¸¤ä¸ª Clash å¿«æ·æ¹å¼ï¼ˆ\[#481\]\([^)]+\)ï¼", ""),
+        (r"；更新或卸载时会清理旧版留在开始菜单里的两个 Clash 快捷方式（\[#481\]\([^)]+\)）", ""),
         (r", and updating or uninstalling removes two leftover Clash shortcuts from the Start menu \(#481\)", ""),
-        (r"`app/flclash-link/`ã€", ""),
-        (r"Clash åºç«™èåŠ¨æ¹ç±åŽŸçŸ `Windrop-flclash-link\.exe` è´Ÿè´£ï¼ˆ[^ï¼]+ï¼ï¼", ""),
+        (r"`app/flclash-link/`、", ""),
+        (r"Clash 出站联动改由原生 `Windrop-flclash-link\.exe` 负责（[^）]+）；", ""),
         (r"Clash egress handling moves to the native `Windrop-flclash-link\.exe` \([^)]+\);\s*", ""),
-        (r"ä¸Ž `Windrop-flclash-link`", ""),
+        (r"与 `Windrop-flclash-link`", ""),
         (r" and `Windrop-flclash-link`", ""),
-        (r"æ­£å¼ä½¿ç¨åŽŸçŸ Rust çˆ `Windrop-flclash-link\.exe` æ¿æ¢åŽŸ C# Clash åºç«™èåŠ¨è¿ç¨ï¼ˆ[^ï¼]+ï¼ï¼", ""),
+        (r"正式使用原生 Rust 版 `Windrop-flclash-link\.exe` 替换原 C# Clash 出站联动进程（[^）]+）；", ""),
         (r"replaced the C# Clash egress watcher with the native Rust `Windrop-flclash-link\.exe` \([^)]+\), and ", ""),
-        (r"ã€Clash TUN", ""),
-        (r"å¯é€è®© Clash å®¢æˆ·ç«¯è·Ÿéš Windrop çš Wi-Fiï¼ˆ\[#196\]\([^)]+\)ï¼ï¼", ""),
+        (r"、Clash TUN", ""),
+        (r"可选让 Clash 客户端跟随 Windrop 的 Wi-Fi（\[#196\]\([^)]+\)）；", ""),
         (r"Optional: let a Clash client follow Windrop's Wi-Fi \(\[#196\]\([^)]+\)\);\s*", ""),
-        (r"ï¼ˆå«å¼€æœºèªå¯åŽæå¼€å¯ Clash / v2rayN / VPN ä»£ççšåœºæ™¯ï¼Œä»¥åŠ `HTTPS_PROXY` / PAC / TUN æ¨¡å¼ï¼", "ï¼ˆå«å¼€æœºèªå¯åŽæå¼€å¯ç³»ç»Ÿä»£çã€`HTTPS_PROXY` / PAC çšåœºæ™¯ï¼"),
+        (r"（含开机自启后才开启 Clash / v2rayN / VPN 代理的场景，以及 `HTTPS_PROXY` / PAC / TUN 模式）", "（含开机自启后才开启系统代理、`HTTPS_PROXY` / PAC 的场景）"),
     ]
     for pat, repl in inline_cleanups:
         t = re.sub(pat, repl, t)

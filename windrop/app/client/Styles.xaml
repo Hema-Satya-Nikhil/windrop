@@ -145,7 +145,7 @@
     <Setter Property="Foreground" Value="{DynamicResource Text3}"/>
     <Setter Property="Padding" Value="8,4"/>
   </Style>
-  <!-- Title bar buttons (minimize, close, settingsâ€¦) -->
+  <!-- Title bar buttons (minimize, close, settings…) -->
   <Style x:Key="TitleButton" TargetType="Button">
     <Setter Property="Width" Value="28"/>
     <Setter Property="Height" Value="28"/>

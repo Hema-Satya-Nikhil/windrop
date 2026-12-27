@@ -2,11 +2,11 @@
 // Copyright (c) 2026 HEMA SATYA NIKHIL
 // Windrop - Native File Transfer for Windows
 // All rights reserved.
-// app/client/FinderWindow.xaml â€ the "å®Œå¨åƒ Finder" window (Settings.FinderLook):
+// app/client/FinderWindow.xaml — the "完全像 Finder" window (Settings.FinderLook):
 // 620x400, resizable down to 520x320, a 36px macOS title bar with three traffic
-// lights on the left and the centred title cluster (add files Â· clear staged Â·
+// lights on the left and the centred title cluster (add files · clear staged ·
 // staged count), over the peer grid RadarView.FinderMode paints as the whole
-// body â€ no history row, no file list, no status bar. Dropping files on the
+// body — no history row, no file list, no status bar. Dropping files on the
 // window stages them (FinderWindow.xaml.cs Window_PreviewDrop) and closing the
 // window drops the staged batch (FinderWindow.xaml.cs: Closed => Files.Clear()).
 use super::*;
@@ -304,7 +304,7 @@ impl Render for Finder {
             96012,
             cx,
             // FinderWindow.xaml.cs Settings_Click => ShowSettings("general");
-            // tab 0 of the settings page is å¸¸è§.
+            // tab 0 of the settings page is 常规.
             |s, _, cx| {
                 s.parent.open(Settings, cx);
             },

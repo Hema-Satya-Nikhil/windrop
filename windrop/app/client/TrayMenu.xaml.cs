@@ -28,8 +28,8 @@ public partial class TrayMenu : Window
     {
         InitializeComponent();
         RefreshThemeVisuals();
-        AllowItem.Tag = A.Model.Allow ? "îœ¾" : "";
-        AutoAcceptItem.Tag = A.Settings.AutoAcceptMode != "off" ? "îœ¾" : "";
+        AllowItem.Tag = A.Model.Allow ? "" : "";
+        AutoAcceptItem.Tag = A.Settings.AutoAcceptMode != "off" ? "" : "";
         BuildPluginMenus();
         Deactivated += (_, _) => Shut();
         SourceInitialized += (_, _) =>

@@ -124,9 +124,9 @@ mod tests {
         let a = LinkKey::generate();
         let b = LinkKey::generate();
         let sender = a.agree(&b.state(false)?)?;
-        let init = a.init(&sender, "çµè", 3, "*/*")?;
+        let init = a.init(&sender, "电脑", 3, "*/*")?;
         let receiver = b.agree(&init)?;
-        assert_eq!(receiver.decrypt(&init["device_name"])?, "çµè");
+        assert_eq!(receiver.decrypt(&init["device_name"])?, "电脑");
         let local = "192.168.1.2".parse()?;
         let addr = "192.168.1.5:38771".parse()?;
         assert_eq!(receiver.route(&sender.offer(addr), local, 24)?, addr);

@@ -190,7 +190,7 @@ export function progressRingSvg(
   return `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true" focusable="false" style="transform-origin:50% 50%">${trackEl}${arc}</svg>`;
 }
 
-/** "--nd-sending" â "var(--nd-sending)"; any other CSS colour passes through. */
+/** "--nd-sending" → "var(--nd-sending)"; any other CSS colour passes through. */
 function cssColor(v: string): string {
   return v.startsWith('--') ? `var(${v})` : v;
 }

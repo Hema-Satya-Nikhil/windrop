@@ -189,7 +189,7 @@ public partial class SettingsWindow : Window
         DeleteInstallerBox.IsChecked = s.DeleteInstallerAfterInstall;
         (s.UpdateLaunch == "background" ? UpdateTray : UpdateWindow).IsChecked = true;
         VersionText.Text = "Windrop " + Updater.CurrentText;
-        Title = L.T("set.title") + " Â· Windrop " + Updater.Current;
+        Title = L.T("set.title") + " · Windrop " + Updater.Current;
         ShowCard(A.Service.Last);
         A.Service.Reply += OnCardsReply;
         A.Model.Devices.CollectionChanged += OnDevicesListChanged;
@@ -278,7 +278,7 @@ public partial class SettingsWindow : Window
             {
                 var tip = t.DisplayName();
                 var desc = t.DisplayDescription();
-                if (desc != "") tip += " Â· " + desc;
+                if (desc != "") tip += " · " + desc;
                 if (!t.IsBuiltIn && t.Author != "") tip += $" ({t.Author})";
                 rb = new RadioButton
                 {
@@ -367,7 +367,7 @@ public partial class SettingsWindow : Window
         if (ok)
         {
             BuildAccents(A.Settings.Accent);
-            SavedText.Text = "âœ " + msg;
+            SavedText.Text = "✓ " + msg;
         }
     }
 
@@ -418,7 +418,7 @@ public partial class SettingsWindow : Window
         var itemStyle = TryFindResource("WinMenuItem") as Style;
         foreach (var key in A.Settings.RecentSenders.Where(k => !_trusted.Contains(k)))
         {
-            var item = new MenuItem { Header = key.Replace("|", " Â· ") };
+            var item = new MenuItem { Header = key.Replace("|", " · ") };
             if (itemStyle is not null) item.Style = itemStyle;
             item.Click += (_, _) => { _trusted.Add(key); ShowTrusted(); };
             menu.Items.Add(item);
@@ -444,7 +444,7 @@ public partial class SettingsWindow : Window
             remove.Click += (_, _) => { _trusted.Remove(t); ShowTrusted(); };
             DockPanel.SetDock(remove, Dock.Right);
             row.Children.Add(remove);
-            row.Children.Add(new TextBlock { Text = t.Replace("|", " Â· "), FontSize = 13, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis });
+            row.Children.Add(new TextBlock { Text = t.Replace("|", " · "), FontSize = 13, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis });
             TrustedList.Children.Add(row);
         }
     }
@@ -486,7 +486,7 @@ public partial class SettingsWindow : Window
             var hw = (string?)c?["hw"] ?? "";
             var name = (string?)c?["name"] ?? "";
             var tag = (bool?)c?["recognized"] == true ? L.T("set.card.recognized") : L.T("set.card.unrecognized");
-            CardBox.Items.Add(new Item(hw, $"{(name == "" ? hw : name)} ({hw.Replace("PCI\\", "")}) Â· {tag}"));
+            CardBox.Items.Add(new Item(hw, $"{(name == "" ? hw : name)} ({hw.Replace("PCI\\", "")}) · {tag}"));
         }
         ModelBox.Items.Clear();
         foreach (var m in o["models"]?.AsArray() ?? [])
@@ -568,7 +568,7 @@ public partial class SettingsWindow : Window
             var text = L.F("update.found", found.Version.ToString());
             Status(text, progress: 0);
             var progress = new Progress<Updater.DownloadProgress>(p =>
-                Status($"{text} {p.Percent}% Â· {FormatSpeed(p.BytesPerSecond)}", progress: p.Percent / 100.0));
+                Status($"{text} {p.Percent}% · {FormatSpeed(p.BytesPerSecond)}", progress: p.Percent / 100.0));
             var why = await A.InstallUpdate(progress);
             if (why != "")
             {
@@ -717,8 +717,8 @@ public partial class SettingsWindow : Window
         A.Window?.ShowMark();
         if (accentChanged) A.ApplyTheme();
         if (languageChanged) { A.ApplyLanguage(); Close(); return; }
-        SavedText.Text = !saved ? "âœ " + L.T("store.failed")
-            : hotkeyTaken ? L.F("set.hotkeyTaken", Hotkey.Show(_hotkeyKeys)) : "âœ " + L.T("set.saved");
+        SavedText.Text = !saved ? "✕ " + L.T("store.failed")
+            : hotkeyTaken ? L.F("set.hotkeyTaken", Hotkey.Show(_hotkeyKeys)) : "✓ " + L.T("set.saved");
         await Task.Delay(2000);
         SavedText.Text = "";
     }
@@ -759,7 +759,7 @@ public partial class SettingsWindow : Window
         if (!present) { IdentityText.Text = L.T(source == "appleid" ? "aid.pending" : "aid.none"); return; }
         var until = AppleIdentity.CertificateUntil is { } d ? d.ToString("yyyy-MM-dd") : "?";
         var who = source == "appleid" ? L.F("aid.signedIn", AppleIdentity.Account) : L.T("aid.fromMac");
-        IdentityText.Text = who + " Â· " + L.F("aid.until", until) + " Â· " + L.F("aid.contactCount", AppleIdentity.ContactCount);
+        IdentityText.Text = who + " · " + L.F("aid.until", until) + " · " + L.F("aid.contactCount", AppleIdentity.ContactCount);
     }
 
     void IdentityChanged()
@@ -785,7 +785,7 @@ public partial class SettingsWindow : Window
             return;
         }
         IdentityChanged();
-        SavedText.Text = "âœ " + L.T("aid.done");
+        SavedText.Text = "✓ " + L.T("aid.done");
     }
 
     void ExportAppleIdLog_Click(object sender, RoutedEventArgs e)
@@ -803,7 +803,7 @@ public partial class SettingsWindow : Window
         try
         {
             AppleIdSession.ExportLog(dlg.FileName);
-            SavedText.Text = "âœ " + L.F("aid.logExported", System.IO.Path.GetFileName(dlg.FileName));
+            SavedText.Text = "✓ " + L.F("aid.logExported", System.IO.Path.GetFileName(dlg.FileName));
             try { System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{dlg.FileName}\""); } catch (Exception) { }
         }
         catch (Exception x) { MessageBox.Show(this, x.Message, "Windrop", MessageBoxButton.OK, MessageBoxImage.Warning); }
@@ -814,7 +814,7 @@ public partial class SettingsWindow : Window
         var window = new MacImportWindow { Owner = this };
         if (window.ShowDialog() != true) return;
         IdentityChanged();
-        SavedText.Text = "âœ " + L.T("aid.imported");
+        SavedText.Text = "✓ " + L.T("aid.imported");
     }
 
     void ImportContacts_Click(object sender, RoutedEventArgs e)
@@ -825,7 +825,7 @@ public partial class SettingsWindow : Window
         {
             var people = ContactsVcf.Import(vcf);
             IdentityChanged();
-            SavedText.Text = "âœ " + L.F("aid.contactsImported", people);
+            SavedText.Text = "✓ " + L.F("aid.contactsImported", people);
         }
         catch (Exception x) when (x is System.IO.IOException or UnauthorizedAccessException)
         {
@@ -1186,15 +1186,15 @@ public partial class SettingsWindow : Window
         foreach (var rule in _relayRules.ToList())
         {
             var row = new DockPanel { Margin = new Thickness(0, 0, 0, 6) };
-            var remove = new Button { Content = "âœ", Style = (Style)FindResource("QuietButton"), ToolTip = L.T("relay.remove"), Padding = new Thickness(8, 2, 8, 2) };
+            var remove = new Button { Content = "✕", Style = (Style)FindResource("QuietButton"), ToolTip = L.T("relay.remove"), Padding = new Thickness(8, 2, 8, 2) };
             remove.Click += (_, _) => { _relayRules.Remove(rule); RelayStatus.Text = ""; ShowRelayRules(); };
             DockPanel.SetDock(remove, Dock.Right);
             row.Children.Add(remove);
             var text = new StackPanel();
-            text.Children.Add(new TextBlock { Text = $"{rule.From.Label}  â  {rule.To.Label}", FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis });
+            text.Children.Add(new TextBlock { Text = $"{rule.From.Label}  →  {rule.To.Label}", FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis });
             var why = Relay.Blocker(rule, settings);
             if (why.Length > 0)
-                text.Children.Add(new TextBlock { Text = "âš  " + why, Style = (Style)FindResource("Sub12"), Foreground = (Brush)FindResource("Warn") });
+                text.Children.Add(new TextBlock { Text = "⚠ " + why, Style = (Style)FindResource("Sub12"), Foreground = (Brush)FindResource("Warn") });
             row.Children.Add(text);
             RelayRuleList.Children.Add(row);
         }
@@ -1415,7 +1415,7 @@ public partial class SettingsWindow : Window
                 return;
             }
             System.IO.File.WriteAllText(dlg.FileName, report, System.Text.Encoding.UTF8);
-            MtaDiagStatus.Text = "âœ " + L.F("mta.diagSaved", System.IO.Path.GetFileName(dlg.FileName));
+            MtaDiagStatus.Text = "✓ " + L.F("mta.diagSaved", System.IO.Path.GetFileName(dlg.FileName));
             SavedText.Text = MtaDiagStatus.Text;
             try { System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{dlg.FileName}\""); } catch (Exception) { }
         }

@@ -205,7 +205,7 @@ impl Ui {
         let mut account = forms::Group::new();
         let y = account.row(
             cx,
-            format!("{}  Â·  {}", L::t("aid.on"), L::t("aid.experimental")),
+            format!("{}  ·  {}", L::t("aid.on"), L::t("aid.experimental")),
             L::t(self.state.airdrop_issue.filter(|_| enabled).unwrap_or("aid.onHint")),
             40.,
             false,
@@ -337,10 +337,10 @@ impl Ui {
                 L::t("aid.fromMac")
             };
             if let Some(v) = p["expires"].as_i64() {
-                summary.push_str(" Â· ");
+                summary.push_str(" · ");
                 summary.push_str(&L::f("aid.until", &[&date(v)]));
             }
-            summary.push_str(" Â· ");
+            summary.push_str(" · ");
             let count = p["contactsCount"].as_u64().unwrap_or_default();
             summary.push_str(&L::f("aid.contactCount", &[&count]));
             summary

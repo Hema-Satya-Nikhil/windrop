@@ -164,7 +164,7 @@ function formatCustom(n: number, format: string): string {
   const section = format.split(';')[0]!;
   let value = n;
   if (section.includes('%')) value *= 100;
-  else if (section.includes('â€°')) value *= 1000;
+  else if (section.includes('‰')) value *= 1000;
 
   const body = section.replace(/[^0#.,]/g, '');
   const [intPart = '', fracPart = ''] = body.split('.');

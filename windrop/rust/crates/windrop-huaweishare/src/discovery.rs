@@ -198,11 +198,11 @@ mod tests {
             prefix: 24,
         };
         let phone = Ipv4Addr::new(192, 168, 50, 20);
-        let mut data = advertise(phone, 38790, "0123456789AB", "æˆçš PC", true);
+        let mut data = advertise(phone, 38790, "0123456789AB", "我的 PC", true);
         let found = parse(&data, phone, &net).unwrap();
         assert_eq!(
             (found.peer.port, found.peer.name.as_str()),
-            (38790, "æˆçš PC")
+            (38790, "我的 PC")
         );
         assert_eq!(
             (found.peer.brand, found.confirm),

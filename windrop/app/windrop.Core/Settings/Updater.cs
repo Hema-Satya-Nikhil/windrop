@@ -35,8 +35,8 @@ public static class Updater
     public const string ReleasesPage = "https://github.com/HEMA-SATYA-NIKHIL/Windrop/releases";
 
     /// <summary>
-    /// The public GitHub mirrors the source picker offers, in order ("éœåƒæº 1",
-    /// "éœåƒæº 2"): the installer URL is appended to the prefix
+    /// The public GitHub mirrors the source picker offers, in order ("镜像源 1",
+    /// "镜像源 2"): the installer URL is appended to the prefix
     /// ("https://gh-proxy.com/" + "https://github.com/.../Windrop-2.6.5-setup.exe").
     /// They only carry bytes; the SHA-256 always comes from GitHub's release
     /// metadata, so a mirror can neither substitute nor fake a build. Mirrors also
@@ -268,7 +268,7 @@ public static class Updater
     /// <summary>
     /// Reads the digest GitHub prints in the release's asset list. The release page
     /// only lazy-loads that list from /releases/expanded_assets/&lt;tag&gt;, a github.com
-    /// fragment outside the 60/hr api.github.com quota â€ so a rate-limited check can
+    /// fragment outside the 60/hr api.github.com quota — so a rate-limited check can
     /// still verify a download (#274).
     /// </summary>
     static async Task<string?> FindExpandedAssetDigest(HttpClient http, string tag, Version version, CancellationToken ct)

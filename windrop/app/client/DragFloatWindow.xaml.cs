@@ -97,7 +97,7 @@ public sealed class FloatTarget : Observable, IDisposable
         }
     }
 
-    public string ToolTipText => $"{Name} Â· {ProtocolLabel}\n{StagedSubtitle}";
+    public string ToolTipText => $"{Name} · {ProtocolLabel}\n{StagedSubtitle}";
 
     void OnDeviceChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -679,8 +679,8 @@ public partial class DragFloatWindow : Window
             var detail = allUrls ? L.T("drag.linksTag") : bytes > 0 ? FormatSize(bytes) : "";
             var toggleText = L.T(_chipsOpen ? "drag.hideChips" : "drag.showChips");
             StagedMetaText.Text = detail.Length > 0
-                ? $"{L.F("done.items", count)} Â· {detail} Â· {toggleText}"
-                : $"{L.F("done.items", count)} Â· {toggleText}";
+                ? $"{L.F("done.items", count)} · {detail} · {toggleText}"
+                : $"{L.F("done.items", count)} · {toggleText}";
         }
         StagedChipsHost.Visibility = _chipsOpen && count > 0 ? Visibility.Visible : Visibility.Collapsed;
 
@@ -849,7 +849,7 @@ public partial class DragFloatWindow : Window
         }
         if (_defaultAuto.IsWaiting)
         {
-            var names = string.Join("ã€", _defaultAuto.Pending.Select(t => t.Name));
+            var names = string.Join("、", _defaultAuto.Pending.Select(t => t.Name));
             var sec = _defaultAuto.RemainingSeconds(DateTime.UtcNow);
             DefaultAutoBanner.SetResourceReference(Border.BackgroundProperty, "AccentSubtle");
             DefaultAutoBanner.SetResourceReference(Border.BorderBrushProperty, "Accent");
@@ -864,7 +864,7 @@ public partial class DragFloatWindow : Window
         }
         if (_defaultAuto.TimedOut && _defaultAuto.Pending.Count > 0)
         {
-            var names = string.Join("ã€", _defaultAuto.Pending.Select(t => t.Name));
+            var names = string.Join("、", _defaultAuto.Pending.Select(t => t.Name));
             DefaultAutoBanner.SetResourceReference(Border.BackgroundProperty, "WarnBg");
             DefaultAutoBanner.SetResourceReference(Border.BorderBrushProperty, "BorderStrong");
             DefaultAutoIcon.Text = "\uE7BA";
@@ -876,7 +876,7 @@ public partial class DragFloatWindow : Window
         }
         if (_defaultAuto.Disabled.Count > 0)
         {
-            var reasons = string.Join("ï¼", _defaultAuto.Disabled.Select(t => _defaultAuto.BlockedReason(t, A.Settings)));
+            var reasons = string.Join("；", _defaultAuto.Disabled.Select(t => _defaultAuto.BlockedReason(t, A.Settings)));
             DefaultAutoBanner.SetResourceReference(Border.BackgroundProperty, "WarnBg");
             DefaultAutoBanner.SetResourceReference(Border.BorderBrushProperty, "BorderStrong");
             DefaultAutoIcon.Text = "\uE7BA";

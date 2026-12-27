@@ -7,7 +7,7 @@ use protocol::LinkKey;
 pub fn run() -> Result<()> {
     for accept in [true, false] {
         let temp = tempfile::tempdir()?;
-        let paths = [temp.path().join("æµè¯.txt"), temp.path().join("empty.bin")];
+        let paths = [temp.path().join("测试.txt"), temp.path().join("empty.bin")];
         let data = vec![0x17; 1024 * 1024 + 1];
         fs::write(&paths[0], &data)?;
         fs::write(&paths[1], [])?;
@@ -15,7 +15,7 @@ pub fn run() -> Result<()> {
         let sender = LinkKey::generate();
         let receiver = LinkKey::generate();
         let session = sender.agree(&receiver.state(false)?)?;
-        let init = sender.init(&session, "è®¾å¤", paths.len(), lan::mime(&paths))?;
+        let init = sender.init(&session, "设备", paths.len(), lan::mime(&paths))?;
         let peer = receiver.agree(&init)?;
         let listener = TcpListener::bind(("127.0.0.1", 0))?;
         let std::net::SocketAddr::V4(addr) = listener.local_addr()? else {
@@ -34,7 +34,7 @@ pub fn run() -> Result<()> {
                     quiet: true,
                     ..Default::default()
                 },
-                "è®¾å¤",
+                "设备",
                 &paths,
                 &AtomicBool::new(false),
             )
@@ -51,7 +51,7 @@ pub fn run() -> Result<()> {
             if accept { "sent" } else { "declined" }
         );
         if accept {
-            assert_eq!(fs::read(dest.join("æµè¯.txt"))?, data);
+            assert_eq!(fs::read(dest.join("测试.txt"))?, data);
             assert_eq!(fs::metadata(dest.join("empty.bin"))?.len(), 0)
         } else {
             assert!(!dest.exists())
@@ -88,16 +88,16 @@ pub fn interop_with_io(
         let std::net::SocketAddr::V4(addr) = listener.local_addr()? else {
             unreachable!()
         };
-        write_line(key.init(&session, "çµè", paths.len(), lan::mime(&paths))?.to_string())?;
+        write_line(key.init(&session, "电脑", paths.len(), lan::mime(&paths))?.to_string())?;
         write_line(session.offer(addr).to_string())?;
-        let result = lan::serve(listener, &job, "çµè", &paths, &AtomicBool::new(false))?;
+        let result = lan::serve(listener, &job, "电脑", &paths, &AtomicBool::new(false))?;
         assert_eq!(result, if accept { "sent" } else { "declined" });
     } else {
         write_line(key.state(false)?.to_string())?;
         let init = read_line()?;
         let session = key.agree(&init)?;
         let name = session.decrypt(&init["device_name"])?;
-        assert_eq!(name, "ææœº");
+        assert_eq!(name, "手机");
         let offer = read_line()?;
         assert_eq!(session.decrypt(&offer["ip"])?, "127.0.0.1");
         let addr = SocketAddrV4::new(Ipv4Addr::LOCALHOST, session.decrypt(&offer["port"])?.parse()?);

@@ -221,7 +221,7 @@ public partial class RadarView : UserControl
     /// <summary>This PC as usual (accent, laptop or desktop), custom art icon, cat mark, or done receiving (green check).</summary>
     void HubLook(bool done)
     {
-        _hubIcon.Text = done ? "îœ¾" : HubLaptop() ? "îŸ¸" : "îŸ´"; // a check, a laptop or a desktop monitor
+        _hubIcon.Text = done ? "" : HubLaptop() ? "" : ""; // a check, a laptop or a desktop monitor
         _hubIcon.SetResourceReference(TextBlock.ForegroundProperty, done ? "Success" : "Accent");
         var customHub = !done ? Theme.CurrentArt.HubIcon : null;
         var cat = customHub is null && Theme.Current.UseCatMark && !done;

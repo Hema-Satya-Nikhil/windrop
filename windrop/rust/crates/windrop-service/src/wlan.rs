@@ -733,7 +733,7 @@ pub fn selftest() {
         let open = matches!(auth, "open" | "OWE");
         let p = SavedProfile {
             name: "other".into(),
-            ssid: "A&<'\"â˜ƒ>".into(),
+            ssid: "A&<'\"☃>".into(),
             passphrase: (!open).then(|| "password&<>".into()),
             open,
             hidden: true,

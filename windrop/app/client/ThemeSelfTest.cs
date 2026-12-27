@@ -100,7 +100,7 @@ internal static class ThemeSelfTest
             {
               "schemaVersion": 2,
               "id": "pixel-art-pack",
-              "name": { "zh": "åƒç´ èºæœ¯æµè¯åŒ", "en": "Pixel Art Pack" },
+              "name": { "zh": "像素艺术测试包", "en": "Pixel Art Pack" },
               "author": "selftest",
               "version": "2.0.0",
               "base": "fluent",

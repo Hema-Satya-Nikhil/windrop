@@ -338,7 +338,7 @@ impl Render for Edit {
         let active = focus.is_focused(win);
         let input = cx.entity();
         let display = if self.secret {
-            "â".repeat(self.text.chars().count())
+            "●".repeat(self.text.chars().count())
         } else {
             self.text.clone()
         };
@@ -346,7 +346,7 @@ impl Render for Edit {
         let selection = self.bytes(self.selection.clone());
         let offset = |i| {
             if self.secret {
-                self.text[..i].chars().count() * "â".len()
+                self.text[..i].chars().count() * "●".len()
             } else {
                 i
             }
@@ -578,27 +578,27 @@ mod editing_tests {
     #[test]
     fn cut_unicode_selection_preserves_unselected_text_and_clipboard_privacy() {
         let mut edit = Edit::default();
-        edit.reset("åðŸ±åŽ".into());
+        edit.reset("前🐱后".into());
         assert_eq!(edit.clipboard_selection(false), None);
         edit.selection = 1..3;
         edit.secret = true;
         assert_eq!(edit.clipboard_selection(true), None);
         assert_eq!(edit.clipboard_selection(false), None);
-        assert_eq!(edit.text, "åðŸ±åŽ");
+        assert_eq!(edit.text, "前🐱后");
         edit.secret = false;
-        assert_eq!(edit.clipboard_selection(true).as_deref(), Some("ðŸ±"));
-        assert_eq!(edit.text, "ååŽ");
+        assert_eq!(edit.clipboard_selection(true).as_deref(), Some("🐱"));
+        assert_eq!(edit.text, "前后");
         assert_eq!(edit.selection, 1..1);
     }
 
     #[test]
     fn composition_cursor_cannot_split_a_surrogate_pair() {
         let mut edit = Edit::default();
-        edit.mark_text(None, "ðŸ±", Some(1..1));
+        edit.mark_text(None, "🐱", Some(1..1));
         assert_eq!(edit.selection, 2..2);
-        edit.mark_text(None, "çŒ«", Some(usize::MAX..usize::MAX));
+        edit.mark_text(None, "猫", Some(usize::MAX..usize::MAX));
         assert_eq!(edit.selection, 1..1);
-        assert_eq!(edit.text, "çŒ«");
+        assert_eq!(edit.text, "猫");
     }
 }
 
@@ -614,10 +614,10 @@ mod feedback_text_tests {
         let mut desc = Edit::default();
         desc.multiline = Some((point(px(20.),px(80.)),452.));
         desc.limit = Some(200);
-        desc.reset(format!("è¯\r\n{}", "ðŸ±".repeat(220)));
-        assert!(desc.text.starts_with("è¯\n"));
+        desc.reset(format!("试\r\n{}", "🐱".repeat(220)));
+        assert!(desc.text.starts_with("试\n"));
         assert_eq!(desc.text.chars().count(),200);
-        desc.replace(Some(0..2), "å¥½");
+        desc.replace(Some(0..2), "好");
         assert_eq!(desc.text.chars().count(),199);
     }
 }

@@ -73,9 +73,9 @@ pub(super) fn open(ui: &mut Ui, owner: &mut Window, cx: &mut Context<Ui>) {
                     e.limit = Some(if i==0 {200} else {254});
                     if i==0 {
                         e.multiline = Some((point(px(20.),px(80.)),452.));
-                        e.hint = Some(tr("è¯·ç¨è³å° 10 ä¸ªå­æè¿°æä½œæ­¥éª¤åŒéåˆ°çšé®é¢˜ã€","Describe the issue and steps to reproduce (10+ characters)."));
+                        e.hint = Some(tr("请用至少 10 个字描述操作步骤和遇到的问题。","Describe the issue and steps to reproduce (10+ characters)."));
                     } else {
-                        e.hint = Some(tr("ä¾¿äºŽç»´æŠ¤è€èç³»ä½ ","For follow-up by maintainers"));
+                        e.hint = Some(tr("便于维护者联系你","For follow-up by maintainers"));
                     }
                 });
                 f
@@ -87,7 +87,7 @@ pub(super) fn open(ui: &mut Ui, owner: &mut Window, cx: &mut Context<Ui>) {
             Form {
                 fields, live, attachments: vec![], photos: vec![], diagnostics: Value::Null,
                 preview: false, busy: true, receipt: None, pending: None,
-                message: tr("æ­£åœ¨æ´çè¯Šæ­è®°å½â€¦","Collecting diagnosticsâ€¦").into(),
+                message: tr("正在整理诊断记录…","Collecting diagnostics…").into(),
                 id: random(), key: random() + &random(),
             }
         })
@@ -109,7 +109,7 @@ fn collect(live: &live::Live, cx: &mut Context<Form>) {
         if let Some(logs) = data {
             s.diagnostics = logs;
         } else {
-            s.message = tr("æ¥å¿ééå¤±è´¥ï¼Œè¯·éæ°éé","Capture failed. Retry to submit.").into();
+            s.message = tr("日志采集失败，请重新采集","Capture failed. Retry to submit.").into();
         }
     });
 }
@@ -183,12 +183,12 @@ impl Form {
         if self.pending.is_none() {
             let fields = self.fields.each_ref().map(|f| f.read(cx).text.trim().to_string());
             if !(10..=200).contains(&fields[0].chars().count()) {
-                self.message = tr("è¯·è¾å¥ 10â€200 å­çšé®é¢˜æè¿°","Enter 10â€200 characters").into();
+                self.message = tr("请输入 10–200 字的问题描述","Enter 10–200 characters").into();
                 cx.notify();
                 return;
             }
             if !valid_email(&fields[1]) {
-                self.message = tr("è¯·å¡«å™æœæˆçšé®ç®±ï¼Œæˆç™ç©º","Enter a valid email or leave blank").into();
+                self.message = tr("请填写有效的邮箱，或留空","Enter a valid email or leave blank").into();
                 cx.notify();
                 return;
             }
@@ -199,7 +199,7 @@ impl Form {
         }
         let Some(body) = self.pending.clone() else { return };
         self.busy = true;
-        self.message = tr("æ­£åœ¨ä¸Šä¼ ï¼Œè¯·å¿å³é­çªå£â€¦","Uploading â€ keep this window openâ€¦").into();
+        self.message = tr("正在上传，请勿关闭窗口…","Uploading — keep this window open…").into();
         cx.notify();
         background(cx, move || send(body), |s, result| match result {
             Ok(site) => {
@@ -209,9 +209,9 @@ impl Form {
             Err(status) => {
                 if status != 0 { s.pending = None; }
                 s.message = match status {
-                    429 => tr("æäº¤è¿äºŽé¢ç¹ï¼Œè¯·ç¨åŽåè¯","Rate limited. Try later."),
-                    0 => tr("ç»æžœæœªçŸ¥ï¼Œè¯·éè¯åŽŸæäº¤","No receipt. Retry same report."),
-                    _ => tr("æœªæäº¤ï¼Œè¯·æ£€æŸ¥åå®¹æˆç¨åŽåè¯","Check report or retry later."),
+                    429 => tr("提交过于频繁，请稍后再试","Rate limited. Try later."),
+                    0 => tr("结果未知，请重试原提交","No receipt. Retry same report."),
+                    _ => tr("未提交，请检查内容或稍后再试","Check report or retry later."),
                 }.into();
             }
         });
@@ -228,34 +228,34 @@ impl Render for Form {
         if let Some(link) = self.receipt.clone() {
             let copy = link.clone();
             return d.child(icon(34.,100.,"\u{e73e}",24.,TEAL))
-                .child(strong(txt(58.,100.,418.,tr("å·²æ¶åˆ°ä½ çšåé¦ˆ","Report received"),19.,INK)))
+                .child(strong(txt(58.,100.,418.,tr("已收到你的反馈","Report received"),19.,INK)))
                 .child(txt(20.,157.,484.,format!("#{}",self.id),14.,INK))
                 .child(at(20.,190.,484.,90.).text_color(rgb(SUB)).text_size(px(14.)).child(tr(
-                    "å³é­åè¯·ä¿å­˜ç§å¯é¾æŽ¥ï¼Œå­é¾æŽ¥å¯æŸ¥è¯¢è¿åº¦åŒç»´æŠ¤è€åžå¤ã€è¯·å¿å¬å¼€åˆäº«ã€","Save the private link before closing. Anyone with it can see progress and maintainer replies.")))
-                .child(click(button(20.,292.,216.,38.,tr("å¤åˆ¶ç§å¯é¾æŽ¥","Copy private link"),false),2,cx,move |s,_,cx|{
+                    "关闭前请保存私密链接，凭链接可查询进度和维护者回复。请勿公开分享。","Save the private link before closing. Anyone with it can see progress and maintainer replies.")))
+                .child(click(button(20.,292.,216.,38.,tr("复制私密链接","Copy private link"),false),2,cx,move |s,_,cx|{
                     cx.write_to_clipboard(ClipboardItem::new_string(copy.clone()));
-                    s.message = tr("å·²å¤åˆ¶","Copied").into();
+                    s.message = tr("已复制","Copied").into();
                     cx.notify();
                 }))
-                .child(click(button(246.,292.,220.,38.,tr("æŸ¥è¯¢è¿åº¦","Track progress"),true),3,cx,move |_,_,cx|cx.open_url(&link)))
+                .child(click(button(246.,292.,220.,38.,tr("查询进度","Track progress"),true),3,cx,move |_,_,cx|cx.open_url(&link)))
                 .child(txt(20.,360.,484.,self.message.clone(),13.,TEAL));
         }
         if self.preview {
             let logs = serde_json::to_string_pretty(&self.diagnostics).unwrap_or_default();
             return d.child(at(16.,54.,492.,445.).id("bug-log").overflow_y_scroll().overflow_x_scroll()
                 .text_color(rgb(INK)).text_size(px(12.)).line_height(px(17.)).child(logs.clone()))
-                .child(click(button(20.,514.,200.,36.,tr("å¤åˆ¶è®°å½","Copy diagnostics"),false),4,cx,move |_,_,cx|{
+                .child(click(button(20.,514.,200.,36.,tr("复制记录","Copy diagnostics"),false),4,cx,move |_,_,cx|{
                     cx.write_to_clipboard(ClipboardItem::new_string(logs.clone()));
                 }))
-                .child(click(button(350.,514.,154.,36.,tr("è¿åž","Back"),true),5,cx,|s,_,cx|{
+                .child(click(button(350.,514.,154.,36.,tr("返回","Back"),true),5,cx,|s,_,cx|{
                     s.preview = false; cx.notify();
                 }));
         }
         let count = self.fields[0].read(cx).text.chars().count();
-        d = d.child(strong(txt(20.,62.,375.,tr("é®é¢˜æè¿°","Issue description"),13.,INK)))
+        d = d.child(strong(txt(20.,62.,375.,tr("问题描述","Issue description"),13.,INK)))
             .child(txt(442.,62.,62.,format!("{count}/200"),12.,SUB))
             .child(at(20.,80.,484.,122.).child(self.fields[0].clone()))
-            .child(strong(txt(20.,224.,390.,tr("é®é¢˜æˆªå¾ï¼ˆé€å¡«ï¼","Screenshots (optional)"),13.,INK)))
+            .child(strong(txt(20.,224.,390.,tr("问题截图（选填）","Screenshots (optional)"),13.,INK)))
             .child(txt(472.,224.,32.,format!("{}/4",self.photos.len()),12.,SUB));
         for (i,p) in self.photos.iter().enumerate() {
             d = d.child(click(panel(20.+i as f32*123.,241.,114.,66.,7.,CARD)
@@ -266,10 +266,10 @@ impl Render for Form {
         if self.photos.len()<4 {
             d = d.child(click(panel(20.+self.photos.len() as f32*123.,241.,114.,66.,7.,CARD)
                 .child(icon(57.,22.,"\u{e710}",15.,TEAL))
-                .child(center(57.,45.,106.,tr("æ·»åŠ æˆªå¾","Add image"),12.,INK)),6,cx,|s,_,cx|{
+                .child(center(57.,45.,106.,tr("添加截图","Add image"),12.,INK)),6,cx,|s,_,cx|{
                     if s.busy || s.photos.len()>=4 {return;}
                     s.busy=true;
-                    s.message=tr("æ­£åœ¨æ·»åŠ æˆªå¾â€¦","Adding screenshotâ€¦").into();
+                    s.message=tr("正在添加截图…","Adding screenshot…").into();
                     cx.notify();
                     background(cx,pick,|s,result| match result {
                         Ok(Some(bytes)) => {
@@ -277,24 +277,24 @@ impl Render for Form {
                             s.photos.push(Arc::new(Image::from_bytes(ImageFormat::Jpeg,bytes)));
                         }
                         Ok(None) => (),
-                        Err(_) => s.message=tr("è¯·é€ç¨è¾ƒå°çš PNG/JPG/WebP","Choose a smaller PNG/JPG/WebP").into(),
+                        Err(_) => s.message=tr("请选用较小的 PNG/JPG/WebP","Choose a smaller PNG/JPG/WebP").into(),
                     });
                 }));
         }
         let ready = !self.diagnostics.is_null();
-        d = d.child(strong(txt(20.,328.,472.,tr("èç³»é®ç®±ï¼ˆé€å¡«ï¼","Contact email (optional)"),13.,INK)))
+        d = d.child(strong(txt(20.,328.,472.,tr("联系邮箱（选填）","Contact email (optional)"),13.,INK)))
             .child(at(20.,345.,484.,36.).child(self.fields[1].clone()))
             .child(panel(20.,396.,484.,98.,8.,CARD)
                 .child(icon(22.,24.,"\u{e9d9}",14.,TEAL))
-                .child(strong(txt(39.,24.,263.,if ready {tr("è¯Šæ­æ¥å¿ Â· å·²é™å¸¦ï¼ˆå¿ä¼ ï¼","Diagnostics attached Â· Required")} else {tr("è¯Šæ­æ¥å¿ Â· å¿ä¼ ","Diagnostics required")},13.,INK)))
+                .child(strong(txt(39.,24.,263.,if ready {tr("诊断日志 · 已附带（必传）","Diagnostics attached · Required")} else {tr("诊断日志 · 必传","Diagnostics required")},13.,INK)))
                 .child(at(15.,47.,452.,46.).text_color(rgb(SUB)).text_size(px(12.)).line_height(px(16.)).child(tr(
-                    "æäº¤æ¶å°æè¿°ã€é®ç®±ã€æˆªå¾åŒè±ææ¥å¿åè³å®˜ç½ï¼Œä¾æŽˆæƒç»´æŠ¤è€æŽæŸ¥ã€è®°å½ä¿ç™ 90 å¤©ï¼Œæˆªå¾ 30 å¤©ã€è¯·åˆé®æŒ¡ææŸä¿¡æ¯ã€",
+                    "提交时将描述、邮箱、截图和脱敏日志发至官网，供授权维护者排查。记录保留 90 天，截图 30 天。请先遮挡敏感信息。",
                     "Text, email, screenshots and redacted logs go to maintainers via Cloudflare. Reports: 90 days; images: 30 days. Hide sensitive details.")))
-                .child(click(button(322.,9.,147.,30.,if ready {tr("é¢è§ˆæ¥å¿","Review logs")} else {tr("éæ°éé","Retry capture")},false),7,cx,|s,_,cx|{
+                .child(click(button(322.,9.,147.,30.,if ready {tr("预览日志","Review logs")} else {tr("重新采集","Retry capture")},false),7,cx,|s,_,cx|{
                     if s.busy {return;}
                     if s.diagnostics.is_null() {
                         s.busy=true;
-                        s.message=tr("æ­£åœ¨æ´çè¯Šæ­è®°å½â€¦","Collecting diagnosticsâ€¦").into();
+                        s.message=tr("正在整理诊断记录…","Collecting diagnostics…").into();
                         collect(&s.live,cx);
                     } else {s.preview=true;}
                     cx.notify();
@@ -304,10 +304,10 @@ impl Render for Form {
                 .child(txt(20.,190.,484.,self.message.clone(),14.,INK)));
         }
         d = d.child(txt(20.,532.,310.,if self.message.is_empty() {
-            tr("æäº¤åŽè¯·ä¿å­˜ç§å¯æŸ¥è¯¢é¾æŽ¥","Save the private link after submission").to_owned()
+            tr("提交后请保存私密查询链接","Save the private link after submission").to_owned()
         } else {self.message.clone()},12.,SUB));
         if !self.busy && ready {
-            d = d.child(click(button(340.,513.,164.,38.,if self.pending.is_some() {tr("éè¯","Retry")} else {tr("ç¡®è®¤æäº¤","Submit report")},true),9,cx,|s,_,cx|s.submit(cx)));
+            d = d.child(click(button(340.,513.,164.,38.,if self.pending.is_some() {tr("重试","Retry")} else {tr("确认提交","Submit report")},true),9,cx,|s,_,cx|s.submit(cx)));
         }
         d
     }

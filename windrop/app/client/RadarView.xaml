@@ -172,7 +172,7 @@
           </StackPanel>
         </Button>
 
-        <!-- The request: wants to sendâ€¦, accept / decline; then receiving with a bar -->
+        <!-- The request: wants to send…, accept / decline; then receiving with a bar -->
         <Canvas x:Name="bubbleHost" Visibility="Collapsed" Panel.ZIndex="5">
           <Grid x:Name="bubble" Canvas.Left="-14" Canvas.Top="98" RenderTransformOrigin="0.5,0">
             <Grid.RenderTransform><ScaleTransform x:Name="bubbleScale"/></Grid.RenderTransform>

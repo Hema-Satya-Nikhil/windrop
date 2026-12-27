@@ -9,8 +9,8 @@ namespace Windrop;
 
 /// <summary>
 /// --update-selftest: the URLs the updater would try for each choice of the
-/// download source. Pure URL bookkeeping, no network: èªåŠ¨ starts at github.com
-/// and then walks the mirrors, å®˜æ¹æº keeps to github.com, and a mirror keeps to
+/// download source. Pure URL bookkeeping, no network: 自动 starts at github.com
+/// and then walks the mirrors, 官方源 keeps to github.com, and a mirror keeps to
 /// itself. A mirror only carries bytes; the SHA-256 still comes from GitHub.
 /// </summary>
 static class UpdateSourceSelfTest

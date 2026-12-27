@@ -58,14 +58,14 @@ static class ReceiveFileClassifier
     static readonly Dictionary<string, string[]> Names = new()
     {
         ["en"] = ["Programs", "Compressed", "Documents", "Music", "Video", "Pictures", "Others"],
-        ["zh"] = ["ç¨åº", "åŽç¼©åŒ", "ææ¡£", "éŸ³ä¹", "è§é¢", "å¾ç", "å¶ä»"],
-        ["zh-Hant"] = ["ç¨å¼", "å£ç¸®æª", "æä»¶", "éŸ³æ¨", "å½±ç", "åœç", "å¶ä»"],
-        ["ja"] = ["ãƒãƒ­ã°ãƒ©ãƒ ", "åœ§ç¸®ãƒã¡ã¤ãƒ«", "ãƒã­ãƒ¥ãƒ¡ãƒ³ãƒˆ", "éŸ³æ¥½", "åç»", "ç»åƒ", "ãã®ä»"],
-        ["ko"] = ["íë¡œê·¸ëž¨", "ìì¶ íŒŒì¼", "ë¬¸ìœ", "ìŒì", "ë™ì˜ìƒ", "ì¬ì§", "ê¸°íƒ€"],
-        ["fr"] = ["Programmes", "Archives", "Documents", "Musique", "VidÃ©os", "Images", "Autres"],
-        ["es"] = ["Programas", "Comprimidos", "Documentos", "MÃºsica", "VÃ­deos", "ImÃ¡genes", "Otros"],
-        ["ru"] = ["ÐŸÑ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ñ", "ÐÑ€ÑÐ¸Ð²Ñ", "ÐÐ¾ÐºÑƒÐ¼ÐµÐ½ÑÑ", "ÐœÑƒÐ·ÑÐºÐ°", "ÐÐ¸Ð´ÐµÐ¾", "Ð˜Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ñ", "ÐŸÑ€Ð¾ÑÐµÐµ"],
-        ["uk"] = ["ÐŸÑ€Ð¾Ð³Ñ€Ð°Ð¼Ð¸", "ÐÑ€ÑÑÐ²Ð¸", "ÐÐ¾ÐºÑƒÐ¼ÐµÐ½ÑÐ¸", "ÐœÑƒÐ·Ð¸ÐºÐ°", "ÐÑÐ´ÐµÐ¾", "ÐÐ¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð½Ñ", "ÐÐ½ÑˆÐµ"]
+        ["zh"] = ["程序", "压缩包", "文档", "音乐", "视频", "图片", "其他"],
+        ["zh-Hant"] = ["程式", "壓縮檔", "文件", "音樂", "影片", "圖片", "其他"],
+        ["ja"] = ["プログラム", "圧縮ファイル", "ドキュメント", "音楽", "動画", "画像", "その他"],
+        ["ko"] = ["프로그램", "압축 파일", "문서", "음악", "동영상", "사진", "기타"],
+        ["fr"] = ["Programmes", "Archives", "Documents", "Musique", "Vidéos", "Images", "Autres"],
+        ["es"] = ["Programas", "Comprimidos", "Documentos", "Música", "Vídeos", "Imágenes", "Otros"],
+        ["ru"] = ["Программы", "Архивы", "Документы", "Музыка", "Видео", "Изображения", "Прочее"],
+        ["uk"] = ["Програми", "Архіви", "Документи", "Музика", "Відео", "Зображення", "Інше"]
     };
 
     internal static string CategoryFolder(string root, string category, IReadOnlySet<string> reserved, string language = "en")

@@ -83,7 +83,7 @@ public sealed partial class App
             : (TrayReceiveState.Idle, air == "off" ? "" : Windrop.MainWindow.Status(air).Label);
     }
 
-    internal static string TrayHoverText(string label) => label.Length == 0 ? "Windrop" : $"Windrop â€ {label}";
+    internal static string TrayHoverText(string label) => label.Length == 0 ? "Windrop" : $"Windrop — {label}";
 
     long _trayTextAt;
 

@@ -125,9 +125,9 @@ pub async fn run() -> io::Result<()> {
     std::fs::create_dir_all(&from)?;
     std::fs::create_dir_all(&to)?;
     let data: Vec<u8> = (0..3_000_001u32).map(|i| (i % 251) as u8).collect();
-    std::fs::write(from.join("ç§ç.bin"), &data)?;
+    std::fs::write(from.join("照片.bin"), &data)?;
     std::fs::write(from.join("empty.txt"), [])?;
-    let files = Payload::Files(vec![from.join("ç§ç.bin"), from.join("empty.txt")]);
+    let files = Payload::Files(vec![from.join("照片.bin"), from.join("empty.txt")]);
     let check = |names: &[String]| -> io::Result<()> {
         let same = names.len() == 2
             && std::fs::read(to.join(&names[0]))? == data

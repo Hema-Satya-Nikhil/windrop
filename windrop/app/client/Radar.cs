@@ -289,7 +289,7 @@ public sealed class IsSet : System.Windows.Data.IValueConverter
 
 /// <summary>Windows' "Animation effects" setting: off means no looping motion.</summary>
 /// <summary>
-/// The cubic BÃ©zier curves of Windows' Fluent motion: by default "decelerate"
+/// The cubic Bézier curves of Windows' Fluent motion: by default "decelerate"
 /// (0.1, 0.9, 0.2, 1), quick out of the gate and settling softly; "standard"
 /// is (0.8, 0, 0.2, 1). Usable from XAML as an easing function.
 /// </summary>
@@ -357,7 +357,7 @@ public static class Motion
         e.BeginAnimation(UIElement.OpacityProperty, fade);
     }
 
-    /// <summary>A short swell and settle (1 â 1.15 â 1), for a moment worth noticing.</summary>
+    /// <summary>A short swell and settle (1 → 1.15 → 1), for a moment worth noticing.</summary>
     public static void Pop(FrameworkElement e)
     {
         if (Reduced) return;

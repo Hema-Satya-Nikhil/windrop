@@ -140,7 +140,7 @@ pub fn check() -> Result<()> {
     let mut shared = [0u8; 32];
     shared[32 - bytes.len()..].copy_from_slice(&bytes);
     assert_eq!(key, shared[..8]);
-    let ping = json!({"ping":{"id":"æµè¯"}});
+    let ping = json!({"ping":{"id":"测试"}});
     assert_eq!(decrypt(&key, &encrypt(&key, &ping))?, ping);
     Ok(())
 }

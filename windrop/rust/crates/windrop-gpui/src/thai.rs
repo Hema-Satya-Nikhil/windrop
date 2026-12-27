@@ -124,12 +124,12 @@ mod tests {
     use super::{break_points, has_thai, is_mark, reflow, reflow_with};
     use unicode_segmentation::UnicodeSegmentation;
 
-    const HINT: &str = "à¹€à¸¡à¸·à¹ˆà¸­à¸à¸´à¸ à¸ˆà¸°à¸£à¸±à¸šà¹à¸Ÿà¸¥à¹Œà¸ˆà¸²à¸à¸­à¸¸à¸à¸à¸£à¸à¹Œà¹ƒà¸à¸¥à¹à¹€à¸à¸µà¸¢à¸à¸à¸±à¸™à¸à¸µ";
+    const HINT: &str = "เมื่อปิด จะรับไฟล์จากอุปกรณ์ใกล้เคียงทันที";
 
     #[test]
     fn breaks_only_between_words() {
-        let text = "à¸ˆà¸²à¸à¸­à¸¸à¸à¸à¸£à¸à¹Œ";
-        assert_eq!(break_points(text), ["à¸ˆà¸²à¸".len(), text.len()]);
+        let text = "จากอุปกรณ์";
+        assert_eq!(break_points(text), ["จาก".len(), text.len()]);
     }
 
     #[test]
@@ -147,24 +147,24 @@ mod tests {
 
     #[test]
     fn missing_icu_preserves_clusters_and_blank_lines() {
-        let text = "à¸à¸´à¹à¸ðŸ©â€ðŸ»à¸\n\nà¸";
+        let text = "กิ้ข👩‍💻ค\n\nง";
         let out = reflow_with(text, |s| s.graphemes(true).count() <= 2, |_| vec![]);
-        assert_eq!(out, "à¸à¸´à¹à¸\nðŸ©â€ðŸ»à¸\n\nà¸");
+        assert_eq!(out, "กิ้ข\n👩‍💻ค\n\nง");
     }
 
     #[test]
     fn oversized_token_wraps_without_splitting_a_cluster() {
-        let text = "à¸à¹ABCDEFGHI";
-        let out = reflow_with(text, |s| s.graphemes(true).count() <= 3, |_| vec!["à¸à¹".len(), text.len()]);
-        assert_eq!(out, "à¸à¹\nABC\nDEF\nGHI");
-        assert_eq!(reflow_with("à¸à¹à¸", |_| false, |_| vec![]), "à¸à¹\nà¸");
+        let text = "ก้ABCDEFGHI";
+        let out = reflow_with(text, |s| s.graphemes(true).count() <= 3, |_| vec!["ก้".len(), text.len()]);
+        assert_eq!(out, "ก้\nABC\nDEF\nGHI");
+        assert_eq!(reflow_with("ก้ข", |_| false, |_| vec![]), "ก้\nข");
     }
 
     #[test]
     fn keeps_paragraphs_and_text_that_fits() {
-        assert_eq!(reflow("à¸«à¸™à¸¶à¹ˆà¸\nà¸ªà¸­à¸", |_| true), "à¸«à¸™à¸¶à¹ˆà¸\nà¸ªà¸­à¸");
+        assert_eq!(reflow("หนึ่ง\nสอง", |_| true), "หนึ่ง\nสอง");
         assert!(has_thai(HINT));
-        assert!(!has_thai("Wi-Fi ç¡ç·š ÎÎ»Î»Î·Î½Î¹ÎºÎ¬"));
+        assert!(!has_thai("Wi-Fi 無線 Ελληνικά"));
     }
 }
 

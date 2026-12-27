@@ -345,7 +345,7 @@ export class WifiView {
       const match = w.networks.find((n) => n.ssid === ssid);
       const sec = match ? securityLabel(match.security, match.secure) : '';
       setText(this.stateTitle, ssid);
-      setText(this.stateDetail, t('wifi.connected') + (sec ? ` Â· ${sec}` : ''));
+      setText(this.stateDetail, t('wifi.connected') + (sec ? ` · ${sec}` : ''));
     } else if (connecting) {
       setText(this.stateTitle, f('wifi.connectingTo', w.connect.ssid));
       setText(this.stateDetail, t('wifi.connecting'));
@@ -419,7 +419,7 @@ export class WifiView {
       n.secure ? h('span.nd-wifi-lock', { title: securityLabel(n.security, n.secure) }, svgEl(iconSvg('lock', 10))) : null,
       n.known ? h('span.nd-wifi-tag', null, t('wifi.savedTag')) : null,
     );
-    const sub = h('div.nd-wifi-sub', null, `${securityLabel(n.security, n.secure)} Â· ${typeof n.dbm === "number" ? n.dbm + " dBm" : n.signal + "%"}`);
+    const sub = h('div.nd-wifi-sub', null, `${securityLabel(n.security, n.secure)} · ${typeof n.dbm === "number" ? n.dbm + " dBm" : n.signal + "%"}`);
 
     let right: HTMLElement;
     if (n.connected) {

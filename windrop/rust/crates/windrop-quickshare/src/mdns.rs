@@ -203,7 +203,7 @@ mod tests {
 
     #[test]
     fn names_and_types_survive_the_records() {
-        for name in ["", "ä¹¦æˆ¿çšçµè", &"Ã©".repeat(200)] {
+        for name in ["", "书房的电脑", &"é".repeat(200)] {
             let info = endpoint_info(name, TABLET);
             let (kind, seen) = parse_endpoint_info(&info).unwrap();
             assert_eq!(kind, TABLET);

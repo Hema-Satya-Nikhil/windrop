@@ -139,8 +139,8 @@ pub fn status(s: &Value, window: Option<&Value>) -> Value {
         "radio":radio["radio"],"channel":radio["channel"],"mode":radio["effectiveMode"],
         "window":window.map(|w|&w["session"]),"local_airdrop_sent":seen("sent"),"local_airdrop_stored":seen("stored"),
         "manual":["Verify firmware and AWDL RX in one run log","Confirm peer receipt and open files","Stop AirDrop; confirm Windows Wi-Fi returns","Retest after sleep",
-            "multi_peer_switch (if available) â€ Test A -> B -> A across Apple devices without restarting",
-            "concurrent_channel_relation â€ Record AP and AWDL channels (same/cross-channel) and Windows background traffic (idle/busy)"]})
+            "multi_peer_switch (if available) — Test A -> B -> A across Apple devices without restarting",
+            "concurrent_channel_relation — Record AP and AWDL channels (same/cross-channel) and Windows background traffic (idle/busy)"]})
 }
 
 pub fn handoff(id: &str) -> Result<Value, &'static str> {

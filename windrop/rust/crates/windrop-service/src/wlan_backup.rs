@@ -421,7 +421,7 @@ pub fn selftest() {
     let b = Uuid::new_v4();
     let d = directory(&tmp.0, "A", a).unwrap();
     fs::create_dir(&d).unwrap();
-    let n = "../å®¶&";
+    let n = "../家&";
     let save = |id| {
         snapshot(
             &d,

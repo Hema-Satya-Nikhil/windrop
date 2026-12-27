@@ -1300,9 +1300,9 @@ cQ+AqXiXJedm8IsArr8jLAHAoB0y/NfWGojj+y/AwUbWa882LFxVb3r0qzrnyf8R
 
     #[test]
     fn decodes_quoted_printable_utf8_and_soft_breaks() {
-        // "å¼ ä¸" in UTF-8 is E5 BC A0 E4 B8 89.
+        // "张三" in UTF-8 is E5 BC A0 E4 B8 89.
         let encoded = "=E5=BC=A0=\r\n=E4=B8=89";
-        assert_eq!(decode_quoted_printable(encoded), "å¼ ä¸");
+        assert_eq!(decode_quoted_printable(encoded), "张三");
 
         // Mixed ASCII + soft break with LF + lowercase hex.
         assert_eq!(decode_quoted_printable("hello=20=\nworld=21"), "hello world!");
@@ -1333,7 +1333,7 @@ cQ+AqXiXJedm8IsArr8jLAHAoB0y/NfWGojj+y/AwUbWa882LFxVb3r0qzrnyf8R
 
         let cards = parse_vcards(vcf);
         assert_eq!(cards.len(), 2);
-        assert_eq!(cards[0].full_name.as_deref(), Some("å¼ ä¸"));
+        assert_eq!(cards[0].full_name.as_deref(), Some("张三"));
         assert_eq!(cards[0].emails, vec!["Friend@example.test"]);
         assert_eq!(cards[0].phones, vec!["tel:+1-416-555-0123;ext=42"]);
 
@@ -1353,10 +1353,10 @@ cQ+AqXiXJedm8IsArr8jLAHAoB0y/NfWGojj+y/AwUbWa882LFxVb3r0qzrnyf8R
 
     #[test]
     fn reads_vcf_lines_with_multi_byte_text_at_any_offset() {
-        for name in ["çŽå°æ˜Ž", "ZoÃ« MÃ¼ller", "açŽå°æ˜Ž", "abçŽå°æ˜Ž", "ðŸ˜€ Bob"] {
+        for name in ["王小明", "Zoë Müller", "a王小明", "ab王小明", "😀 Bob"] {
             let vcf = format!(
                 "BEGIN:VCARD\r\nVERSION:3.0\r\nN:{name};;;;\r\nFN:{name}\r\nORG:{name}\r\n\
-                 TEL:çµè¯ 138-0013-8000\r\nEMAIL:friend@example.test\r\nend:vcard\r\n"
+                 TEL:电话 138-0013-8000\r\nEMAIL:friend@example.test\r\nend:vcard\r\n"
             );
             let result = read_contacts_vcf_str(&vcf, "86");
             assert_eq!(result.people, 1);

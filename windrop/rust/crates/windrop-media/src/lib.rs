@@ -317,7 +317,7 @@ mod tests {
         );
         assert_eq!(
             preview::parse_bilibili_title(
-                r#"<head><meta property="og:title" content="Test Video_åå©åå©_bilibili"></head>"#
+                r#"<head><meta property="og:title" content="Test Video_哔哩哔哩_bilibili"></head>"#
             )
             .as_deref(),
             Some("Test Video")

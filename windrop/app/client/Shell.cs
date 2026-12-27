@@ -28,7 +28,7 @@ public static class Shell
     /// Per-user registrations, safe to repeat at every start:
     /// the Windrop: protocol that notification buttons use, the localized
     /// context-menu label, starting with Windows, Send To, and the Explorer
-    /// "ç¨ Windrop åé€" entry (sparse package primary, classic registry keys
+    /// "用 Windrop 发送" entry (sparse package primary, classic registry keys
     /// only as fallback so classic menus never show duplicate entries).
     /// </summary>
     public static void Register(bool startWithWindows)
@@ -457,7 +457,7 @@ public static class Shell
         return error;
     }
 
-    /// <summary>"iPhone æƒ³åé€ 2 å¼ ç§ç" with optional FileIcon hero preview and æŽ¥å / æ€»æ˜¯æŽ¥å / æç».</summary>
+    /// <summary>"iPhone 想发送 2 张照片" with optional FileIcon hero preview and 接受 / 总是接受 / 拒绝.</summary>
     public static void AskToast(string id, string sender, string what, string? heroImagePath = null, bool allowAlways = true,
                                 string protocol = "AirDrop")
     {

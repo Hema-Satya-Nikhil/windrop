@@ -1190,7 +1190,7 @@ mod tests {
             let holder = send_holder.clone();
             Box::pin(async move {
                 writes.lock().unwrap().push(mode.clone());
-                // Buffered snapshot arrives before the write completes â€ must NOT confirm.
+                // Buffered snapshot arrives before the write completes — must NOT confirm.
                 if mode == "off" {
                     let sel = holder.lock().unwrap().clone();
                     if let Some(s) = sel {

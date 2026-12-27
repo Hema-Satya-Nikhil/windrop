@@ -298,7 +298,7 @@ mod tests {
             json!({
                 "schemaVersion": 3,
                 "id": "studio",
-                "name": {"en": "Studio", "zh": "å·¥ä½œå®¤"},
+                "name": {"en": "Studio", "zh": "工作室"},
                 "accent": {"light": "#10776D"},
                 "layout": {
                     "rail": "right",

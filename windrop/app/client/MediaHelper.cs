@@ -633,7 +633,7 @@ public static partial class MediaHelper
             }
             if (!string.IsNullOrEmpty(title))
             {
-                foreach (var suffix in new[] { "_åå©åå©_bilibili", "-åå©åå©", " - åå©åå©", "_bilibili" })
+                foreach (var suffix in new[] { "_哔哩哔哩_bilibili", "-哔哩哔哩", " - 哔哩哔哩", "_bilibili" })
                 {
                     if (title.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
                     {
@@ -641,7 +641,7 @@ public static partial class MediaHelper
                         break;
                     }
                 }
-                if (title.Length == 0 || title.Contains("è§é¢åŽ»åªäºå¢", StringComparison.Ordinal) || title.StartsWith("åå©åå©", StringComparison.Ordinal))
+                if (title.Length == 0 || title.Contains("视频去哪了呢", StringComparison.Ordinal) || title.StartsWith("哔哩哔哩", StringComparison.Ordinal))
                     title = null;
             }
 

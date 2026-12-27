@@ -1,5 +1,5 @@
 ﻿// SPDX-License-Identifier: GPL-2.0-only
-// Windrop's entry in the Windows 11 Explorer context menu ("ç”¨ Windrop å‘é€"
+// Windrop's entry in the Windows 11 Explorer context menu ("用 Windrop 发送"
 // on the first level, not under "Show more options"). Windows 11 only shows
 // verbs from packaged apps there, so this IExplorerCommand is declared by a
 // sparse package (installer\sparse\AppxManifest.xml) whose external location
@@ -44,18 +44,18 @@ static HRESULT menu_title(LPWSTR *name)
     DWORD size = sizeof v;
     if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\Windrop", L"Language", RRF_RT_REG_SZ, nullptr, v, &size) == ERROR_SUCCESS)
     {
-        if (lstrcmpW(v, L"zh") == 0) return SHStrDupW(L"ç”¨ Windrop å‘é€", name);
+        if (lstrcmpW(v, L"zh") == 0) return SHStrDupW(L"用 Windrop 发送", name);
         if (lstrcmpW(v, L"en") == 0) return SHStrDupW(L"Send with Windrop", name);
     }
     LANGID lang = GetUserDefaultUILanguage();
     switch (PRIMARYLANGID(lang))
     {
         case LANG_CHINESE: return SHStrDupW(SUBLANGID(lang) == SUBLANG_CHINESE_SIMPLIFIED ||
-            SUBLANGID(lang) == SUBLANG_CHINESE_SINGAPORE ? L"ç”¨ Windrop å‘é€" : L"ä½¿ç”¨ Windrop å‚³é€", name);
+            SUBLANGID(lang) == SUBLANG_CHINESE_SINGAPORE ? L"用 Windrop 发送" : L"使用 Windrop 傳送", name);
         case LANG_FRENCH: return SHStrDupW(L"Envoyer avec Windrop", name);
         case LANG_SPANISH: return SHStrDupW(L"Enviar con Windrop", name);
-        case LANG_KOREAN: return SHStrDupW(L"Windropìœ¼ë¡œ ë³´ë‚´ê¸°", name);
-        case LANG_JAPANESE: return SHStrDupW(L"Windropã§é€ä¿¡", name);
+        case LANG_KOREAN: return SHStrDupW(L"Windrop으로 보내기", name);
+        case LANG_JAPANESE: return SHStrDupW(L"Windropで送信", name);
         default: return SHStrDupW(L"Send with Windrop", name);
     }
 }

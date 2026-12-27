@@ -938,7 +938,7 @@ mod tests {
     const V2_PLUGIN_JSON: &str = r#"{
       "api": 2,
       "id": "org.example.echo",
-      "name": { "en": "Echo Share", "zh": "åžå£°äºä¼ " },
+      "name": { "en": "Echo Share", "zh": "回声互传" },
       "description": "A sample",
       "version": "1.0.0",
       "kind": "transport",

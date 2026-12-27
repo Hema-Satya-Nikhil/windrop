@@ -96,7 +96,7 @@ def main():
     outbox.mkdir()
     small = outbox / 'hello.txt'
     small.write_text('Windrop loopback\n', encoding='utf-8')
-    big = outbox / 'çŒ« æµè¯ file.bin'
+    big = outbox / '猫 测试 file.bin'
     big.write_bytes(os.urandom(3 * 1024 * 1024))
     icon = base64.b64encode(b'\xff\xd8\xff\xe0' + os.urandom(2000)).decode()
 

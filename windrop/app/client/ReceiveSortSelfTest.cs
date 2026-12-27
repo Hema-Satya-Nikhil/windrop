@@ -27,7 +27,7 @@ static class ReceiveSortSelfTest
             Check(JsonSerializer.Deserialize<Settings>(json)!.SortReceivedFiles, "setting round trip");
             foreach (var (name, category) in new[] {
                 ("image.HEIC", "Pictures"), ("app.apk", "Programs"), ("a.zip", "Compressed"),
-                ("éŸ³é¢.m4a", "Music"), ("clip.mov", "Video"), ("readme.txt", "Documents"),
+                ("音频.m4a", "Music"), ("clip.mov", "Video"), ("readme.txt", "Documents"),
                 ("page.HTML", "Documents"), ("table.tsv", "Documents"), ("clip.ts", "Others"),
                 ("file.key", "Others"), ("sound.ogg", "Music"), ("voice.amr", "Music"),
                 ("app.HAP", "Programs"), ("contact.vcf", "Documents"), ("event.ics", "Documents"),
@@ -51,8 +51,8 @@ static class ReceiveSortSelfTest
 
             var reserved = ReceiveFileClassifier.SpecialFolders();
             foreach (var (code, expectedName) in new[] {
-                ("zh", "å¾ç"), ("zh-Hant", "åœç"), ("ja", "ç»åƒ"), ("ko", "ì¬ì§"),
-                ("fr", "Images"), ("es", "ImÃ¡genes"), ("ru", "Ð˜Ð·Ð¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð¸Ñ"), ("uk", "ÐÐ¾Ð±Ñ€Ð°Ð¶ÐµÐ½Ð½Ñ") })
+                ("zh", "图片"), ("zh-Hant", "圖片"), ("ja", "画像"), ("ko", "사진"),
+                ("fr", "Images"), ("es", "Imágenes"), ("ru", "Изображения"), ("uk", "Зображення") })
             {
                 var dir = Path.Combine(root, code);
                 string Choose(string lang) => ReceiveFileClassifier.CategoryFolder(dir, "Pictures", reserved, lang);
@@ -106,7 +106,7 @@ static class ReceiveSortSelfTest
                 && File.ReadAllText(race[0][0]) == "race.jpg" && File.ReadAllText(race[1][0]) == "race (1).jpg"
                 && File.ReadAllText(old) == Path.Combine("Pictures", "race.jpg"), "parallel numbering");
 
-            var longName = new string('x', 246) + "ðŸ·abc.jpg";
+            var longName = new string('x', 246) + "📷abc.jpg";
             var original = Put(Path.Combine("Pictures", longName));
             var large = new List<string> { Put(longName) };
             ReceiveFileClassifier.Organize(root, large[0], large, false, reserved);

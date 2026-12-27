@@ -1029,7 +1029,7 @@ fn rtl_fragmented_dma() {
     s.tick(t);
     assert!(s.lock().rt.retry_at.is_none());
     s.lock().rt.retries = 5;
-    h.line("devourer [E] PcieTransport: could not get 6 locked 2 MiB blocks within 36 address bits with 1 of them, or as many single pages, below 4 GiB â€ free memory is too fragmented; try after a reboot");
+    h.line("devourer [E] PcieTransport: could not get 6 locked 2 MiB blocks within 36 address bits with 1 of them, or as many single pages, below 4 GiB — free memory is too fragmented; try after a reboot");
     s.tick(t + sec(1));
     assert_eq!(s.snapshot()["detail"], crate::control_parser::FRAGMENTED_DMA);
     assert!(s.lock().rt.dma_until.is_some());

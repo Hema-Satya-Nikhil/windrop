@@ -353,7 +353,7 @@ mod tests {
     fn mixed_text_is_not_a_shortcut() {
         let dir = test_dir("mixed");
         let file = dir.join("share.txt");
-        for s in ["æ é¢˜ https://example.com/", "https://example.com/a åŽè®°",
+        for s in ["标题 https://example.com/", "https://example.com/a 后记",
                   "https://a.example/\r\nhttps://b.example/"] {
             fs::write(&file, s).unwrap();
             assert_eq!(TransferHistory::try_read_url_file(&file), "");

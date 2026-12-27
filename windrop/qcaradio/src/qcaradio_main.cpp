@@ -188,7 +188,7 @@ int run_probe_dma() {
     }
   }
 
-  /* Test 2: NONPAGED_LARGE alone (devourer style) â€” ask 1 block first to check unit, then scan. */
+  /* Test 2: NONPAGED_LARGE alone (devourer style) — ask 1 block first to check unit, then scan. */
   {
     MEM_EXTENDED_PARAMETER p{};
     p.Type = MemExtendedParameterAttributeFlags;

@@ -87,7 +87,7 @@ impl Engine {
             Some("headless" | "server") => "Server",
             _ => "Computer",
         };
-        let model = format!("LocalSend Â· {}", label(&info["deviceModel"], kind));
+        let model = format!("LocalSend · {}", label(&info["deviceModel"], kind));
         let id = old.map_or_else(|| format!("{PEER_PREFIX}{fp}"), |p| p.id.clone());
         let endpoint = Endpoint {
             https,

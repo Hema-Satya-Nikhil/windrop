@@ -221,7 +221,7 @@ public partial class WifiWindow : Window
             var sec = SecurityText((string?)(o["networks"] as JsonArray)?.OfType<JsonObject>()
                 .FirstOrDefault(n => (string?)n["ssid"] == ssid)?["security"] ?? "");
             StateTitle.Text = ssid;
-            StateDetail.Text = L.T("wifi.connected") + (sec == "" ? "" : " Â· " + sec);
+            StateDetail.Text = L.T("wifi.connected") + (sec == "" ? "" : " · " + sec);
             stateBrush = "Success";
         }
         else if (ssid != "" && wifi != "")
@@ -359,7 +359,7 @@ public partial class WifiWindow : Window
             title.Children.Add(tag);
         }
         text.Children.Add(title);
-        var sub = new TextBlock { Text = SecurityText(sec) + $" Â· {dbm} dBm", FontSize = 11 };
+        var sub = new TextBlock { Text = SecurityText(sec) + $" · {dbm} dBm", FontSize = 11 };
         sub.SetResourceReference(TextBlock.ForegroundProperty, "Text3");
         text.Children.Add(sub);
         line.Children.Add(text);

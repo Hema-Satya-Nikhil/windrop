@@ -188,7 +188,7 @@ enum Panel {
     Expand,
     Staged,
 }
-// Staged-panel chip grid (WPF StagedChipsList): up to 6 chips, two per row, each with a Ã.
+// Staged-panel chip grid (WPF StagedChipsList): up to 6 chips, two per row, each with a ×.
 const CHIP_MAX: usize = 6;
 const CHIP_W: f32 = 190.;
 const CHIP_H: f32 = 22.;
@@ -251,7 +251,7 @@ impl Popup {
                 },
                 L::t("tray.autoAccept")
             ),
-            L::t("tray.mode") + "   ›",
+            L::t("tray.mode") + "   ‹",
             L::t("wifi.tray"),
             L::t("tray.settings"),
             L::t("tray.report"),
@@ -279,7 +279,7 @@ impl Popup {
                     menu_rows.insert(
                         5 + extra.len(),
                         format!(
-                            "{}{} Â· {}",
+                            "{}{} · {}",
                             if item.checked { "✓ " } else { "" },
                             group.display_name,
                             item.label
@@ -422,7 +422,7 @@ impl Popup {
                     30
                 });
             }
-            // Staged chips: the right-hand Ã removes that one path, the rest keeps the panel open.
+            // Staged chips: the right-hand × removes that one path, the rest keeps the panel open.
             for (i, cx, cy, cw, ch) in self.chips() {
                 if x >= cx && x < cx + cw && y >= cy && y < cy + ch {
                     return Some(if x >= cx + cw - CHIP_REMOVE_W {
@@ -682,7 +682,7 @@ impl Popup {
                     let summary = if self.snap.staged.is_empty() {
                         L::t("drag.appendHint")
                     } else {
-                        format!("{}  Â·  {}", file, self.snap.staged.len())
+                        format!("{}  ·  {}", file, self.snap.staged.len())
                     };
                     label(
                         &summary,
@@ -695,7 +695,7 @@ impl Popup {
                     fill(288., 68., 60., 26., 6., fg.with_alpha(0.06));
                     mid(&L::t("drag.add"), 288., 66., 60., 30., fg);
                     mid(&L::t("send.clear"), 352., 66., 48., 30., muted);
-                    // Chips: one per staged path, red when the path no longer resolves; Ã removes that path.
+                    // Chips: one per staged path, red when the path no longer resolves; × removes that path.
                     let error = theme.error;
                     for (i, cx, cy, cw, ch) in self.chips() {
                         let path = &self.snap.staged[i];
@@ -1503,7 +1503,7 @@ pub fn snapshot(
         popup.selected.push("0".into());
     }
     if name.ends_with("-pinned") {
-        popup.rows[0].push_str(" Â· ðŸŒ");
+        popup.rows[0].push_str(" · 📌");
     }
     let (bmp, rt) = env.create_wic_target(popup.width as u32, popup.height as u32, 96.)?;
     unsafe {

@@ -308,7 +308,7 @@ impl Access {
                 Ok(json!({"verified":true, "report":text,
                     "path":format!(r"%LOCALAPPDATA%\Windrop\reports\{name}"),
                     "open_with":format!(r#"notepad.exe "%LOCALAPPDATA%\Windrop\reports\{name}""#),
-                    "next":"å¤åˆ¶ open_with æ´è¡Œï¼ŒæŒ Win+Rï¼Œç²˜è´´åŽåžè½¦ã€è®°äºæœ¬æå¼€åŽæŒ Ctrl+Aã€Ctrl+C å¤åˆ¶æŠ¥åŠã€"}))
+                    "next":"复制 open_with 整行，按 Win+R，粘贴后回车。记事本打开后按 Ctrl+A、Ctrl+C 复制报告。"}))
             }
             "repair_discovery" => {
                 if busy || s.wifi["modeChanging"] == true {
@@ -536,9 +536,9 @@ mod tests {
     #[test]
     fn report_is_readable_and_never_overwritten() {
         let dir = tempfile::tempdir().unwrap();
-        save_text(dir.path(), "report.md", "æŠ¥åŠ").unwrap();
+        save_text(dir.path(), "report.md", "报告").unwrap();
         assert!(save_text(dir.path(), "report.md", "other").is_err());
-        assert_eq!(std::fs::read_to_string(dir.path().join("report.md")).unwrap(),"æŠ¥åŠ");
+        assert_eq!(std::fs::read_to_string(dir.path().join("report.md")).unwrap(),"报告");
     }
     #[test]
     fn closed_and_readonly_are_enforced() {
@@ -677,9 +677,9 @@ pub(super) async fn exercise(
     assert!(file["path"].as_str().unwrap().starts_with(r"%LOCALAPPDATA%\Windrop\reports\"));
     assert!(file["path"].as_str().unwrap().ends_with(".md"));
     let report = file["report"].as_str().unwrap();
-    assert!(report.contains("CurrentBuildNumber") && report.contains("æœ¬æ¬¡ä¼šè¯çšæä½œåŒç»æžœ"));
+    assert!(report.contains("CurrentBuildNumber") && report.contains("本次会话的操作和结果"));
     assert!(report.contains("localsend") && report.contains("GetIfTable2"));
-    assert!(!report.contains("åˆæ­¥åˆ¤æ­") && !report.contains("NetCfgInstanceId"));
+    assert!(!report.contains("初步判断") && !report.contains("NetCfgInstanceId"));
     assert!(brief["next"].as_str().unwrap().contains("1137780084"));
     assert!(parse(call("diagnose",json!({})))["initial_analysis"]["check"].is_string());
     let params = json!({"protocol":"localsend"});

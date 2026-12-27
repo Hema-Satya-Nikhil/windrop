@@ -108,7 +108,7 @@ public sealed partial class App
                 if (text.Length == 0) { engine.Reply(seq, false, "text is missing"); return; }
                 try { Clipboard.SetText(text); }
                 catch (ExternalException) { engine.Reply(seq, false, "the clipboard is busy"); return; }
-                Shell.PluginToast(who, L.T("plugin.copied"), text.Length > 80 ? text[..80] + "â€¦" : text);
+                Shell.PluginToast(who, L.T("plugin.copied"), text.Length > 80 ? text[..80] + "…" : text);
                 engine.Reply(seq, true);
                 return;
             }
@@ -435,7 +435,7 @@ public sealed partial class App
     /// <summary>
     /// A file that cannot be sent gets the app's own warning card, with the
     /// reason and the accepted object type, instead of a Win32 message box or
-    /// a bare "åé€å¤±è´¥ Â· not_a_file" status.
+    /// a bare "发送失败 · not_a_file" status.
     /// </summary>
     internal static void ShowSendError(SendProblem problem)
     {
@@ -593,7 +593,7 @@ public sealed partial class App
             if (sortFiles && built.records.Count == 1 && first.Paths.Count > 0)
                 folder = Path.GetDirectoryName(first.Paths[0]) ?? folder;
             var body = built.records.Count == 1
-                ? (first.SizeText.Length > 0 ? $"{first.Name} Â· {first.SizeText}" : first.Name)
+                ? (first.SizeText.Length > 0 ? $"{first.Name} · {first.SizeText}" : first.Name)
                 : L.F("send.summary", first.Name, built.records.Count, built.records.Count - 1);
             if (built.records.Count > 1)
             {

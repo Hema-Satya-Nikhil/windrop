@@ -68,169 +68,169 @@ pub fn analysis(s: &Value) -> Value {
         .and_then(|e| e["category"].as_str());
     let (observed, assessment, check) = match stage {
         "declined" => (
-            "åé€è¯·æ±è¢«æç»",
-            "å·²åˆ°è¾¾æŽ¥æ¶ç¡®è®¤é˜¶æ®µ",
-            "è®©å¯¹ç«¯ç¡®è®¤æŽ¥æ¶ï¼Œåè¯ä¸€ä¸ªå°æä»¶ã€",
+            "发送请求被拒绝",
+            "已到达接收确认阶段",
+            "让对端确认接收，再试一个小文件。",
         ),
         "cancelled" | "rx-cancelled" => (
-            "ä¼ è¾å·²åæ¶ˆ",
-            "æœ¬æ¬¡è®°å½ä¸è¶³ä»¥åˆ¤æ­è¿žæŽ¥æéšœ",
-            "ç¡®è®¤åªä¸€ç«¯åæ¶ˆï¼Œåéè¯ä¸€æ¬¡ã€",
+            "传输已取消",
+            "本次记录不足以判断连接故障",
+            "确认哪一端取消，再重试一次。",
         ),
         "failed" if cause == Some("certificate") => (
-            "åé€å¤±è´¥ï¼ŒåŒåè®®é™è¿æœè¯ä¹¦é™è¯¯",
-            "å¯èƒ½å¡åœ¨å®å¨æ¡æé˜¶æ®µ",
-            "æ ¸å¯¹ä¸¤ç«¯çˆæœ¬åŒç³»ç»Ÿæ¶é´ï¼Œç¨åŒä¸€å¯¹ç«¯éè¯ã€",
+            "发送失败，同协议附近有证书错误",
+            "可能卡在安全握手阶段",
+            "核对两端版本和系统时间，用同一对端重试。",
         ),
         "failed" if cause == Some("timeout") => (
-            "åé€å¤±è´¥ï¼ŒåŒåè®®é™è¿æœè¶æ¶è®°å½",
-            "å¯¹ç«¯ååºå¯èƒ½è¶æ¶",
-            "è®©å¯¹ç«¯ä¿æŒåå°ï¼Œååä¸€ä¸ªå°æä»¶ã€",
+            "发送失败，同协议附近有超时记录",
+            "对端响应可能超时",
+            "让对端保持前台，再发一个小文件。",
         ),
         "failed" if cause == Some("storage") => (
-            "åé€å¤±è´¥ï¼ŒåŒåè®®é™è¿æœç©ºé´ä¸è¶³è®°å½",
-            "å¯èƒ½æ²¡æœè¶³å¤Ÿçšå­˜å¨ç©ºé´",
-            "æ ¸å¯¹æŽ¥æ¶ç®å½æ€åœ¨ç£ç˜çšå©ä½™ç©ºé´ã€",
+            "发送失败，同协议附近有空间不足记录",
+            "可能没有足够的存储空间",
+            "核对接收目录所在磁盘的剩余空间。",
         ),
         "failed" if cause == Some("permission") => (
-            "åé€å¤±è´¥ï¼ŒåŒåè®®é™è¿æœæƒé™é™è¯¯",
-            "æä»¶è®¿é®å¯èƒ½è¢«æç»",
-            "æ ¸å¯¹æºæä»¶è¯»åæƒé™åŒæŽ¥æ¶ç®å½å™å¥æƒé™ã€",
+            "发送失败，同协议附近有权限错误",
+            "文件访问可能被拒绝",
+            "核对源文件读取权限和接收目录写入权限。",
         ),
         "failed" if nearby_signal("rx_ba_restore_failed", 1) => (
-            "åé€å¤±è´¥ï¼ŒåŒæ¶é´æ®µæ çº¿çµæŽ¥æ¶ç«¯ Block Ack æ¢å¤å¤±è´¥",
-            "åˆæ¢å¯¹ç«¯åŽåŒæ¹çšæŽ¥æ¶èšåˆçŠ¶æ€å¯èƒ½å¤±æ­¥",
-            "åˆæ¢å¯¹ç«¯ååˆåžï¼Œæ¯è¾ƒç«å³éè¯ä¸Žç­å¾çº¦ä¸€åˆéŸåŽçšç»æžœã€",
+            "发送失败，同时间段无线电接收端 Block Ack 恢复失败",
+            "切换对端后双方的接收聚合状态可能失步",
+            "切换对端再切回，比较立即重试与等待约一分钟后的结果。",
         ),
         "failed" => (
-            "åé€å¤±è´¥",
-            "éœ€è¦åŒºåˆè¿žæŽ¥å¤±è´¥åŒä¼ è¾ä¸­æ­",
-            "å¯¹ç§åŒä¸€æ¶æ®µçšæ¥å¿åˆç±»ï¼Œç¡®è®¤å¯¹ç«¯æ˜¯å¦åºçŽ°æŽ¥æ¶æç¤ºã€",
+            "发送失败",
+            "需要区分连接失败和传输中断",
+            "对照同一时段的日志分类，确认对端是否出现接收提示。",
         ),
         "rx-auth-timeout" => (
-            "æŽ¥æ¶ç«¯ç™»å½è¶æ¶",
-            "ä¼šè¯æœªå®Œæˆè®¤è¯",
-            "éæ°è¿žæŽ¥å¯¹ç«¯ï¼Œè§å¯Ÿæ˜¯å¦å®Œæˆç™»å½ã€",
+            "接收端登录超时",
+            "会话未完成认证",
+            "重新连接对端，观察是否完成登录。",
         ),
         "rx-port-timeout" | "rx-udp-timeout" | "rx-setup-error" => (
-            "æŽ¥æ¶ä¼šè¯å»ºç«å¼å¸¸",
-            "æ°æ®é€šéå¯èƒ½æœªå»ºç«",
-            "è®©ä¸¤ç«¯è¿žæŽ¥åŒä¸€éžéšç¦»ç½ç»œï¼Œååä¸€ä¸ªå°æä»¶ã€",
+            "接收会话建立异常",
+            "数据通道可能未建立",
+            "让两端连接同一非隔离网络，再发一个小文件。",
         ),
         "rx-declined" => (
-            "å·²æç»æŽ¥æ¶è¯·æ±",
-            "å·²åˆ°è¾¾æŽ¥æ¶ç¡®è®¤é˜¶æ®µ",
-            "ç¡®è®¤æ˜¯å¦ç±æŽ¥æ¶ç«¯ä¸»åŠ¨æç»ã€",
+            "已拒绝接收请求",
+            "已到达接收确认阶段",
+            "确认是否由接收端主动拒绝。",
         ),
         "tx-gatt-error" => (
-            "åé€æ¶èç™ GATT è¿žæŽ¥æˆæŸ¥è¯¢å¤±è´¥",
-            "å°šæœªè¿å¥ Wi-Fi ç´è¿žé˜¶æ®µï¼Œä¸èƒ½ä»å­è¿™æ¡è®°å½åˆ¤æ­æ˜¯åªä¸ªèç™æŽ§åˆ¶å™¨",
-            "ç¡®è®¤å¯¹ç«¯ä»åœ¨äºä¼ é¡µé¢ï¼Œæ ¸å¯¹ä¸¤ç«¯èç™çŠ¶æ€ã€",
+            "发送时蓝牙 GATT 连接或查询失败",
+            "尚未进入 Wi-Fi 直连阶段，不能仅凭这条记录判断是哪个蓝牙控制器",
+            "确认对端仍在互传页面，核对两端蓝牙状态。",
         ),
         "lost" => (
-            "æŽ¥æ¶æœªå®Œæˆ",
-            "å½åè®°å½æœªæŒæ˜Žä¸­æ­åŽŸå ",
-            "æ ¸å¯¹æŽ¥æ¶æç¤ºä¸ŽåŒä¸€æ¶æ®µçšæ¥å¿åˆç±»ã€",
+            "接收未完成",
+            "当前记录未指明中断原因",
+            "核对接收提示与同一时段的日志分类。",
         ),
         stage if stage.starts_with("rx-") && stage.ends_with("-error") => (
-            "æŽ¥æ¶é˜¶æ®µåºé™",
-            "éœ€è¦æ ¸å¯¹æŽ¥æ¶å¤±è´¥çšå·ä½é˜¶æ®µ",
-            "åœ¨æœ€è¿äºä»¶ä¸­æŸ¥çœå¯¹åºçš rx é˜¶æ®µã€",
+            "接收阶段出错",
+            "需要核对接收失败的具体阶段",
+            "在最近事件中查看对应的 rx 阶段。",
         ),
         stage if stage.starts_with("tx-") && stage.ends_with("-error") => (
-            "åé€é˜¶æ®µåºé™",
-            "éœ€è¦æ ¸å¯¹åé€å¤±è´¥çšå·ä½é˜¶æ®µ",
-            "åœ¨æœ€è¿äºä»¶ä¸­æŸ¥çœå¯¹åºçš tx é˜¶æ®µã€",
+            "发送阶段出错",
+            "需要核对发送失败的具体阶段",
+            "在最近事件中查看对应的 tx 阶段。",
         ),
         "asking" | "offered" => (
-            "æœ€è¿äºä»¶æ˜¯æŽ¥æ¶è¯·æ±",
-            "å°šæœªçœåˆ°æœ¬æ¬¡ä¼ è¾çšå®Œæˆè®°å½",
-            "ç¡®è®¤æŽ¥æ¶ç«¯æœæ²¡æœå¼¹åºæç¤ºå¹¶æŽ¥åã€",
+            "最近事件是接收请求",
+            "尚未看到本次传输的完成记录",
+            "确认接收端有没有弹出提示并接受。",
         ),
         "tx" | "rx" => (
-            "æœ€è¿äºä»¶æ˜¯ä¼ è¾è¿åº¦",
-            "ä»å­è¿åº¦ä¸èƒ½åˆ¤æ­æ˜¯å¦ä¸­æ­",
-            "åæ¬¡è¯»åä¼ è¾å­èŠæ°ï¼Œç¡®è®¤æ˜¯å¦ç»§ç»­å¢žåŠ ã€",
+            "最近事件是传输进度",
+            "仅凭进度不能判断是否中断",
+            "再次读取传输字节数，确认是否继续增加。",
         ),
         "sent" if nearby_signal("tx_ba_fallback", 1) => (
-            "æœ€è¿ä¸€æ¬¡ AirDrop åé€å·²å®Œæˆï¼ŒåŒæœŸåé€ç«¯ Block Ack èšåˆåžé€€æˆåœæ»ž",
-            "åé€é€Ÿåº¦å¯èƒ½åé™äºŽåå¸§ä¼ è¾é€ŸçŽ",
-            "ååŒä¸€å¯¹ç«¯éåæä»¶ï¼Œæ£€æŸ¥èšåˆæ˜¯å¦æ¢å¤ã€Block Ack è®¡æ°æ˜¯å¦ç»§ç»­å¢žé¿ã€",
+            "最近一次 AirDrop 发送已完成，同期发送端 Block Ack 聚合回退或停滞",
+            "发送速度可能受限于单帧传输速率",
+            "向同一对端重发文件，检查聚合是否恢复、Block Ack 计数是否继续增长。",
         ),
         "sent" | "stored" if nearby_signal("awdl_yield_bursts", 3) => (
-            "æœ€è¿ä¸€æ¬¡ AirDrop ä¼ è¾å·²å®Œæˆï¼ŒåŒæœŸ AWDL é¢ç¹ä¸º Windows æµéè®©åºåé€æ¶æ®µ",
-            "å¯ç¨åé€æ¶é´ç¼©çŸ­ï¼Œå¯èƒ½é™åˆ¶å¹¶åæ¨¡å¼ï¼ˆConcurrentï¼çšåžåé",
-            "æšåœåŽå°åŒæ­¥åŒä¸è½½ï¼Œåå¯¹æ¯åŒä¿¡éå¹¶åæ¨¡å¼æˆæŒéœ€æ¨¡å¼ï¼ˆOn-Demandï¼ä¸çšé€Ÿåº¦ã€",
+            "最近一次 AirDrop 传输已完成，同期 AWDL 频繁为 Windows 流量让出发送时段",
+            "可用发送时间缩短，可能限制并发模式（Concurrent）的吞吐量",
+            "暂停后台同步和下载，再对比同信道并发模式或按需模式（On-Demand）下的速度。",
         ),
         "sent" | "stored" => (
-            "æœ€è¿ä¸€æ¬¡æ¶åå·²å®Œæˆ",
-            "è¿™æ¡è®°å½æœªæ˜¾ç¤ºå¤±è´¥",
-            "æŒæéšœæ¶é´åŒæ¶åæ¹åæŸ¥æ¾å¤±è´¥è®°å½ã€",
+            "最近一次收发已完成",
+            "这条记录未显示失败",
+            "按故障时间和收发方向查找失败记录。",
         ),
         _ if s["service_connected"] != false
             && r["radio"] != "on"
             && has_signal("fw_nvm_or_boot_failed", 1) =>
         {
             (
-                "è¿æœŸæœæ çº¿çµå¯åŠ¨å¤±è´¥è®°å½",
-                "å¯èƒ½å¡åœ¨åºä»¶å¯åŠ¨æˆ NVM è¯»åé˜¶æ®µ",
-                "æ ¸å¯¹å®Œæ´ç¡¬ä»¶ IDã€åºä»¶çˆæœ¬åŒæ¿çº§æ°æ®æ˜¯å¦åŒ¹éï¼Œå¹¶ç¡®è®¤éè¯åŽæ˜¯å¦å°±ç»ªã€",
+                "近期有无线电启动失败记录",
+                "可能卡在固件启动或 NVM 读取阶段",
+                "核对完整硬件 ID、固件版本和板级数据是否匹配，并确认重试后是否就绪。",
             )
         }
         _ if s["online"] == false => (
-            "æ²¡æœè¿è¡Œä¸­çšä¼ è¾åè®®",
-            "è®¾å¤åçŽ°å¯èƒ½å°šæœªå¯åŠ¨",
-            "æ ¸å¯¹ä¸¤ç«¯é€æ©çšåè®®ï¼Œå¯åŠ¨åŽåˆ·æ°é™è¿è®¾å¤ã€",
+            "没有运行中的传输协议",
+            "设备发现可能尚未启动",
+            "核对两端选择的协议，启动后刷新附近设备。",
         ),
         _ if s["service_connected"] == false => (
-            "æœ¬æœºæœåŠ¡æœªè¿žæŽ¥",
-            "ä¾èµæ çº¿çµçš AirDrop åçŽ°å¯èƒ½åå½±å",
-            "è¥ä½¿ç¨ AirDropï¼Œæ£€æŸ¥ WindropService æ˜¯å¦åœ¨è¿è¡Œã€",
+            "本机服务未连接",
+            "依赖无线电的 AirDrop 发现可能受影响",
+            "若使用 AirDrop，检查 WindropService 是否在运行。",
         ),
         _ if r["mode"] == "off" => (
-            "æ çº¿çµå·²å³é­",
-            "AirDrop æ æ³é€šè¿æ çº¿çµåçŽ°å¯¹ç«¯",
-            "æ ¸å¯¹ç½å¡æ¨¡å¼åŽéæ°æœç´¢ã€",
+            "无线电已关闭",
+            "AirDrop 无法通过无线电发现对端",
+            "核对网卡模式后重新搜索。",
         ),
         _ if r["deaf"] == true => (
-            "æ çº¿çµæŽ¥æ¶åœæ»ž",
-            "è®¾å¤åçŽ°å¯èƒ½åé˜»",
-            "éè¯åçŽ°å¹¶æ£€æŸ¥æŽ¥æ¶çŠ¶æ€æ˜¯å¦æ¢å¤ã€",
+            "无线电接收停滞",
+            "设备发现可能受阻",
+            "重试发现并检查接收状态是否恢复。",
         ),
         _ if r["concurrentFallback"] == true => (
-            "å¹¶åæ¨¡å¼å·²åžé€€",
-            "å½åæ¨¡å¼ä¸Žæ€é€æ¨¡å¼ä¸åŒ",
-            "æ ¸å¯¹ç½å¡æ¯æŒçšæ¨¡å¼åŒå½åä¿¡éã€",
+            "并发模式已回退",
+            "当前模式与所选模式不同",
+            "核对网卡支持的模式和当前信道。",
         ),
         "" if bluetooth_failed_start(s) => (
-            "Windows æŠ¥åŠ USB èç™æŽ§åˆ¶å™¨å¯åŠ¨å¤±è´¥ï¼ˆCode 10ï¼",
-            "èç™åçŽ°å¯èƒ½åå½±åï¼Wi-Fi åœ¨çº¿ä¸èƒ½æŽé™¤èç™æéšœï¼Œä¹Ÿä¸èƒ½æ®æ­¤ç¡®å®šåŽŸå ",
-            "åœ¨è®¾å¤ç®¡çå™¨ä¸­æ ¸å¯¹èç™æŽ§åˆ¶å™¨çŠ¶æ€ã€è¥æœå¤šä¸ªæŽ§åˆ¶å™¨ï¼Œè¯·ç¡®è®¤å®žé™ä½¿ç¨çšæ˜¯åªä¸€ä¸ªã€",
+            "Windows 报告 USB 蓝牙控制器启动失败（Code 10）",
+            "蓝牙发现可能受影响；Wi-Fi 在线不能排除蓝牙故障，也不能据此确定原因",
+            "在设备管理器中核对蓝牙控制器状态。若有多个控制器，请确认实际使用的是哪一个。",
         ),
         _ if s["error_present"] == true => (
-            "å®¢æˆ·ç«¯æŠ¥åŠé™è¯¯",
-            "éœ€å®šä½é™è¯¯åçŸçšé˜¶æ®µ",
-            "æŒåçŸæ¶é´æ ¸å¯¹æ¥å¿åˆç±»ã€",
+            "客户端报告错误",
+            "需定位错误发生的阶段",
+            "按发生时间核对日志分类。",
         ),
         _ if has_signal("rx_ba_restore_failed", 1) => (
-            "è¿æœŸæœæŽ¥æ¶ç«¯ Block Ack æ¢å¤å¤±è´¥è®°å½",
-            "åˆæ¢å¯¹ç«¯æˆéå»ºç«™ç¹åŽï¼ŒåŒæ¹çšæŽ¥æ¶èšåˆçŠ¶æ€å¯èƒ½å¤±æ­¥",
-            "åˆæ¢å¯¹ç«¯ååˆåžï¼Œæ¯è¾ƒç«å³éè¯åŒç­å¾çº¦ä¸€åˆéŸåŽéè¯çšç»æžœã€",
+            "近期有接收端 Block Ack 恢复失败记录",
+            "切换对端或重建站点后，双方的接收聚合状态可能失步",
+            "切换对端再切回，比较立即重试和等待约一分钟后重试的结果。",
         ),
         _ if has_signal("tx_ba_fallback", 1) => (
-            "è¿æœŸæœåé€ç«¯ Block Ack èšåˆåœæ»žæˆåžé€€è®°å½",
-            "åé€å¯èƒ½å·²åžé€€åˆ°åå¸§æ¨¡å¼ï¼Œå¯¼è´åžåä¸é™",
-            "æ ¸å¯¹è¯¥å¯¹ç«¯çš HE æˆ VHT èƒ½åŠï¼Œéè¯æ¶æ£€æŸ¥èšåˆçŠ¶æ€åŒ Block Ack è®¡æ°æ˜¯å¦æ¢å¤å¢žé¿ã€",
+            "近期有发送端 Block Ack 聚合停滞或回退记录",
+            "发送可能已回退到单帧模式，导致吞吐下降",
+            "核对该对端的 HE 或 VHT 能力，重试时检查聚合状态和 Block Ack 计数是否恢复增长。",
         ),
         _ if has_signal("awdl_yield_bursts", 3) => (
-            "è¿æœŸå¤šæ¬¡å  Windows åé€æµéè€Œç¼©çŸ­ AWDL åé€æ¶æ®µ",
-            "å¹¶åæ¨¡å¼ä¸ï¼ŒåŽå°æµéå¯èƒ½æŒ¤å  AirDrop ä¼ è¾æ¶é´",
-            "æšåœåŽå°åŒæ­¥åŒä¸è½½ï¼Œåå¯¹æ¯åŒä¿¡éå¹¶åæ¨¡å¼æˆæŒéœ€æ¨¡å¼ä¸çšé€Ÿåº¦ã€",
+            "近期多次因 Windows 发送流量而缩短 AWDL 发送时段",
+            "并发模式下，后台流量可能挤占 AirDrop 传输时间",
+            "暂停后台同步和下载，再对比同信道并发模式或按需模式下的速度。",
         ),
         _ => (
-            "å½åçŠ¶æ€æœªå®šä½åˆ°æéšœ",
-            "éœ€è¦å¯¹ç§è¿™æ¬¡æä½œ",
-            "ç¡®è®¤æ˜¯æœä¸åˆ°è®¾å¤ã€æ²¡æœæŽ¥æ¶æç¤ºï¼Œè¿˜æ˜¯ä¼ åˆ°ä¸€åŠä¸­æ­ã€",
+            "当前状态未定位到故障",
+            "需要对照这次操作",
+            "确认是搜不到设备、没有接收提示，还是传到一半中断。",
         ),
     };
     json!({"observed":observed,"assessment":assessment,"check":check})
@@ -292,14 +292,14 @@ fn utc(ms: u64) -> Option<String> {
 
 fn cell(v: &Value) -> String {
     match v {
-        Value::Null => "â€".to_owned(),
+        Value::Null => "—".to_owned(),
         Value::String(s) => s.replace(['\n', '\r', '|'], " "),
         _ => v.to_string(),
     }
 }
 
 pub fn render(s: &Value) -> String {
-    let mut out = String::from("# Windrop æŽéšœæŠ¥åŠ\n\n## 00 Â· é€Ÿè§ˆ\n\n|é¡¹ç®|ééå€¼|\n|---|---|\n");
+    let mut out = String::from("# Windrop 排障报告\n\n## 00 · 速览\n\n|项目|采集值|\n|---|---|\n");
     let win = &s["windows_evidence"];
     let os = &win["windows"];
     let radio = &s["radio"];
@@ -307,19 +307,19 @@ pub fn render(s: &Value) -> String {
         .as_array()
         .map(|items| {
             if items.is_empty() {
-                "æ ".to_owned()
+                "无".to_owned()
             } else {
                 items.iter().map(cell).collect::<Vec<_>>().join(", ")
             }
         })
-        .unwrap_or_else(|| "â€".into());
-    let _=writeln!(out,"|Windrop|{}|\n|Windows Build|{}.{}|\n|æ çº¿ç½å¡|{} Â· {}|\n|æ¨¡å¼ / ä¿¡é|{} / {}|\n|åœ¨çº¿åè®®|{}|\n|è¿ 10 åˆéŸåˆç±»äºä»¶|{} æ¡ï¼ˆééèŒƒå´åï¼|\n",
+        .unwrap_or_else(|| "—".into());
+    let _=writeln!(out,"|Windrop|{}|\n|Windows Build|{}.{}|\n|无线网卡|{} · {}|\n|模式 / 信道|{} / {}|\n|在线协议|{}|\n|近 10 分钟分类事件|{} 条（采集范围内）|\n",
     cell(&s["version"]),cell(&os["CurrentBuildNumber"]),cell(&os["UBR"]),cell(&radio["card"]),cell(&radio["hardwareId"]),
     cell(radio.get("effectiveMode").filter(|v|!v.is_null()).unwrap_or(&radio["mode"])),cell(&radio["channel"]),online,cell(&s["log_window"]["events_10m"]));
     if bluetooth_failed_start(s) {
-        out.push_str("**èç™**ï¼šè³å°ä¸€ä¸ª USB èç™æŽ§åˆ¶å™¨å¯åŠ¨å¤±è´¥ï¼ˆCode 10ï¼ã€Wi-Fi å¯èƒ½ä»æ­£å¸¸ã€è¯¦è§ç¬¬ 05 èŠï¼è¥æœå¤šå¼ ç½å¡ï¼Œè¯·æ ¸å¯¹å®žé™ä½¿ç¨çšèç™æŽ§åˆ¶å™¨ã€\n\n");
+        out.push_str("**蓝牙**：至少一个 USB 蓝牙控制器启动失败（Code 10）。Wi-Fi 可能仍正常。详见第 05 节；若有多张网卡，请核对实际使用的蓝牙控制器。\n\n");
     }
-    out.push_str("null æˆç¼ºé¡¹è¡¨ç¤ºæœªåå¾ï¼false è¡¨ç¤ºå¦ã€unix_ms ä¸º Unix æ¯«ç§ï¼Œage_s ä¸ºç¸å¯¹ééæ¶é´çšç§æ°ã€äºä»¶ç±æ°åˆ°æ§ã€\n");
+    out.push_str("null 或缺项表示未取得；false 表示否。unix_ms 为 Unix 毫秒，age_s 为相对采集时间的秒数。事件由新到旧。\n");
     let at = s["unix_ms"].as_u64();
     let age = |t: &Value| {
         t.as_u64()
@@ -364,17 +364,17 @@ pub fn render(s: &Value) -> String {
     );
     section(
         &mut out,
-        "01 Â· å®¢æˆ·ç«¯ä¸ŽæœåŠ¡è¿žæŽ¥ / CoreRuntime.status",
+        "01 · 客户端与服务连接 / CoreRuntime.status",
         &info,
     );
 
-    section(&mut out, "02 Â· Windows / CurrentVersion", &win["windows"]);
+    section(&mut out, "02 · Windows / CurrentVersion", &win["windows"]);
     section(
         &mut out,
-        "03 Â· WindropService / QueryServiceStatusï¼ˆçŠ¶æ€ 1 åœæ­¢ï¼Œ4 è¿è¡Œï¼",
+        "03 · WindropService / QueryServiceStatus（状态 1 停止，4 运行）",
         &win["WindropService"],
     );
-    out.push_str("\n## 04 Â· ååè®®è¿è¡ŒçŠ¶æ€ / ProtocolHost\n\n|åè®®|å·²æ³¨åŒ|éç½®å¼€å¯|å°±ç»ª|å¸¸é©»|å·²åˆå»º|åœ¨çº¿|è®©åºæ çº¿çµ|\n|---|---|---|---|---|---|---|---|\n");
+    out.push_str("\n## 04 · 各协议运行状态 / ProtocolHost\n\n|协议|已注册|配置开启|就绪|常驻|已创建|在线|让出无线电|\n|---|---|---|---|---|---|---|---|\n");
     if let Some(rows) = s["protocols"].as_object() {
         for (protocol, row) in rows {
             let _ = writeln!(
@@ -392,7 +392,7 @@ pub fn render(s: &Value) -> String {
     }
     section(
         &mut out,
-        "05 Â· ç©çç½å¡ã€USB èç™æŽ§åˆ¶å™¨ä¸Žé©±åŠ¨ / SetupAPIã€CM_Get_DevNode_Statusã€Class æ³¨åŒè¡¨",
+        "05 · 物理网卡、USB 蓝牙控制器与驱动 / SetupAPI、CM_Get_DevNode_Status、Class 注册表",
         &win["net_devices"],
     );
     let table = win["interfaces"].clone();
@@ -422,7 +422,7 @@ pub fn render(s: &Value) -> String {
             .collect::<Vec<_>>();
         let _ = writeln!(
             out,
-            "\n## 06 Â· ç½ç»œæŽ¥å£ / GetIfTable2ï¼ˆifIndex å³èï¼Œé€ŸçŽ bit/sï¼Œè®¡æ°å™¨ä¸ºç´¯è®¡å€¼ï¼\n\n~~~json"
+            "\n## 06 · 网络接口 / GetIfTable2（ifIndex 关联，速率 bit/s，计数器为累计值）\n\n~~~json"
         );
         let _ = writeln!(
             out,
@@ -441,11 +441,11 @@ pub fn render(s: &Value) -> String {
         }
         out.push_str("]}\n~~~\n");
     } else {
-        section(&mut out, "06 Â· ç½ç»œæŽ¥å£ / GetIfTable2", &table);
+        section(&mut out, "06 · 网络接口 / GetIfTable2", &table);
     }
     section(
         &mut out,
-        "07 Â· æ çº¿çµ / æœåŠ¡çŠ¶æ€",
+        "07 · 无线电 / 服务状态",
         &select(
             &s["radio"],
             &[
@@ -484,7 +484,7 @@ pub fn render(s: &Value) -> String {
     }
     section(
         &mut out,
-        "08 Â· çŸæˆéç½® / tuning.resolvedï¼ˆç¼å²åŒº KiBï¼Œé€šéæ°ä¸ºæ´æ°ï¼",
+        "08 · 生效配置 / tuning.resolved（缓冲区 KiB，通道数为整数）",
         &buffers,
     );
     let mut stages = Vec::new();
@@ -499,13 +499,13 @@ pub fn render(s: &Value) -> String {
     }
     section(
         &mut out,
-        "09 Â· ä¼ è¾é˜¶æ®µ / TransferTrace [unix_ms, protocol, stage, bytes, total, age_s]ï¼ˆæœ€å¤š 32 æ¡ï¼",
+        "09 · 传输阶段 / TransferTrace [unix_ms, protocol, stage, bytes, total, age_s]（最多 32 条）",
         &Value::Array(stages),
     );
     for (key, label, keys, limit) in [
         (
             "recent_diagnostics",
-            "10 Â· æ¥å¿äºä»¶ / log_queryï¼ˆæœ€è¿ 60 åˆéŸï¼ŒåŒç±»åˆå¹¶ï¼Œæœ€å¤š 32 ç»ï¼å®žé™è¦çè§ 01ï¼",
+            "10 · 日志事件 / log_query（最近 60 分钟，同类合并，最多 32 组；实际覆盖见 01）",
             &[
                 "unix_ms",
                 "source",
@@ -522,7 +522,7 @@ pub fn render(s: &Value) -> String {
         ),
         (
             "recent_failures",
-            "11 Â· åŽå²å¤±è´¥ / history_queryï¼ˆæœ¬æœºè®°å½æ¶é´ï¼æœ€å¤š 12 æ¡ï¼",
+            "11 · 历史失败 / history_query（本机记录时间；最多 12 条）",
             &[
                 "time",
                 "direction",
@@ -536,7 +536,7 @@ pub fn render(s: &Value) -> String {
         ),
         (
             "samples",
-            "12 Â· AirDrop æ€§èƒ½æ ·æœ¬ / TXã€RXï¼ˆtimestamp ä¸º Unix æ¯«ç§ï¼æœ€å¤š 32 æ¡ï¼",
+            "12 · AirDrop 性能样本 / TX、RX（timestamp 为 Unix 毫秒；最多 32 条）",
             &[
                 "timestamp",
                 "direction",
@@ -550,7 +550,7 @@ pub fn render(s: &Value) -> String {
         ),
         (
             "actions",
-            "13 Â· æœ¬æ¬¡ä¼šè¯çšæä½œåŒç»æžœ / auditï¼ˆrequested å·²è¯·æ±ï¼Œverified å·²åžè¯»ï¼æœ€å¤š 32 æ¡ï¼",
+            "13 · 本次会话的操作和结果 / audit（requested 已请求，verified 已回读；最多 32 条）",
             &["unix_ms", "operation", "outcome"][..],
             32,
         ),
@@ -586,11 +586,11 @@ mod tests {
         assert!(analysis(&s)["observed"].as_str().unwrap().contains("Code 10"));
         assert!(render(&s).split("## 01").next().unwrap().contains("Code 10"));
         for (key, value, expected) in [
-            ("online", json!(false), "æ²¡æœè¿è¡Œä¸­çšä¼ è¾åè®®"),
-            ("service_connected", json!(false), "æœ¬æœºæœåŠ¡æœªè¿žæŽ¥"),
-            ("radio", json!({"mode":"off"}), "æ çº¿çµå·²å³é­"),
-            ("radio", json!({"deaf":true}), "æ çº¿çµæŽ¥æ¶åœæ»ž"),
-            ("radio", json!({"concurrentFallback":true}), "å¹¶åæ¨¡å¼å·²åžé€€"),
+            ("online", json!(false), "没有运行中的传输协议"),
+            ("service_connected", json!(false), "本机服务未连接"),
+            ("radio", json!({"mode":"off"}), "无线电已关闭"),
+            ("radio", json!({"deaf":true}), "无线电接收停滞"),
+            ("radio", json!({"concurrentFallback":true}), "并发模式已回退"),
         ] {
             let mut other = s.clone();
             other[key] = value;
@@ -599,14 +599,14 @@ mod tests {
         }
         s["unix_ms"] = json!(2000);
         s["trace"] = json!([[1900,"airdrop","declined",0,1]]);
-        assert_eq!(analysis(&s)["observed"], "åé€è¯·æ±è¢«æç»");
+        assert_eq!(analysis(&s)["observed"], "发送请求被拒绝");
         for (stage, expected) in [
-            ("rx-declined", "å·²æç»æŽ¥æ¶è¯·æ±"),
-            ("rx-handshake-error", "æŽ¥æ¶é˜¶æ®µåºé™"),
-            ("tx-gatt-error", "åé€æ¶èç™ GATT è¿žæŽ¥æˆæŸ¥è¯¢å¤±è´¥"),
-            ("tx-transfer-error", "åé€é˜¶æ®µåºé™"),
-            ("lost", "æŽ¥æ¶æœªå®Œæˆ"),
-            ("rx-cancelled", "ä¼ è¾å·²åæ¶ˆ"),
+            ("rx-declined", "已拒绝接收请求"),
+            ("rx-handshake-error", "接收阶段出错"),
+            ("tx-gatt-error", "发送时蓝牙 GATT 连接或查询失败"),
+            ("tx-transfer-error", "发送阶段出错"),
+            ("lost", "接收未完成"),
+            ("rx-cancelled", "传输已取消"),
         ] {
             s["trace"] = json!([[1900,"mtav1",stage,0,1]]);
             assert_eq!(analysis(&s)["observed"], expected);
@@ -634,9 +634,9 @@ mod tests {
     fn radio_analysis_uses_only_static_advice() {
         for (signal, count, expected) in [
             ("fw_nvm_or_boot_failed", 1, "NVM"),
-            ("rx_ba_restore_failed", 1, "å¤±æ­¥"),
-            ("tx_ba_fallback", 1, "åå¸§"),
-            ("awdl_yield_bursts", 3, "åŽå°æµé"),
+            ("rx_ba_restore_failed", 1, "失步"),
+            ("tx_ba_fallback", 1, "单帧"),
+            ("awdl_yield_bursts", 3, "后台流量"),
         ] {
             let mut s = json!({"recent_diagnostics":[{
                 "source":"service","category":"radio","signal":signal,"count":count,"raw":"secret"
@@ -647,7 +647,7 @@ mod tests {
             assert!(!render(&s).contains("secret"));
             s["unix_ms"] = json!(1000);
             s["trace"] = json!([[999, "airdrop", "failed"]]);
-            assert_eq!(analysis(&s)["observed"], "åé€å¤±è´¥");
+            assert_eq!(analysis(&s)["observed"], "发送失败");
         }
     }
 
@@ -658,14 +658,14 @@ mod tests {
             "recent_diagnostics":[{"signal":"fw_nvm_or_boot_failed","last_ms":600000}]});
         assert_eq!(
             analysis(&s)["assessment"],
-            "å¯èƒ½å¡åœ¨åºä»¶å¯åŠ¨æˆ NVM è¯»åé˜¶æ®µ"
+            "可能卡在固件启动或 NVM 读取阶段"
         );
         s["online"] = json!(true);
         s["service_connected"] = json!(false);
-        assert_eq!(analysis(&s)["observed"], "æœ¬æœºæœåŠ¡æœªè¿žæŽ¥");
+        assert_eq!(analysis(&s)["observed"], "本机服务未连接");
         s["service_connected"] = json!(true);
         s["radio"] = json!({"radio":"on","deaf":true});
-        assert_eq!(analysis(&s)["observed"], "æ çº¿çµæŽ¥æ¶åœæ»ž");
+        assert_eq!(analysis(&s)["observed"], "无线电接收停滞");
     }
 
     #[test]
@@ -681,7 +681,7 @@ mod tests {
             let mut s = json!({"unix_ms":3100000,"trace":[[3100000,"airdrop",stage]],
                 "recent_diagnostics":[{"signal":"awdl_yield_bursts","count":3,
                     "first_ms":99000,"last_ms":3099000}]});
-            assert_eq!(analysis(&s)["observed"], "æœ€è¿ä¸€æ¬¡æ¶åå·²å®Œæˆ");
+            assert_eq!(analysis(&s)["observed"], "最近一次收发已完成");
             s["recent_diagnostics"][0]["first_ms"] = json!(3070000);
             assert!(analysis(&s)["observed"].as_str().unwrap().contains("AWDL"));
         }
@@ -691,11 +691,11 @@ mod tests {
     fn tx_fallback_requires_a_nearby_airdrop_send() {
         let mut s = json!({"unix_ms":200000,"trace":[[190000,"airdrop","sent"]]});
         let completed = analysis(&s);
-        assert_eq!(completed["observed"], "æœ€è¿ä¸€æ¬¡æ¶åå·²å®Œæˆ");
+        assert_eq!(completed["observed"], "最近一次收发已完成");
         s["recent_diagnostics"] = json!([{"signal":"tx_ba_fallback","last_ms":129999}]);
         assert_eq!(analysis(&s), completed);
         s["recent_diagnostics"][0]["last_ms"] = json!(130000);
-        assert!(analysis(&s)["assessment"].as_str().unwrap().contains("åå¸§"));
+        assert!(analysis(&s)["assessment"].as_str().unwrap().contains("单帧"));
         s["trace"][0][2] = json!("stored");
         assert_eq!(analysis(&s), completed);
         s["trace"] = json!([[190000,"localsend","sent"]]);
@@ -710,7 +710,7 @@ mod tests {
                     {"signal":"awdl_yield_bursts","unix_ms":180000,"count":2},
                     {"signal":"awdl_yield_bursts","last_ms":100000}
                 ]});
-            assert_eq!(analysis(&s)["observed"], "æœ€è¿ä¸€æ¬¡æ¶åå·²å®Œæˆ");
+            assert_eq!(analysis(&s)["observed"], "最近一次收发已完成");
             s["recent_diagnostics"][1]["last_ms"] = json!(195000);
             assert!(analysis(&s)["observed"].as_str().unwrap().contains("AWDL"));
             s["trace"] = json!([]);
@@ -724,13 +724,13 @@ mod tests {
             "recent_diagnostics":[{"signal":"rx_ba_restore_failed","near_trace_ms":189000}]});
         assert_eq!(
             analysis(&s)["observed"],
-            "åé€å¤±è´¥ï¼ŒåŒæ¶é´æ®µæ çº¿çµæŽ¥æ¶ç«¯ Block Ack æ¢å¤å¤±è´¥"
+            "发送失败，同时间段无线电接收端 Block Ack 恢复失败"
         );
         s["recent_diagnostics"]
             .as_array_mut()
             .unwrap()
             .push(json!({"source":"airdrop","category":"certificate","unix_ms":190000}));
-        assert_eq!(analysis(&s)["observed"], "åé€å¤±è´¥ï¼ŒåŒåè®®é™è¿æœè¯ä¹¦é™è¯¯");
+        assert_eq!(analysis(&s)["observed"], "发送失败，同协议附近有证书错误");
     }
 
     #[test]
@@ -745,9 +745,9 @@ mod tests {
         assert!(analysis(&s)["assessment"]
             .as_str()
             .unwrap()
-            .contains("åå¸§"));
+            .contains("单帧"));
         s["radio"] = json!({"deaf":true});
-        assert_eq!(analysis(&s)["observed"], "æ çº¿çµæŽ¥æ¶åœæ»ž");
+        assert_eq!(analysis(&s)["observed"], "无线电接收停滞");
     }
 
     #[test]
@@ -760,7 +760,7 @@ mod tests {
         let t = render(&s);
         for k in [
             "## 00",
-            "9 æ¡",
+            "9 条",
             "1970-01-01T00:00:30Z",
             "\"age_s\":-5",
             "20,30,-9",
@@ -775,14 +775,14 @@ mod tests {
     fn correlate_by_protocol_and_time() {
         let mut s = json!({"unix_ms":800000,"trace":[[799000,"airdrop","failed",0,5]],
             "recent_diagnostics":[{"unix_ms":798900,"source":"airdrop","category":"certificate"}]});
-        assert!(analysis(&s).to_string().contains("æ¡æ"));
+        assert!(analysis(&s).to_string().contains("握手"));
         s["recent_diagnostics"][0]["source"] = json!("localsend");
-        assert!(!analysis(&s).to_string().contains("æ¡æ"));
+        assert!(!analysis(&s).to_string().contains("握手"));
         s["recent_diagnostics"][0]["source"] = json!("airdrop");
         s["recent_diagnostics"][0]["unix_ms"] = json!(1000);
-        assert!(!analysis(&s).to_string().contains("æ¡æ"));
+        assert!(!analysis(&s).to_string().contains("握手"));
         s["unix_ms"] = json!(1600000);
-        assert!(analysis(&s).to_string().contains("æœªå®šä½"));
+        assert!(analysis(&s).to_string().contains("未定位"));
     }
 
     #[test]
@@ -792,7 +792,7 @@ mod tests {
             "recent_failures":[{"time":"2026-01-02T12:00:01","direction":"sent","category":"storage","path":"secret"}]});
         let text = render(&s);
         assert!(!text.contains("secret"));
-        assert!(text.starts_with("# Windrop") && !text.contains("åˆæ­¥åˆ¤æ­"));
+        assert!(text.starts_with("# Windrop") && !text.contains("初步判断"));
         let blocks = text.split("~~~json\n").skip(1).count();
         assert_eq!(blocks, 12);
         for block in text.split("~~~json\n").skip(1) {

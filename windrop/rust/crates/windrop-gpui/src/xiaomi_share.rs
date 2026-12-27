@@ -2,11 +2,11 @@
 // Copyright (c) 2026 HEMA SATYA NIKHIL
 // Windrop - Native File Transfer for Windows
 // All rights reserved.
-//! å°ç±³äºä¼ éå¯¹çªå£ã€
+//! 小米互传配对窗口。
 //!
-//! è¿ç§»èª app/client/XiaomiShareWindow.xaml + XiaomiShareWindow.xaml.cs ä¸Ž
-//! ui/src/views/DialogsView.ts çš buildXiaomiPairï¼šå¡«å™ Wi-Fi åç§°ï¼ˆSSIDï¼åŒ
-//! ç½ç»œå¯é¥ â ååŽç«¯ `xiaomi_pairing_info` è¯·æ±éå¯¹ä¿¡æ¯ä¸ŽäºŒç»´ç  PNGã€
+//! 迁移自 app/client/XiaomiShareWindow.xaml + XiaomiShareWindow.xaml.cs 与
+//! ui/src/views/DialogsView.ts 的 buildXiaomiPair：填写 Wi-Fi 名称（SSID）和
+//! 网络密钥 → 向后端 `xiaomi_pairing_info` 请求配对信息与二维码 PNG。
 use super::*;
 use base64::Engine as _;
 use input::Edit;
@@ -17,9 +17,9 @@ use serde_json::{Value, json};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-/// éå¯¹çŠ¶æ€ç±å¼æŽçš `protocol.event` / `pairing_ready` é©±åŠ¨ã€GPUI è¿ç¨éŒåªæœ
-/// ä¸€ä¸ªæ¶åå¼æŽï¼Œç¨è¿ç¨çº§çŠ¶æ€å³å¯ï¼Œä¸éœ€è¦ç»™ `live::Desktop` å¢žåŠ å­æ®µï¼ˆæµè¯éŒ
-/// æœå¤šå¤æå·¥æžé€  Desktopï¼Œå¢žåŠ å­æ®µä¼šæ³¢åŠå®ƒä»¬ï¼ã€
+/// 配对状态由引擎的 `protocol.event` / `pairing_ready` 驱动。GPUI 进程里只有
+/// 一个收发引擎，用进程级状态即可，不需要给 `live::Desktop` 增加字段（测试里
+/// 有多处手工构造 Desktop，增加字段会波及它们）。
 static PAIRING: Mutex<Option<XiaomiSharePairing>> = Mutex::new(None);
 
 fn pairing() -> Result<std::sync::MutexGuard<'static, Option<XiaomiSharePairing>>, String> {
@@ -32,7 +32,7 @@ pub(crate) fn reset_pairing() {
     if let Ok(mut p) = pairing() { *p = None; }
 }
 
-/// å¤ç Engine çš `pairing_ready` äºä»¶ï¼Œè®°å½ææœºå¯è¿žæŽ¥çšåœ°å€ä¸Žç«¯å£ã€
+/// 处理 Engine 的 `pairing_ready` 事件，记录手机可连接的地址与端口。
 pub(crate) fn pairing_ready(frame: &Value) {
     if frame["protocol"] != "xiaomi" || frame["data"]["event"] != "pairing_ready" {
         return;
@@ -49,16 +49,16 @@ pub(crate) fn pairing_ready(frame: &Value) {
     }
 }
 
-/// åŽç«¯ `xiaomi_pairing_info` çš GPUI å®žçŽ°ã€
+/// 后端 `xiaomi_pairing_info` 的 GPUI 实现。
 ///
-/// ä¸Ž `rust/crates/Windrop-desktop/src/desktop/transfers.rs:970-1000` ä¿æŒç¸åŒçš
-/// JSON å¥çº¦ï¼š`{"ip","port","ssid","ready","qrDataUrl"}`ã€é¦æ¬¡è°ƒç¨ï¼ˆéå¯¹åœ°å€å°šæœª
-/// ç± `pairing_ready` åè®®äºä»¶å™å¥ï¼æ¶å¯åŠ¨å°ç±³åè®®å¹¶è¿åž `ready:false`ï¼Œä¹åŽç¨
-/// `pairing_ready` äºä»¶å¸¦åžçšåœ°å€ä¸Žç«¯å£çŸæˆäºŒç»´ç ã€
+/// 与 `rust/crates/Windrop-desktop/src/desktop/transfers.rs:970-1000` 保持相同的
+/// JSON 契约：`{"ip","port","ssid","ready","qrDataUrl"}`。首次调用（配对地址尚未
+/// 由 `pairing_ready` 协议事件写入）时启动小米协议并返回 `ready:false`，之后用
+/// `pairing_ready` 事件带回的地址与端口生成二维码。
 ///
-/// `args.ssid` ç¼ºçœï¼ˆnull / éžå­ç¬¦ä¸²ï¼æ¶èªåŠ¨æŽ¢æµæœ¬æœº Wi-Fi åç§°ï¼æ˜¾å¼ä¼ å¥ç©ºä¸²åˆ™
-/// æŒç©º SSID çŸæˆï¼ˆWebView ä¸Ž WPF éƒ½ä¾èµè¿™ä¸€è¯­ä¹ï¼ã€`networkKey` åªåœ¨ SSID éžç©º
-/// æ¶åä¸Ž payloadã€
+/// `args.ssid` 缺省（null / 非字符串）时自动探测本机 Wi-Fi 名称；显式传入空串则
+/// 按空 SSID 生成（WebView 与 WPF 都依赖这一语义）。`networkKey` 只在 SSID 非空
+/// 时参与 payload。
 pub(crate) fn pairing_info(core: &CoreRuntime, args: &Value) -> Result<Value, String> {
     let mut state = pairing()?;
     if !core.module_enabled(Windrop_core::modules::Modules::XIAOMI) {
@@ -102,14 +102,14 @@ pub(crate) fn pairing_info(core: &CoreRuntime, args: &Value) -> Result<Value, St
     }))
 }
 
-/// åŽç«¯å·²ç»æŠŠäºŒç»´ç ç»æˆ PNG data URLï¼Œè¿™éŒåªè§£ç æˆ GPUI å¾çã€
+/// 后端已经把二维码画成 PNG data URL，这里只解码成 GPUI 图片。
 fn qr_image(url: &str) -> Option<Arc<Image>> {
     let data = url.strip_prefix("data:image/png;base64,")?;
     let bytes = base64::engine::general_purpose::STANDARD.decode(data).ok()?;
     Some(Arc::new(Image::from_bytes(ImageFormat::Png, bytes)))
 }
 
-/// æå¼€å°ç±³äºä¼ éå¯¹çªå£ï¼å·²ç»æå¼€æ¶ç½®åè€Œä¸æ˜¯åå¼€ä¸€ä¸ªã€
+/// 打开小米互传配对窗口；已经打开时置前而不是再开一个。
 pub fn open(parent: &Ui, cx: &mut App) {
     if let Some(existing) = cx
         .windows()
@@ -152,11 +152,11 @@ pub fn open(parent: &Ui, cx: &mut App) {
     );
 }
 
-/// èªç»˜å°æŒé®ï¼ˆæ ç­¾æ¥èªè¿è¡Œæ¶æœ¬åœ°åŒå­ç¬¦ä¸²ï¼ã€
+/// 自绘小按钮（标签来自运行时本地化字符串）。
 
 struct Pairing {
-    /// çˆ¶çªå£ä¸è¢«æŒæœï¼šçªå£å³é­ä¸ä¾èµä¸»çªå£å­˜æ´»ï¼ä¿ç™å¼ç¨æ˜¯ä¸ºäºä¸Ž Finder çš
-    /// å¼¹çªçº¦å®šä¸€è´ï¼Œå¹¶ä¿è¯é€æ¯é¡ºåºéŒ UI åˆäºŽå¨å±€èµæºéŠæ¾ã€
+    /// 父窗口不被持有：窗口关闭不依赖主窗口存活；保留引用是为了与 Finder 的
+    /// 弹窗约定一致，并保证销毁顺序里 UI 先于全局资源释放。
     _parent: Ui,
     live: Option<live::Live>,
     ssid: Entity<Edit>,
@@ -168,9 +168,9 @@ struct Pairing {
     ready: bool,
     status: String,
     error: bool,
-    /// æ¯æ¬¡è¾å¥å˜åŒ / æ°è¯·æ±éƒ½ +1ï¼åœ¨é€è¯·æ±åžæ¥æ¶ä»£å·ä¸ä¸€è´å°±ä¸¢å¼ƒã€
+    /// 每次输入变化 / 新请求都 +1；在途请求回来时代号不一致就丢弃。
     generation: u64,
-    /// æœ€è¿ä¸€æ¬¡è§å¯Ÿåˆ°çšè¾å¥åå®¹ï¼Œé¿ååžå¡« SSID è§¦åæ°ä¸€è½®è¯·æ±ã€
+    /// 最近一次观察到的输入内容，避免回填 SSID 触发新一轮请求。
     seen_ssid: String,
     seen_key: String,
     _subs: Vec<Subscription>,
@@ -228,11 +228,11 @@ impl Pairing {
         self.schedule(cx, false, Duration::from_millis(180), true);
     }
 
-    /// éæ°è¯·æ±éå¯¹ä¿¡æ¯ã€
+    /// 重新请求配对信息。
     ///
-    /// - `detect_network`ï¼šæœ¬æ¬¡ `ssid` ä¼  nullï¼Œè®©åŽç«¯èªåŠ¨æŽ¢æµæœ¬æœº Wi-Fi åç§°ï¼
-    /// - `delay`ï¼šè¾å¥é˜²æŠï¼
-    /// - `clear`ï¼šåˆæ¸æŽæ§äºŒç»´ç å¹¶æ˜¾ç¤ºåŠ è½½æ€ï¼Œé¿åçŸ­æšå±ç¤ºè¿æœŸåå®¹ã€
+    /// - `detect_network`：本次 `ssid` 传 null，让后端自动探测本机 Wi-Fi 名称；
+    /// - `delay`：输入防抖；
+    /// - `clear`：先清掉旧二维码并显示加载态，避免短暂展示过期内容。
     fn schedule(
         &mut self,
         cx: &mut Context<Self>,

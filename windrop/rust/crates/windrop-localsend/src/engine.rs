@@ -703,19 +703,19 @@ mod tests {
         // same-name collision inside one dir, and path-traversal attempts.
         let req = json!({
             "files": {
-                "f1": {"fileName": "ç¸åŒ/2024/00000001.webp", "size": 0},
-                "f2": {"fileName": "ç¸åŒ/2025/00000001.webp", "size": 0},
-                "f3": {"fileName": "ç¸åŒ/2024/.ehviewer", "size": 0},
-                "f4": {"fileName": "ç¸åŒ/2024/00000001.webp", "size": 0},
+                "f1": {"fileName": "相册/2024/00000001.webp", "size": 0},
+                "f2": {"fileName": "相册/2025/00000001.webp", "size": 0},
+                "f3": {"fileName": "相册/2024/.ehviewer", "size": 0},
+                "f4": {"fileName": "相册/2024/00000001.webp", "size": 0},
                 "f5": {"fileName": "../../escape.txt", "size": 0},
                 "f6": {"fileName": r"C:\Windows\note.txt", "size": 0}
             }
         });
         assert_eq!(engine.prepare(req, ip).await.0, 204);
-        assert!(root.join("ç¸åŒ").join("2024").join("00000001.webp").is_file());
-        assert!(root.join("ç¸åŒ").join("2024").join("00000001 (1).webp").is_file());
-        assert!(root.join("ç¸åŒ").join("2025").join("00000001.webp").is_file());
-        assert!(root.join("ç¸åŒ").join("2024").join(".ehviewer").is_file());
+        assert!(root.join("相册").join("2024").join("00000001.webp").is_file());
+        assert!(root.join("相册").join("2024").join("00000001 (1).webp").is_file());
+        assert!(root.join("相册").join("2025").join("00000001.webp").is_file());
+        assert!(root.join("相册").join("2024").join(".ehviewer").is_file());
         assert!(root.join("escape.txt").is_file());
         assert!(root.join("Windows").join("note.txt").is_file());
 
@@ -732,10 +732,10 @@ mod tests {
             .iter()
             .filter_map(Value::as_str)
             .collect();
-        assert!(names.contains(&"ç¸åŒ/2024/00000001.webp"));
-        assert!(names.contains(&"ç¸åŒ/2024/00000001 (1).webp"));
-        assert!(names.contains(&"ç¸åŒ/2025/00000001.webp"));
-        assert!(names.contains(&"ç¸åŒ/2024/.ehviewer"));
+        assert!(names.contains(&"相册/2024/00000001.webp"));
+        assert!(names.contains(&"相册/2024/00000001 (1).webp"));
+        assert!(names.contains(&"相册/2025/00000001.webp"));
+        assert!(names.contains(&"相册/2024/.ehviewer"));
         assert!(names.contains(&"escape.txt"));
         assert!(names.contains(&"Windows/note.txt"));
     }

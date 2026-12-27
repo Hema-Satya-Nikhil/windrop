@@ -2,7 +2,7 @@
 // Copyright (c) 2026 HEMA SATYA NIKHIL
 // Windrop - Native File Transfer for Windows
 // All rights reserved.
-// Typed wrappers for the Tauri v2 IPC contract (SPEC Â§3.4). Inside Tauri every
+// Typed wrappers for the Tauri v2 IPC contract (SPEC §3.4). Inside Tauri every
 // call goes straight to @tauri-apps/api; outside it (the headless snapshot
 // harness, or `vite dev` in a browser) commands reject with TauriUnavailableError
 // and events come only from the local bus, which the harness feeds through

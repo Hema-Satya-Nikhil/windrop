@@ -12,7 +12,7 @@ using System.Windows.Media;
 namespace Windrop;
 
 /// <summary>
-/// The window "ç¨ Windrop åé€" opens, like the Windows share sheet: the
+/// The window "用 Windrop 发送" opens, like the Windows share sheet: the
 /// files on top, nearby AirDrop receivers below; a click sends, and each
 /// receiver shows its own progress. When default devices are configured,
 /// right-click send and the global hotkey automatically dispatch to them
@@ -32,7 +32,7 @@ public partial class SendWindow : Window
         DataContext = A.Model;
         Native.Chrome(this);
         Radar.Compact = true;
-        HintText.Text = L.T("send.hint") + (A.Settings.Hotkey ? " Â· " + Hotkey.Show(A.Settings.HotkeyKeys).Replace(" ", "") : "");
+        HintText.Text = L.T("send.hint") + (A.Settings.Hotkey ? " · " + Hotkey.Show(A.Settings.HotkeyKeys).Replace(" ", "") : "");
         _defaultWaitTimer.Tick += (_, _) => PollDefaultAutoSend();
         _autoCloseTimer.Tick += (_, _) =>
         {
@@ -192,7 +192,7 @@ public partial class SendWindow : Window
         }
         if (_defaultAuto.IsWaiting)
         {
-            var names = string.Join("ã€", _defaultAuto.Pending.Select(t => t.Name));
+            var names = string.Join("、", _defaultAuto.Pending.Select(t => t.Name));
             var sec = _defaultAuto.RemainingSeconds(DateTime.UtcNow);
             DefaultAutoBanner.SetResourceReference(Border.BackgroundProperty, "AccentSubtle");
             DefaultAutoBanner.SetResourceReference(Border.BorderBrushProperty, "Accent");
@@ -207,7 +207,7 @@ public partial class SendWindow : Window
         }
         if (_defaultAuto.TimedOut && _defaultAuto.Pending.Count > 0)
         {
-            var names = string.Join("ã€", _defaultAuto.Pending.Select(t => t.Name));
+            var names = string.Join("、", _defaultAuto.Pending.Select(t => t.Name));
             DefaultAutoBanner.SetResourceReference(Border.BackgroundProperty, "WarnBg");
             DefaultAutoBanner.SetResourceReference(Border.BorderBrushProperty, "BorderStrong");
             DefaultAutoIcon.Text = "\uE7BA";
@@ -219,7 +219,7 @@ public partial class SendWindow : Window
         }
         if (_defaultAuto.Disabled.Count > 0)
         {
-            var reasons = string.Join("ï¼", _defaultAuto.Disabled.Select(t => _defaultAuto.BlockedReason(t, A.Settings)));
+            var reasons = string.Join("；", _defaultAuto.Disabled.Select(t => _defaultAuto.BlockedReason(t, A.Settings)));
             DefaultAutoBanner.SetResourceReference(Border.BackgroundProperty, "WarnBg");
             DefaultAutoBanner.SetResourceReference(Border.BorderBrushProperty, "BorderStrong");
             DefaultAutoIcon.Text = "\uE7BA";
@@ -279,7 +279,7 @@ public partial class SendWindow : Window
             }
             catch (Exception) { }
         }
-        SummaryText.ToolTip = $"{L.F("done.items", files.Count)} Â· {Size(bytes)}";
+        SummaryText.ToolTip = $"{L.F("done.items", files.Count)} · {Size(bytes)}";
     }
 
     static string Size(long b) =>

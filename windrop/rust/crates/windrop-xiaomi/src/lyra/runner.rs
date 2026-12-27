@@ -430,7 +430,7 @@ fn advertisement() {
     let data="AkEBU4pAH7A2AAnZP7cFBwEHFiAKAwGl5gECASAjACMCu/8CHnVzZXItMDAwNDLnmoRYaWFvbWkgMTcgUHJvIE1heCYAJgUEIOC5XA==";
     assert_eq!(
         app_data(data).map(|(name, port, _)| (name, port)),
-        Some(("user-00042çšXiaomi 17 Pro Max".into(), 42470))
+        Some(("user-00042的Xiaomi 17 Pro Max".into(), 42470))
     );
     assert!(app_data(&data[..42]).is_none())
 }

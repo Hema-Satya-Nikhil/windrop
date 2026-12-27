@@ -238,11 +238,11 @@ mod tests {
             "everyone"
         );
         assert_eq!(
-            d.handle_request(&set(json!({"DeviceName":"çŒ«","AutoAcceptMode":"off"})))["ok"],
+            d.handle_request(&set(json!({"DeviceName":"猫","AutoAcceptMode":"off"})))["ok"],
             true
         );
         let loaded = make().handle_request(&get);
-        assert_eq!(loaded["result"]["DeviceName"], "çŒ«");
+        assert_eq!(loaded["result"]["DeviceName"], "猫");
         assert_eq!(loaded["result"]["Language"], "zh");
         assert_eq!(loaded["result"]["SaveFolder"], "D:/Drop");
         assert_eq!(loaded["result"]["Ask"], true);
@@ -272,7 +272,7 @@ mod tests {
     #[test]
     fn desktop_settings_roundtrip_unknown_fields_optional_reset_and_corrupt_guard() {
         let dir = tempfile::tempdir().unwrap();
-        let data = dir.path().join("ä¸­ææ°æ®");
+        let data = dir.path().join("中文数据");
         let make = || DaemonState::new(AppPaths::new(&data, dir.path()));
         let d = make();
         let path = data.join("settings.json");
@@ -280,9 +280,9 @@ mod tests {
         std::fs::write(
             &path,
             json!({
-                "DeviceName": "æ§è®¾å¤",
-                "SaveFolder": "D:\\æ§ç®å½",
-                "CustomSaveFolder": "D:\\ä¸­æä¸è½½\\æ§",
+                "DeviceName": "旧设备",
+                "SaveFolder": "D:\\旧目录",
+                "CustomSaveFolder": "D:\\中文下载\\旧",
                 "PluginSettings": { "demo": { "k": "v" } },
                 "FutureUiFlag": { "nested": true }
             })
@@ -300,19 +300,19 @@ mod tests {
             "method": "desktop.save",
             "params": {
                 "settings": {
-                    "DeviceName": "æµè¯çµè",
+                    "DeviceName": "测试电脑",
                     "Language": "zh",
                     "Ask": true,
                     "AutoAcceptMode": "off"
                 },
-                "folder": "D:\\ç¨æˆ·\\ä¸è½½ç®å½"
+                "folder": "D:\\用户\\下载目录"
             }
         }));
         assert_eq!(saved["ok"], true);
 
         let reloaded = make().handle_request(&json!({"id": 3, "method": "desktop.load"}));
         assert_eq!(reloaded["ok"], true);
-        assert_eq!(reloaded["result"]["DeviceName"], "æµè¯çµè");
+        assert_eq!(reloaded["result"]["DeviceName"], "测试电脑");
         assert_eq!(reloaded["result"]["FutureUiFlag"]["nested"], true);
         assert!(reloaded["result"].get("SaveFolder").is_none());
         assert!(reloaded["result"].get("CustomSaveFolder").is_none());
@@ -328,7 +328,7 @@ mod tests {
             d.handle_request(&json!({
                 "id": 5,
                 "method": "desktop.save",
-                "params": { "settings": { "DeviceName": "ä¸ä¼šè¦ç" } }
+                "params": { "settings": { "DeviceName": "不会覆盖" } }
             }))["ok"],
             false
         );
@@ -338,16 +338,16 @@ mod tests {
     #[test]
     fn history_rpc_roundtrip_chinese_paths_and_corrupt_read() {
         let dir = tempfile::tempdir().unwrap();
-        let data = dir.path().join("ä¸­æåŽå²");
+        let data = dir.path().join("中文历史");
         let make = || DaemonState::new(AppPaths::new(&data, dir.path()));
         let d = make();
         let items = json!([
             {
                 "Id": "rec001",
                 "Direction": "received",
-                "Peer": "æµè¯ææœº",
-                "Name": "ææ¡£.pdf",
-                "Paths": ["D:\\æŽ¥æ¶\\ææ¡£.pdf"],
+                "Peer": "测试手机",
+                "Name": "文档.pdf",
+                "Paths": ["D:\\接收\\文档.pdf"],
                 "Url": "",
                 "Bytes": 12345,
                 "Status": "done",
@@ -366,7 +366,7 @@ mod tests {
         let listed = make().handle_request(&json!({"id": 2, "method": "history.list"}));
         assert_eq!(listed["ok"], true);
         assert_eq!(listed["result"][0]["Id"], "rec001");
-        assert_eq!(listed["result"][0]["Paths"][0], "D:\\æŽ¥æ¶\\ææ¡£.pdf");
+        assert_eq!(listed["result"][0]["Paths"][0], "D:\\接收\\文档.pdf");
 
         // Corrupt history returns empty list instead of crashing.
         std::fs::write(data.join("history.json"), "not-json").unwrap();

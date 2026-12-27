@@ -41,10 +41,10 @@ fn system_family<'a>(name: &'a str, available: impl Fn(&str) -> bool) -> Option<
                 | "semi"
                 | "extra"
                 | "ultra"
-                | "ä¸­ç­"
-                | "å¸¸è§"
-                | "ç²ä½"
-                | "ç»ä½"
+                | "中等"
+                | "常规"
+                | "粗体"
+                | "细体"
         ) {
             return None;
         }
@@ -195,7 +195,7 @@ pub fn label(saved: &str) -> String {
     let c = catalog();
     match c.index(saved) {
         Some(i) => c.families[i].clone(),
-        None => format!("{} Â· {}", super::L::t("lang.auto"), auto_face(c)),
+        None => format!("{} · {}", super::L::t("lang.auto"), auto_face(c)),
     }
 }
 pub fn choices() -> Vec<(String, String)> {

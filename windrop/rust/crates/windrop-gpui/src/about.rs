@@ -230,7 +230,7 @@ impl Ui {
         let art = Art::current();
         let release = self.state.update_tag.clone();
         let status = if self.state.update_status.is_empty() {
-            "Windows 10 / 11  Â·  x64".into()
+            "Windows 10 / 11  ·  x64".into()
         } else {
             self.state.update_status.clone()
         };
@@ -393,7 +393,7 @@ impl Ui {
             for &(glyph, title, hint, key, action) in rows {
                 let mut desc = L::t(hint);
                 if let Join(_, _, QQ) = action {
-                    desc = format!("{QQ} Â· {desc}")
+                    desc = format!("{QQ} · {desc}")
                 }
                 let label = L::t(key);
                 let w = button_width(cx, &label);

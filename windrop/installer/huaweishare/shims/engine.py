@@ -28,8 +28,8 @@ def transfer_error_detail(error, receiving=False):
     if isinstance(error, TransferError):
         return str(error)
     if isinstance(error, OSError) and getattr(error, 'errno', None) == 28:
-        return t('Not enough disk space.', 'ç£ç˜ç©ºé´ä¸è¶³ã€')
-    return t('Huawei Share transfer failed.', 'åŽä¸ºåˆäº«ä¼ è¾å¤±è´¥ã€')
+        return t('Not enough disk space.', '磁盘空间不足。')
+    return t('Huawei Share transfer failed.', '华为分享传输失败。')
 
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == '--huawei-send':
     here = Path(__file__).resolve().parent          # androp/Sources (with these shims)

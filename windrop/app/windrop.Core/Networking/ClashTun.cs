@@ -26,7 +26,7 @@ internal static class ClashTun
 
     /// <summary>
     /// mihomo, the core of today's Clash clients, describes its adapter as "Meta Tunnel"
-    /// whatever the client names it (Mihomo, Meta, Connecatâ€¦); Windows may add " #2".
+    /// whatever the client names it (Mihomo, Meta, Connecat…); Windows may add " #2".
     /// Other tunnels (Tailscale, WireGuard, winawdl) have descriptions of their own.
     /// </summary>
     internal static bool IsTun(string description, OperationalStatus status) =>

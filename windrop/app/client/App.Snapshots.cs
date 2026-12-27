@@ -81,7 +81,7 @@ public sealed partial class App
         Model.Update = "0.1.40";
         Motion.ForceOn = true;
         Model.Devices.Add(new Device { Id = "a", Name = "iPhone", Model = "iPhone15,2" });
-        Model.Devices.Add(new Device { Id = "b", Name = "MacBook Air", Model = "Mac14,2", Busy = true, Progress = 0.42, State = "sending", Status = $"{L.F("send.sending", 0.42)} Â· 48.5 MB/s" });
+        Model.Devices.Add(new Device { Id = "b", Name = "MacBook Air", Model = "Mac14,2", Busy = true, Progress = 0.42, State = "sending", Status = $"{L.F("send.sending", 0.42)} · 48.5 MB/s" });
         Model.Devices.Add(new Device { Id = "c", Name = "iPad Pro", Model = "iPad14,5", State = "sent", Status = L.T("send.sent") });
         Model.Devices.Add(new Device { Id = "d", Name = "iPhone 15 Pro Max", Model = "iPhone16,2", State = "declined", Status = L.T("send.declined") });
         var asking = new Request { Id = "r", Sender = "iPhone", Model = "iPhone15,2", What = L.F("what.photos", 3) };
@@ -127,7 +127,7 @@ public sealed partial class App
             }, 0),
             ("drag-float-staged", () => DragFloatWindow.ForSnapshot("staged"), 0),
             ("drag-float-pinned", () => DragFloatWindow.ForSnapshot("staged-pinned"), 0),
-            ("warning", () => new WarningWindow(L.T("send.folderTitle"), L.F("send.folderLead", "è§åˆ™"), L.T("send.unsupportedType")), 0),
+            ("warning", () => new WarningWindow(L.T("send.folderTitle"), L.F("send.folderLead", "规则"), L.T("send.unsupportedType")), 0),
             ("confirm", () => new ConfirmWindow(L.T("hist.heading"), L.T("hist.clearAsk"), L.T("hist.clear")), 0),
             ("module-dialog", () => new ModuleDialogWindow("My Share", new ModuleDialog("Pair with Pixel 9?", "Type the code shown on the phone.", ["Cancel", "Pair"], new("Code", "", 6))), 0),
             ("xiaomi-pair", () =>
@@ -159,7 +159,7 @@ public sealed partial class App
                 Settings.MtaOn = true;
                 Settings.RelayOn = true;
                 // Sample rules: two sources to one Android phone, and the phone back to the iPhone.
-                var iphone = new RelayEnd(RelayEnd.AirDrop, "Zheâ€™s iPhone", "Zheâ€™s iPhone");
+                var iphone = new RelayEnd(RelayEnd.AirDrop, "Zhe’s iPhone", "Zhe’s iPhone");
                 var ipad = new RelayEnd(RelayEnd.AirDrop, "iPad", "iPad");
                 var phone = new RelayEnd(RelayEnd.Mta, "OnePlus 12", "OnePlus 12");
                 Settings.RelayRules = Relay.Save([new RelayRule(iphone, phone), new RelayRule(ipad, phone), new RelayRule(phone, iphone)]);
@@ -178,7 +178,7 @@ public sealed partial class App
             ("wifi", () => { var w = new WifiWindow(); w.Render(wifiState); return w; }, 0),
             ("wifi-windows", () => { var w = new WifiWindow(); wifiState["mode"] = "ondemand"; w.Render(wifiState); return w; }, 0),
             ("tray", () => { var m = new TrayMenu(); m.Loaded += (_, _) => m.OpenModes(); return m; }, 0),
-            ("main-receiving", () => { Settings.DeviceView = "radar"; asking.Receiving = true; asking.Progress = 0.6; asking.Status = $"{L.F("req.receivingPct", 0.6)} Â· 46.2 MB/s"; return Main("ready"); }, 0),
+            ("main-receiving", () => { Settings.DeviceView = "radar"; asking.Receiving = true; asking.Progress = 0.6; asking.Status = $"{L.F("req.receivingPct", 0.6)} · 46.2 MB/s"; return Main("ready"); }, 0),
             ("main-done", () => { asking.Receiving = false; var w = Main("ready"); w.Loaded += (_, _) => Dispatcher.BeginInvoke(Model.RaiseStored); return w; }, 0),
             ("main-empty", () => { Settings.DeviceView = "radar"; Model.Devices.Clear(); Model.Requests.Clear(); return Main("ready"); }, 0),
             ("main-starting", () => Main("starting"), 0),

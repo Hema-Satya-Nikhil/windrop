@@ -40,7 +40,7 @@ internal static class QuickShareSelfTest
             "48FC9F5E0000002923FC9F5E5156503018020000000000000000000000000000000006E79AAEE7828E60B4A2047F4D00001234");
         Check(QuickShareBluetooth.TryParseMediumAdvertisement(androidAdvertisement, out var androidPeer, out var parseReason),
             $"named Android extended advertisement: {parseReason}");
-        Check(androidPeer == new QuickShareBluetooth.BlePeer("51565030", "çš®çŽ", 1, "60:B4:A2:04:7F:4D") &&
+        Check(androidPeer == new QuickShareBluetooth.BlePeer("51565030", "皮炎", 1, "60:B4:A2:04:7F:4D") &&
             QuickShareBluetooth.IsPublicRfcommPeer(androidPeer), "named Android endpoint and address");
         androidAdvertisement[17] |= 0x10;
         Check(QuickShareBluetooth.TryParseMediumAdvertisement(androidAdvertisement, out var privatePeer, out _) &&

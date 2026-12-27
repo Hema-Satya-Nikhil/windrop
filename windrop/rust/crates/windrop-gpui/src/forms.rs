@@ -15,12 +15,12 @@ pub fn grid(n: f32) -> f32 {
 }
 // GPUI treats each CJK punctuation mark as a possible line start. Move a
 // short preceding phrase with it and measure the same text that we paint.
-const CLOSING: &str = "ï¼Œã€ã€ï¼šï¼ï¼ï¼Ÿï¼ã€ã€ã€ã€ã€â€â€™";
+const CLOSING: &str = "，。、：；！？）》」』】〕”’";
 fn adjust_break(line: &str, boundary: usize) -> usize {
     let Some((before, after)) = line.split_at_checked(boundary) else { return boundary };
     // If only one or two characters of the next sentence fit, move the
     // entire sentence down rather than splitting its first word.
-    if let Some((i, c)) = before.char_indices().rev().take(3).find(|(_, c)| "ã€ï¼ï¼Ÿ".contains(*c)) {
+    if let Some((i, c)) = before.char_indices().rev().take(3).find(|(_, c)| "。！？".contains(*c)) {
         let next = i + c.len_utf8();
         if !line[next..].starts_with(|c| CLOSING.contains(c)) {
             return next;
@@ -30,7 +30,7 @@ fn adjust_break(line: &str, boundary: usize) -> usize {
     for (i, c) in before.char_indices().rev() {
         if !CLOSING.contains(c) && !c.is_whitespace() {
             if let Some((j, sep)) = before[..i].char_indices().rev().take(10)
-                .find(|(_, c)| "ã€ï¼ï¼Œã€ ".contains(*c))
+                .find(|(_, c)| "。；，、 ".contains(*c))
             {
                 let next = j + sep.len_utf8();
                 if !line[next..].starts_with(|c| CLOSING.contains(c)) {
@@ -67,13 +67,13 @@ pub fn wrap_hint(cx: &App, text: String, width: f32) -> String {
 
 #[::core::prelude::v1::test]
 fn cjk_closing_marks_travel_with_the_preceding_phrase() {
-    for (text, tail) in [("ç¦»çº¿æ¶ï¼Œä¿å­˜åœ¨æœ¬æœºã€", "ã€"), ("è¿žæŽ¥ä¸­ï¼Œç¨åŽéè¯", "ï¼Œç¨åŽéè¯"),
-                         ("å¦éæ­æµè¯·å³é­ï¼ã€", "ï¼ã€"), ("å¦éæ­æµè¯·å³é­ï¼ã€", "ã€")] {
+    for (text, tail) in [("离线时，保存在本机。", "。"), ("连接中，稍后重试", "，稍后重试"),
+                         ("如遇断流请关闭）。", "）。"), ("如遇断流请关闭）。", "。")] {
         let at = adjust_break(text, text.len() - tail.len());
         assert!(at > 0 && !text[at..].starts_with(|c| CLOSING.contains(c)));
     }
-    assert_eq!(adjust_break("æ™®é€šæ¢è¡Œ", 6), 6);
-    assert_eq!(adjust_break("å®Œæˆã€é€ç¨äºŽ", "å®Œæˆã€é€".len()), "å®Œæˆã€".len());
+    assert_eq!(adjust_break("普通换行", 6), 6);
+    assert_eq!(adjust_break("完成。适用于", "完成。适".len()), "完成。".len());
 }
 
 pub fn height(cx: &App, text: &str, width: f32) -> f32 {

@@ -1374,7 +1374,7 @@ int main(int argc, char **argv) {
        * AWDL. The yield tick below gives the AP a third of the air in 200 ms
        * windows as soon as its own traffic says somebody is using it -- 4.5 s
        * alone left the AP 10 % and every DNS query timed out while a transfer
-       * ran (2026-12-14 20:50: "ç™¾åº¦éƒ½æ‰“ä¸å¼€").
+       * ran (2026-12-14 20:50: "百度都打不开").
        *
        * 10 s was tried on 2026-12-15 10:24 and is worse, not better: the phone
        * (same one that went 9 MB/s at 10:08 on 4.5 s) then churned its

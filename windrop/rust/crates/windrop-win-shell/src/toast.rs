@@ -364,7 +364,7 @@ fn show_xml(xml: &str, tag: Option<&str>) -> Option<String> {
 
 #[test]
 fn hero_uri_escapes_path_without_losing_drive() {
-    assert_eq!(path_to_file_uri(Path::new(r"C:\çŒ« 1\100%#2.jpg")),
+    assert_eq!(path_to_file_uri(Path::new(r"C:\猫 1\100%#2.jpg")),
                "file:///C:/%E7%8C%AB%201/100%25%232.jpg");
 }
 

@@ -342,7 +342,7 @@ impl Ui {
                     31.,
                     y + 14.,
                     410.,
-                    device.replace('|', " Â· "),
+                    device.replace('|', " · "),
                     13.,
                     INK,
                 ))
@@ -388,7 +388,7 @@ impl Ui {
                             7.,
                             16.,
                             262.,
-                            device.replace('|', " Â· "),
+                            device.replace('|', " · "),
                             13.,
                             INK,
                         )),

@@ -66,26 +66,26 @@ fn classify(s: &str) -> Option<&'static str> {
     [
         (
             "certificate",
-            &["certificate", "badsignature", "tls", "è¯ä¹¦"][..],
+            &["certificate", "badsignature", "tls", "证书"][..],
         ),
-        ("timeout", &["timeout", "timed out", "10060", "è¶æ¶"]),
+        ("timeout", &["timeout", "timed out", "10060", "超时"]),
         ("peer_changed", &["receiver_changed", "peer changed"]),
         (
             "permission",
-            &["access denied", "permission denied", "æç»è®¿é®"],
+            &["access denied", "permission denied", "拒绝访问"],
         ),
-        ("storage", &["disk full", "no space", "ç©ºé´ä¸è¶³"]),
+        ("storage", &["disk full", "no space", "空间不足"]),
         (
             "connection",
-            &["connection", "unreachable", "reset by peer", "è¿žæŽ¥å¤±è´¥"],
+            &["connection", "unreachable", "reset by peer", "连接失败"],
         ),
-        ("radio", &["deaf", "stall", "firmware", "åºä»¶"]),
+        ("radio", &["deaf", "stall", "firmware", "固件"]),
         (
             "authentication",
-            &["unauthorized", "authentication", "signing in", "ç™»å½å¤±è´¥"],
+            &["unauthorized", "authentication", "signing in", "登录失败"],
         ),
-        ("failure", &["error", "failed", "fatal", "å¤±è´¥", "é™è¯¯"]),
-        ("warning", &["warn", "è­¦åŠ"]),
+        ("failure", &["error", "failed", "fatal", "失败", "错误"]),
+        ("warning", &["warn", "警告"]),
     ]
     .into_iter()
     .find_map(|(tag, words)| words.iter().any(|w| s.contains(w)).then_some(tag))
@@ -126,7 +126,7 @@ fn subsystem(s: &str) -> Option<&'static str> {
         s.split(|c: char| !c.is_ascii_alphanumeric())
             .any(|w| w == term)
     };
-    let timed = ["timeout", "timed out", "è¶æ¶"]
+    let timed = ["timeout", "timed out", "超时"]
         .iter()
         .any(|w| s.contains(w));
     if timed && token("ble") && s.contains("beacon") {
@@ -539,7 +539,7 @@ fn subsystem_signals() {
     );
     assert_eq!(signal("available beacon timeout"), None);
     assert_eq!(
-        signal(&format!("{}ä¸­ BadSignature", "a".repeat(2047))),
+        signal(&format!("{}中 BadSignature", "a".repeat(2047))),
         None
     );
 }

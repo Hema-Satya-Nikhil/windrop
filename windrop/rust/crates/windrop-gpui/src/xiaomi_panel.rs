@@ -2,11 +2,11 @@
 // Copyright (c) 2026 HEMA SATYA NIKHIL
 // Windrop - Native File Transfer for Windows
 // All rights reserved.
-//! å°ç±³äºä¼ è´¦å·å¡çï¼šLyra æ«ç ç™»å½ã€
+//! 小米互传账号卡片：Lyra 扫码登录。
 //!
-//! è¿ç§»èª app/client/XiaomiShareWindow.xaml + XiaomiLyraLoginWindow.xaml åŒ
-//! ui/src/views/DialogsView.ts çš buildXiaomiLoginï¼šå¼€å§æ«ç  â æ˜¾ç¤ºäºŒç»´ç  â
-//! æ¯ç§è½®è¯¢ â å·²ç™»å½å±ç¤ºè´¦å· â é€€åºç™»å½ã€
+//! 迁移自 app/client/XiaomiShareWindow.xaml + XiaomiLyraLoginWindow.xaml 和
+//! ui/src/views/DialogsView.ts 的 buildXiaomiLogin：开始扫码 → 显示二维码 →
+//! 每秒轮询 → 已登录展示账号 → 退出登录。
 use super::*;
 use base64::Engine as _;
 use serde_json::{Value, json};
@@ -16,16 +16,16 @@ use std::sync::{
 };
 use std::time::Duration;
 
-/// å¼€å§ / åæ¶ˆ / é€€åºç™»å½éƒ½ä¼š +1ï¼Œæ­£åœ¨è·çšè½®è¯¢å¾ªçŽ¯åçŽ°ä»£å·å˜äºå°±èªè¡Œé€€åºã€
+/// 开始 / 取消 / 退出登录都会 +1，正在跑的轮询循环发现代号变了就自行退出。
 static GENERATION: AtomicU64 = AtomicU64::new(0);
 
-/// åŽç«¯ `xiaomi()` çšå­æ®µé¡ºåºï¼ˆaccounts.rs:53ï¼ã€
+/// 后端 `xiaomi()` 的字段顺序（accounts.rs:53）。
 fn blank() -> Value {
     json!({"phase":"idle","signedIn":false,"qrDataUrl":null,"userId":"","nickname":"","error":""})
 }
 
-/// åŽç«¯å·²ç»æŠŠäºŒç»´ç ç»æˆ PNGï¼ˆ`qrDataUrl`ï¼Œaccounts.rs:305ï¼ï¼Œè¿™éŒåªè´Ÿè´£è§£ç ã€
-/// Windrop-gpui æ²¡æœ qrcode ä¾èµï¼ˆå®ƒåœ¨ Windrop-media éŒï¼ï¼Œæ€ä»¥ä¸éæŽæ¨¡åçŸ©é˜µã€
+/// 后端已经把二维码画成 PNG（`qrDataUrl`，accounts.rs:305），这里只负责解码。
+/// Windrop-gpui 没有 qrcode 依赖（它在 Windrop-media 里），所以不重排模块矩阵。
 fn image(url: &str) -> Option<Arc<Image>> {
     let data = url.strip_prefix("data:image/png;base64,")?;
     let bytes = base64::engine::general_purpose::STANDARD.decode(data).ok()?;
@@ -33,7 +33,7 @@ fn image(url: &str) -> Option<Arc<Image>> {
 }
 
 impl Ui {
-    /// å°ç±³äºä¼ å¡çï¼ˆå«æ«ç ç™»å½ï¼ã€`y` æ˜¯å¡çé¡¶è¾¹ï¼Œè¿åžåˆè¡¨ä¸Žå¡çé«˜åº¦ã€
+    /// 小米互传卡片（含扫码登录）。`y` 是卡片顶边，返回列表与卡片高度。
     pub(super) fn xiaomi_card(
         &self,
         mut list: Div,
@@ -168,7 +168,7 @@ impl Ui {
         }
         (list, h)
     }
-    /// æŠŠä¸€æ¬¡åŽç«¯åžå¤å¹¶è¿ `prefs.xiaomi`ï¼è¿åžåˆå¹¶åŽçš phaseï¼ˆç©ºä¸²è¡¨ç¤ºæœ¬å¾ªçŽ¯å·²è¢«åä»£ï¼ã€
+    /// 把一次后端回复并进 `prefs.xiaomi`；返回合并后的 phase（空串表示本循环已被取代）。
     fn xiaomi_apply(&mut self, reply: Result<Value, String>, keep: Option<String>) -> String {
         let mut v = match reply {
             Ok(v) => v,
@@ -196,8 +196,8 @@ impl Ui {
         if v["signedIn"] == true || v["phase"] == "signed_in" {
             v["signedIn"] = json!(true);
             v["qrDataUrl"] = Value::Null;
-            // åŽç«¯ poll æˆåŠŸæ¶ä¼š account_patch XiaomiShareOn=trueï¼ˆaccounts.rs:318ï¼ï¼Œ
-            // æœ¬åœ°å¼€å³è·Ÿç€åŒæ­¥ï¼Œstate ä¹Ÿæ¹ï¼Œåå¾ä¿å­˜æ¶æŠŠå®ƒåˆå™åžåŽ»ã€
+            // 后端 poll 成功时会 account_patch XiaomiShareOn=true（accounts.rs:318），
+            // 本地开关跟着同步，state 也改，免得保存时把它又写回去。
             if let Some(on) = self.options.get_mut(4) {
                 *on = true
             }
@@ -205,8 +205,8 @@ impl Ui {
                 *on = true
             }
         } else if !v["qrDataUrl"].is_string() {
-            // è½®è¯¢é€ä¸­åŽç«¯åªåž phase + qrDataUrl:nullï¼Œæ²¿ç¨ä¸Šä¸€å¼ ç ï¼
-            // å·²ç»ä¸åœ¨æ«ç æµç¨éŒå°±æŠŠæ§ç ä¸¢æŽã€
+            // 轮询途中后端只回 phase + qrDataUrl:null，沿用上一张码；
+            // 已经不在扫码流程里就把旧码丢掉。
             let scanning = matches!(v["phase"].as_str().unwrap_or(""), "waiting_scan" | "scanned");
             v["qrDataUrl"] = if scanning {
                 keep.map(Value::String).unwrap_or(Value::Null)
@@ -218,7 +218,7 @@ impl Ui {
         self.prefs.xiaomi = v;
         phase
     }
-    /// xiaomi_lyra_start_qr_login ç¶åŽæ¯ç§ xiaomi_lyra_poll_loginï¼Œç´åˆ°ç™»å½æˆåŠŸæˆæŠ¥é™ã€
+    /// xiaomi_lyra_start_qr_login 然后每秒 xiaomi_lyra_poll_login，直到登录成功或报错。
     fn xiaomi_begin(&mut self, cx: &mut Context<Self>) {
         let Some(l) = self.live.clone() else { return };
         let generation = GENERATION.fetch_add(1, Ordering::SeqCst) + 1;
@@ -261,7 +261,7 @@ impl Ui {
         })
         .detach();
     }
-    /// åæ¶ˆæ«ç ï¼šè®©åŽç«¯é£è½®ç™»å½èªçŸèªç­ï¼Œæ¸æŽæœ¬åœ°äºŒç»´ç ã€
+    /// 取消扫码：让后端那轮登录自生自灭，清掉本地二维码。
     fn xiaomi_cancel(&mut self) {
         GENERATION.fetch_add(1, Ordering::SeqCst);
         let mut v = self.prefs.xiaomi.clone();
@@ -273,8 +273,8 @@ impl Ui {
         v["error"] = json!("");
         self.prefs.xiaomi = v;
     }
-    /// éæ°æä¸€æ¬¡ xiaomi_lyra_statusï¼ˆæåŠ¨åˆ·æ°æŒé®ï¼ã€ä¿ç™å·²æ˜¾ç¤ºçšäºŒç»´ç ï¼Œ
-    /// åå¾è½®è¯¢ä¸­é€åˆ·æ°æŠŠç æ¦æŽã€
+    /// 重新拉一次 xiaomi_lyra_status（手动刷新按钮）。保留已显示的二维码，
+    /// 免得轮询中途刷新把码擦掉。
     fn xiaomi_status(&mut self, cx: &mut Context<Self>) {
         let Some(l) = self.live.clone() else { return };
         let keep = self.prefs.xiaomi["qrDataUrl"].as_str().map(str::to_owned);
@@ -287,7 +287,7 @@ impl Ui {
         })
         .detach();
     }
-    /// é€€åºç™»å½ï¼šxiaomi_lyra_logout åž nullï¼ŒæˆåŠŸå³æ¸ç©ºè´¦å·æ€ã€
+    /// 退出登录：xiaomi_lyra_logout 回 null，成功即清空账号态。
     fn xiaomi_sign_out(&mut self, cx: &mut Context<Self>) {
         let Some(l) = self.live.clone() else { return };
         GENERATION.fetch_add(1, Ordering::SeqCst);

@@ -994,9 +994,9 @@ DIFF = r'''--- a/CMakeLists.txt
 
 +     * 128, not RTK_MAX_RX_DESC_NUM (512): the 88xx plane needs one contiguous
 
-+     * bus run, and on Windows that is one 2 MiB locked block. 8Ã32 KiB bounce +
++     * bus run, and on Windows that is one 2 MiB locked block. 8×32 KiB bounce +
 
-+     * 8Ã4 KiB TX BD + 128Ã8 BD + 128Ã11480 RX = 1.68 MiB fits; 512 entries
++     * 8×4 KiB TX BD + 128×8 BD + 128×11480 RX = 1.68 MiB fits; 512 entries
 
 +     * would need three blocks. */
 

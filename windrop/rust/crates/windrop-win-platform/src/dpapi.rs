@@ -171,7 +171,7 @@ mod tests {
     fn dpapi_roundtrip_and_module_settings_secret_format() {
         let dir = tempfile::tempdir().unwrap();
         let id = "org.example.dpapi-test";
-        save_module_setting_in(dir.path(), id, "token", "s3cr3t-çŒ«-value", true).unwrap();
+        save_module_setting_in(dir.path(), id, "token", "s3cr3t-猫-value", true).unwrap();
         save_module_setting_in(dir.path(), id, "plain", "hello", false).unwrap();
 
         let raw = fs::read_to_string(dir.path().join(format!("{id}.json"))).unwrap();
@@ -179,10 +179,10 @@ mod tests {
         let enc = parsed.get("token").expect("token key");
         assert!(enc.starts_with(SECRET_PREFIX), "expected dpapi: prefix, got {enc}");
         assert_eq!(parsed.get("plain").map(String::as_str), Some("hello"));
-        assert_eq!(unprotect(&enc[SECRET_PREFIX.len()..]).as_deref(), Some("s3cr3t-çŒ«-value"));
+        assert_eq!(unprotect(&enc[SECRET_PREFIX.len()..]).as_deref(), Some("s3cr3t-猫-value"));
 
         let loaded = load_module_settings_in(dir.path(), id);
-        assert_eq!(loaded.get("token").map(String::as_str), Some("s3cr3t-çŒ«-value"));
+        assert_eq!(loaded.get("token").map(String::as_str), Some("s3cr3t-猫-value"));
         assert_eq!(loaded.get("plain").map(String::as_str), Some("hello"));
 
         // Tampered ciphertext returns None cleanly instead of failing the load.
@@ -195,7 +195,7 @@ mod tests {
         .unwrap();
         let loaded2 = load_module_settings_in(dir.path(), id);
         assert!(!loaded2.contains_key("bad"));
-        assert_eq!(loaded2.get("token").map(String::as_str), Some("s3cr3t-çŒ«-value"));
+        assert_eq!(loaded2.get("token").map(String::as_str), Some("s3cr3t-猫-value"));
 
         delete_module_settings_in(dir.path(), id).unwrap();
         assert!(!dir.path().join(format!("{id}.json")).exists());

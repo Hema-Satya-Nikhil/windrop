@@ -3,7 +3,7 @@
 // Windrop - Native File Transfer for Windows
 // All rights reserved.
 //! Read-only MTA BLE & GATT diagnostic scan matching `MtaEngine::ScanDiagnosticsAsync`
-//! (`app/Windrop.Core/Protocols/MtaEngine.cs`, lines 37â€177).
+//! (`app/Windrop.Core/Protocols/MtaEngine.cs`, lines 37–177).
 
 use std::collections::{BTreeMap, HashMap};
 use std::fmt;

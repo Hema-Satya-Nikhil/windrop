@@ -54,7 +54,7 @@ internal static class RelaySelfTest
                 """);
             var share = Path.Combine(folder.FullName, "share.TXT");
             var multiple = Path.Combine(folder.FullName, "multiple.txt");
-            File.WriteAllText(share, "ã€æ é¢˜ã€ https://b23.tv/xxxx");
+            File.WriteAllText(share, "【标题】 https://b23.tv/xxxx");
             File.WriteAllText(multiple, $"{wiki}\nhttps://example.org/");
             var mixed = Relay.FilesToForward(folder.FullName,
                 ["notes.txt", "link.txt", "share.TXT", "multiple.txt", "link.webloc", "web.url"],

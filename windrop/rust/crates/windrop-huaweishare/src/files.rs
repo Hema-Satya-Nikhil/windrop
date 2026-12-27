@@ -81,7 +81,7 @@ fn safe_name(raw: &str) -> String {
         .to_ascii_uppercase();
     let port = |p: &str| {
         let digit = stem.strip_prefix(p).filter(|d| d.chars().count() == 1);
-        digit.is_some_and(|d| "0123456789Â¹Â²Â³".contains(d))
+        digit.is_some_and(|d| "0123456789¹²³".contains(d))
     };
     let device = matches!(
         stem.as_str(),
@@ -193,7 +193,7 @@ mod tests {
     fn names_from_a_phone_stay_in_the_folder() {
         for (raw, safe) in [
             ("../../a.txt", "a.txt"),
-            ("C:\\x\\ç§ç:1?.jpg", "ç§ç_1_.jpg"),
+            ("C:\\x\\照片:1?.jpg", "照片_1_.jpg"),
             ("con.txt", "_con.txt"),
             ("COM1", "_COM1"),
             ("a\u{202e}gpj.exe. .", "agpj.exe"),
@@ -201,7 +201,7 @@ mod tests {
         ] {
             assert_eq!(safe_name(raw), safe);
         }
-        assert!(safe_name(&"ä¸­".repeat(200)).len() <= 240);
+        assert!(safe_name(&"中".repeat(200)).len() <= 240);
     }
 
     #[test]

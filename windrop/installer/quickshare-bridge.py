@@ -60,7 +60,7 @@ def safe_name(name):
     name = re.sub(r'[<>:"/\\|?*\x00-\x1f\x7f]', "_", name).strip(" .")
     name = name[:140].rstrip(" .") or "file"
     stem = name.split(".", 1)[0].rstrip(" ")
-    if re.fullmatch(r"(CON|CONIN\$|CONOUT\$|PRN|AUX|NUL|COM[1-9Â¹Â²Â³]|LPT[1-9Â¹Â²Â³])", stem, re.IGNORECASE):
+    if re.fullmatch(r"(CON|CONIN\$|CONOUT\$|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])", stem, re.IGNORECASE):
         name = "_" + name
     return name
 
@@ -2725,7 +2725,7 @@ def self_test():
         for mixed in (False, True):
             with tempfile.TemporaryDirectory(dir=target) as staging, tempfile.TemporaryDirectory(dir=target) as dest:
                 meta = send.wf_pb2.TextMetadata
-                body = "Hello, ä¸çŒ".encode("utf-8") if mixed else t_item.data
+                body = "Hello, 世界".encode("utf-8") if mixed else t_item.data
                 offer = send.wf_pb2.IntroductionFrame(text_metadata=[
                     meta(type=meta.Type.TEXT if mixed else meta.Type.URL, payload_id=101, size=len(body)),
                 ])

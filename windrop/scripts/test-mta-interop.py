@@ -23,7 +23,7 @@ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 EXE = Path(__file__).resolve().parents[1] / "rust/target/debug/examples/mta_interop.exe"
 HOST = "127.0.0.1"
-FILES = {"æµè¯æä»¶.txt": "äºä¼ ".encode(), "empty.bin": b"", "large.dat": bytes(range(256)) * 8193}
+FILES = {"测试文件.txt": "互传".encode(), "empty.bin": b"", "large.dat": bytes(range(256)) * 8193}
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -74,7 +74,7 @@ async def python_receive(proc, key, accept, phone):
     write(proc, dict(state=0, key=public(key), version="10014", pv=4, isFast=0))
     init, offer = await read(proc), await read(proc)
     decode = transform(key, init, True)
-    assert decode(init["device_name"]) == "çµè" and int(decode(init["number"])) == len(FILES)
+    assert decode(init["device_name"]) == "电脑" and int(decode(init["number"])) == len(FILES)
     assert decode(offer["ip"]) == HOST
     port = int(decode(offer['port']))
     addr = f"{HOST}:{port}"
@@ -159,7 +159,7 @@ async def python_send(proc, key, accept, root, phone):
         site = web.TCPSite(runner, HOST, 0, ssl_context=context(root, key))
         await site.start()
         enc = transform(key, await read(proc))
-        write(proc, dict(key=public(key), device_name=enc("ææœº"), number=enc(str(len(FILES))),
+        write(proc, dict(key=public(key), device_name=enc("手机"), number=enc(str(len(FILES))),
                          version=enc("10014"), type=enc("*/*"), pv=4))
         write(proc, dict(wlan="wlan", ip=enc(HOST), port=enc(str(runner.addresses[0][1]))))
         await done

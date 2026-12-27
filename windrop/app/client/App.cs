@@ -524,7 +524,7 @@ public sealed partial class App : Application
         }
     }
 
-    /// <summary>--send FILEâ€¦, --background, or a Windrop: URI from a notification.</summary>
+    /// <summary>--send FILE…, --background, or a Windrop: URI from a notification.</summary>
     void HandleArgs(string[] args, bool fromStart)
     {
         int open = Array.IndexOf(args, "--settings");

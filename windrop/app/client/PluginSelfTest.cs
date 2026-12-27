@@ -14,7 +14,7 @@ internal static class PluginSelfTest
     const string Good = """
     {
       "id": "org.example.echo",
-      "name": { "en": "Echo Share", "zh": "åžå£°äºä¼ " },
+      "name": { "en": "Echo Share", "zh": "回声互传" },
       "description": "A sample",
       "version": "1.0.0",
       "kind": "transport",
@@ -96,7 +96,7 @@ internal static class PluginSelfTest
         var m = PluginManifest.Parse(Good);
         Check(m.Id == "org.example.echo" && m.Version == "1.0.0" && m.Entry == "bridge.exe" && m.EntryType == "exe", "good manifest");
         Check(m.Firewall.Count == 2 && m.Firewall[1] == ("udp", "5683"), "firewall rules");
-        Check(m.Name["zh"] == "åžå£°äºä¼ ", "localized name");
+        Check(m.Name["zh"] == "回声互传", "localized name");
         Check(m.FitsVersion(new Version(2, 7, 2)) && !m.FitsVersion(new Version(1, 9)), "minWindrop");
         Check(typeof(PluginHost).Assembly.GetName().Version == typeof(PluginSelfTest).Assembly.GetName().Version, "the core has the client's version");
         Check(Rejects("[]") && Rejects("{"), "not an object");
@@ -404,7 +404,7 @@ internal static class PluginSelfTest
             "api": 2, "permissions": ["lan", "send-files"],
             "settings": [
               { "key": "port", "type": "number", "label": "Port", "default": 5000, "min": 1024, "max": 65535 },
-              { "key": "fast", "type": "switch", "label": { "en": "Fast", "zh": "å¿«é€Ÿ" } },
+              { "key": "fast", "type": "switch", "label": { "en": "Fast", "zh": "快速" } },
               { "key": "mode", "type": "choice", "label": "Mode", "options": [ { "value": "a", "label": "A" }, { "value": "b", "label": "B" } ] },
               { "key": "server", "type": "text", "label": "Server", "maxLength": 10 }
             ],

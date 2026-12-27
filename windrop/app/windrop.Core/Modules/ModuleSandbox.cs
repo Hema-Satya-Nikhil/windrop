@@ -49,7 +49,7 @@ public static class ModuleSandbox
         return "Windrop.module." + moduleId[..(64 - 17 - hash.Length)] + "." + hash;
     }
 
-    /// <summary>The container's SID ("S-1-15-2-â€¦"), the same every time for a module.</summary>
+    /// <summary>The container's SID ("S-1-15-2-…"), the same every time for a module.</summary>
     public static string ContainerSid(string moduleId)
     {
         int hr = DeriveAppContainerSidFromAppContainerName(ContainerName(moduleId), out var sid);

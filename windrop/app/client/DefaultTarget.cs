@@ -38,7 +38,7 @@ public sealed record DefaultTarget(string Protocol, string Key, string Name)
 
     public bool Matches(Device d) => !d.ForAsk && Key.Length > 0 && Same(FromDevice(d));
 
-    public string Label => $"{Name} Â· {ProtocolLabel(Protocol)}";
+    public string Label => $"{Name} · {ProtocolLabel(Protocol)}";
 
     public static string ProtocolLabel(string protocol) => protocol switch
     {

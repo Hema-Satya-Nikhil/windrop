@@ -11,12 +11,12 @@ import type { WindowAction } from '../types/ipc';
 type Child = Node | string | null | undefined | false;
 type Attrs = Record<string, string | number | boolean | null | undefined>;
 
-/** "button.nd-btn.is-small" â "button". */
+/** "button.nd-btn.is-small" → "button". */
 type TagOf<S extends string> = S extends `${infer T}.${string}` ? T : S;
 type ElementOf<S extends string> =
   TagOf<S> extends keyof HTMLElementTagNameMap ? HTMLElementTagNameMap[TagOf<S>] : HTMLElement;
 
-/** `h('div.nd-row.nd-gap-8', { title: 'x' }, child, â€¦)`: tag with dotted classes. */
+/** `h('div.nd-row.nd-gap-8', { title: 'x' }, child, …)`: tag with dotted classes. */
 export function h<S extends string>(spec: S, attrs?: Attrs | null, ...children: Child[]): ElementOf<S> {
   const [tag, ...classes] = spec.split('.');
   const el = document.createElement(tag || 'div') as unknown as ElementOf<S> & HTMLElement;

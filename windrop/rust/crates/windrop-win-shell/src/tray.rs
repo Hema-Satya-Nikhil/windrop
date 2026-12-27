@@ -500,7 +500,7 @@ pub fn tray_hover_text(label: &str) -> String {
     if label.is_empty() {
         "Windrop".to_string()
     } else {
-        format!("Windrop â€ {label}")
+        format!("Windrop — {label}")
     }
 }
 

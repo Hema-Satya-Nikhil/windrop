@@ -545,7 +545,7 @@ export class MainView {
     const rules = s.relayRules ?? [];
     if (rules.length > 0) {
       const first = rules[0]!;
-      const pair = rules.length === 1 ? `${first.from} â ${first.to}` : f('relay.rulesCount', rules.length);
+      const pair = rules.length === 1 ? `${first.from} → ${first.to}` : f('relay.rulesCount', rules.length);
       rows.push(
         h(
           'div.nd-popup-row',
@@ -620,8 +620,8 @@ export class MainView {
     this.pluginBars.replaceChildren(
       ...bars.map((bar) => {
         const text = h('div.nd-plugin-bar-text.nd-ellipsis', null, h('b', null, bar.pluginName));
-        if (bar.text) text.append(h('span.nd-text-3', null, ' Â· '), h('span.nd-text-2', null, bar.text));
-        text.title = bar.text ? `${bar.pluginName} â€ ${bar.text}` : bar.pluginName;
+        if (bar.text) text.append(h('span.nd-text-3', null, ' · '), h('span.nd-text-2', null, bar.text));
+        text.title = bar.text ? `${bar.pluginName} — ${bar.text}` : bar.pluginName;
         const actions = h('div.nd-plugin-bar-actions');
         for (const a of bar.actions) {
           const b = h(a.primary ? 'button.nd-btn-primary' : 'button.nd-btn', { type: 'button', disabled: !a.enabled }, a.label);
@@ -725,16 +725,16 @@ export class MainView {
 
     const card = h('div.nd-card.nd-recent-card');
     card.classList.toggle('is-failed', failed);
-    card.title = [peer, r.name, tail, failed ? r.error : ''].filter(Boolean).join(' Â· ');
+    card.title = [peer, r.name, tail, failed ? r.error : ''].filter(Boolean).join(' · ');
     const icon = svgEl(iconSvg(glyph, 14));
     icon.classList.add('nd-recent-glyph');
     const text = h(
       'div.nd-recent-text.nd-ellipsis',
       null,
       h('b', null, peer),
-      h('span.nd-sep', null, ' Â· '),
+      h('span.nd-sep', null, ' · '),
       h('span.nd-recent-name', null, r.name),
-      h('span.nd-sep', null, ' Â· '),
+      h('span.nd-sep', null, ' · '),
       h('span.nd-recent-tail', null, tail),
     );
     card.append(icon, text);

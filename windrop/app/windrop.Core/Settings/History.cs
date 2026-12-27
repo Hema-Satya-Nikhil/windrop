@@ -44,7 +44,7 @@ public sealed class TransferRecord
     public string WhenText => When.Date == DateTime.Today ? When.ToString("HH:mm") : When.ToString("MM/dd HH:mm");
 
     [JsonIgnore]
-    public string PeerLabel => IsSent ? "â " + Peer : Peer;
+    public string PeerLabel => IsSent ? "→ " + Peer : Peer;
 
     [JsonIgnore]
     public string SizeText => FormatBytes(Bytes);
@@ -68,7 +68,7 @@ public sealed class TransferRecord
             if (SizeText.Length > 0) parts.Add(SizeText);
             parts.Add(WhenText);
             if (StatusText.Length > 0) parts.Add(string.IsNullOrEmpty(Error) ? StatusText : $"{StatusText}: {Error}");
-            return string.Join(" Â· ", parts);
+            return string.Join(" · ", parts);
         }
     }
 
@@ -193,7 +193,7 @@ public static class TransferHistory
     {
         if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) return url;
         var path = uri.AbsolutePath.TrimEnd('/');
-        if (path.Length > 28) path = path[..28] + "â€¦";
+        if (path.Length > 28) path = path[..28] + "…";
         return string.IsNullOrEmpty(path) ? uri.Host : uri.Host + path;
     }
 

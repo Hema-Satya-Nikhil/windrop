@@ -79,7 +79,7 @@ async def run(exe, root):
                 hp = http.sockets[0].getsockname()[1]
                 rx, tx = await asyncio.open_connection(HOST, port)
                 private = secrets.randbelow(P - 4) + 2
-                tx.write(line({"iq": {"action": "send_pk", "from": "æµè¯ææœº", "param": param({"pk": key(pow(G, private, P))})}}))
+                tx.write(line({"iq": {"action": "send_pk", "from": "测试手机", "param": param({"pk": key(pow(G, private, P))})}}))
                 ack = json.loads(await rx.readline())["iq"]
                 assert ack["action"] == "send_pk_ack"
                 pk = base64.b64decode(json.loads(urllib.parse.unquote(ack["param"]))["pk"])
@@ -97,7 +97,7 @@ async def run(exe, root):
                 dec, unpad = cipher.decryptor(), PKCS7(64).unpadder()
                 msg = dec.update(base64.b64decode(await rx.readline())) + dec.finalize()
                 assert json.loads(unpad.update(msg) + unpad.finalize())["pong"]["id"] == 123
-                files = [dict(name="æµè¯.bin", sze=len(body), uri=f":{hp}/file",
+                files = [dict(name="测试.bin", sze=len(body), uri=f":{hp}/file",
                               md5="0"*32 if case == "bad-md5" else hashlib.md5(body).hexdigest()),
                          dict(name="empty", sze=0, uri=f"http://{HOST}:{hp}/empty")]
                 tx.write(packet({"iq": {"action": "send_files2", "param": param({"list": files})}}))
@@ -111,8 +111,8 @@ async def run(exe, root):
                 assert result["id"] == ask["id"]
                 if case == "accept":
                     assert result["event"] == "stored"
-                    assert (root / "æµè¯.bin").read_bytes() == body and (root / "empty").read_bytes() == b""
-                    (root / "æµè¯.bin").unlink()
+                    assert (root / "测试.bin").read_bytes() == body and (root / "empty").read_bytes() == b""
+                    (root / "测试.bin").unlink()
                     (root / "empty").unlink()
                 else:
                     assert result["event"] == "lost" and not list(root.iterdir()), result

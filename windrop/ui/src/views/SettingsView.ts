@@ -98,16 +98,16 @@ export function isSettingsTab(v: unknown): v is SettingsPage {
 
 const LANGUAGES: readonly (readonly [string, string])[] = [
   ['auto', ''],
-  ['zh', 'ç®€ä½ä¸­æ'],
+  ['zh', '简体中文'],
   ['en', 'English'],
-  ['zh-Hant', 'ç¹é«ä¸­æ'],
-  ['fr', 'FranÃ§ais'],
-  ['es', 'EspaÃ±ol'],
-  ['ko', 'íœêµ­ì´'],
-  ['ja', 'æ¥æœ¬èªž'],
-  ['ru', 'Ð ÑƒÑÑÐºÐ¸Ð¹'],
-  ['uk', 'Ð£ÐºÑ€Ð°ÑÐ½ÑÑŒÐºÐ°'],
-  ['th', 'à¹à¸à¸¢'],
+  ['zh-Hant', '繁體中文'],
+  ['fr', 'Français'],
+  ['es', 'Español'],
+  ['ko', '한국어'],
+  ['ja', '日本語'],
+  ['ru', 'Русский'],
+  ['uk', 'Українська'],
+  ['th', 'ไทย'],
 ];
 
 const STORE_CATEGORIES = ['all', 'ui', 'protocol', 'account', 'integration', 'tool'] as const;
@@ -235,7 +235,7 @@ function protocolLabel(protocol: string): string {
   }
 }
 
-const endLabel = (e: RelayEnd) => `${e.name} Â· ${protocolLabel(e.protocol)}`;
+const endLabel = (e: RelayEnd) => `${e.name} · ${protocolLabel(e.protocol)}`;
 
 /** Hotkey.Show: "Win + Shift + D", digits without their "D". */
 export function showHotkey(combo: string): string {
@@ -295,7 +295,7 @@ function comboFromEvent(ev: KeyboardEvent): string | null {
   return parts.join('+');
 }
 
-/** "1.2.10" vs "1.2.9" â 1. */
+/** "1.2.10" vs "1.2.9" → 1. */
 function compareVersions(a: string, b: string): number {
   const pa = a.replace(/^v/i, '').split(/[.+-]/);
   const pb = b.replace(/^v/i, '').split(/[.+-]/);
@@ -888,7 +888,7 @@ export class SettingsView {
         tr('set.warmStandby', 'Keep the panel warm in the background'),
         tr(
           'set.warmStandbyHint',
-          'The panel stays loaded in the background so it opens instantly, instead of being released 30â€60 seconds after it closes. Uses a little more memory.',
+          'The panel stays loaded in the background so it opens instantly, instead of being released 30–60 seconds after it closes. Uses a little more memory.',
         ),
         toggle(this.warmStandby, (on) => (this.warmStandby = on), tr('set.warmStandby', 'Warm standby')),
       ),
@@ -925,7 +925,7 @@ export class SettingsView {
         continue;
       }
       let tip = theme.name;
-      if (theme.description) tip += ` Â· ${theme.description}`;
+      if (theme.description) tip += ` · ${theme.description}`;
       if (!theme.isBuiltIn && theme.author) tip += ` (${theme.author})`;
       const sw = h('button.nd-swatch', { type: 'button', role: 'radio', title: tip, 'aria-label': theme.name, 'data-theme-id': theme.id });
       sw.style.setProperty('--swatch', theme.swatchCss || 'var(--nd-accent)');
@@ -1013,7 +1013,7 @@ export class SettingsView {
       });
       const star = svgEl(iconSvg('star', 12));
       star.classList.add('nd-default-star');
-      const info = h('div.nd-grow', { style: 'min-width:0' }, h('div.nd-default-name', null, `${target.name} Â· ${this.targetProtocolLabel(target.protocol)}`));
+      const info = h('div.nd-grow', { style: 'min-width:0' }, h('div.nd-default-name', null, `${target.name} · ${this.targetProtocolLabel(target.protocol)}`));
       const blocked = this.protocolBlocked(target);
       if (blocked) info.append(h('div.nd-dim11.nd-wrap.nd-set-warn', { style: 'margin-top:2px' }, blocked));
       list.append(h('div.nd-card.nd-default-card', null, star, info, remove));
@@ -1064,7 +1064,7 @@ export class SettingsView {
       return true;
     });
     if (candidates.length) {
-      fillSelect(box, candidates.map((d) => [d.id, `${d.name} Â· ${d.protocolLabel || this.targetProtocolLabel(d.protocol)}`] as const), keep);
+      fillSelect(box, candidates.map((d) => [d.id, `${d.name} · ${d.protocolLabel || this.targetProtocolLabel(d.protocol)}`] as const), keep);
       box.disabled = false;
       btn.disabled = false;
     } else {
@@ -1167,7 +1167,7 @@ export class SettingsView {
       showContextMenu(
         recent.length
           ? recent.map((key) => ({
-              label: key.replace(/\|/g, ' Â· '),
+              label: key.replace(/\|/g, ' · '),
               onClick: () => {
                 this.trusted.push(key);
                 this.renderPage();
@@ -1184,7 +1184,7 @@ export class SettingsView {
         this.trusted = this.trusted.filter((x) => x !== key);
         this.renderPage();
       });
-      list.append(h('div.nd-set-list-row', null, h('span.nd-set-list-text', { title: key }, key.replace(/\|/g, ' Â· ')), remove));
+      list.append(h('div.nd-set-list-row', null, h('span.nd-set-list-text', { title: key }, key.replace(/\|/g, ' · ')), remove));
     }
     const empty = h('div.nd-dim11', { style: 'font-size:12px;margin-top:8px' }, t('set.trustedNone'));
     show(empty, this.trusted.length === 0);
@@ -1217,7 +1217,7 @@ export class SettingsView {
     else {
       const until = id.validationRecordExpires ? id.validationRecordExpires.slice(0, 10) : '?';
       const who = id.email ? f('aid.signedIn', id.email) : t('aid.fromMac');
-      identity = `${who} Â· ${f('aid.until', until)} Â· ${f('aid.contactCount', id.contactsCount)}`;
+      identity = `${who} · ${f('aid.until', until)} · ${f('aid.contactCount', id.contactsCount)}`;
     }
     const signIn = h('button.nd-btn-primary', { type: 'button', disabled: x.appleIdCanSignIn === false }, t('aid.signInButton'));
     if (x.appleIdCanSignIn === false) signIn.title = t('aid.noTool');
@@ -1228,7 +1228,7 @@ export class SettingsView {
     vcf.addEventListener('click', async () => {
       try {
         const n = await appleIdImportContactsVcf();
-        this.say(`âœ ${f('aid.contactsImported', n)}`);
+        this.say(`✓ ${f('aid.contactsImported', n)}`);
         void this.loadBundle();
       } catch (err) {
         if (errorText(err)) this.say(t('aid.contactsImportFailed'), 'warn', 4000);
@@ -1239,7 +1239,7 @@ export class SettingsView {
     log.addEventListener('click', async () => {
       try {
         const path = await appleIdExportLog();
-        if (path) this.say(`âœ ${f('aid.logExported', fileNameFromPath(path))}`);
+        if (path) this.say(`✓ ${f('aid.logExported', fileNameFromPath(path))}`);
       } catch (err) {
         this.say(errorText(err) || t('aid.noLog'), 'warn', 4000);
       }
@@ -1371,7 +1371,7 @@ export class SettingsView {
         try {
           const report = await mtaBluetoothDiagnostics();
           const path = await saveMtaDiagnostics(report.report);
-          this.mtaDiagStatus = path ? `âœ ${f('mta.diagSaved', fileNameFromPath(path))}` : '';
+          this.mtaDiagStatus = path ? `✓ ${f('mta.diagSaved', fileNameFromPath(path))}` : '';
           if (path) this.say(this.mtaDiagStatus);
         } catch (err) {
           this.mtaDiagStatus = errorText(err);
@@ -1590,7 +1590,7 @@ export class SettingsView {
 
     const list = h('div', { style: 'margin-top:10px' });
     for (const r of this.relayRules) {
-      const remove = h('button.nd-btn-quiet', { type: 'button', title: t('relay.remove'), style: 'padding:2px 8px' }, 'âœ');
+      const remove = h('button.nd-btn-quiet', { type: 'button', title: t('relay.remove'), style: 'padding:2px 8px' }, '✕');
       remove.addEventListener('click', () => {
         this.relayRules = this.relayRules.filter((x) => x !== r);
         this.relayStatus = '';
@@ -1604,8 +1604,8 @@ export class SettingsView {
           h(
             'div.nd-grow',
             { style: 'min-width:0' },
-            h('div.nd-ellipsis', { style: 'font-size:13px' }, `${endLabel(r.from)}  â  ${endLabel(r.to)}`),
-            why ? h('div.nd-sub12.nd-set-warn.nd-wrap', null, `âš  ${why}`) : null,
+            h('div.nd-ellipsis', { style: 'font-size:13px' }, `${endLabel(r.from)}  →  ${endLabel(r.to)}`),
+            why ? h('div.nd-sub12.nd-set-warn.nd-wrap', null, `⚠ ${why}`) : null,
           ),
           remove,
         ),
@@ -1679,7 +1679,7 @@ export class SettingsView {
     body.append(
       flowHost,
       list,
-      h('div.nd-relay-pickers', null, this.relayFrom, h('span.nd-relay-arrow', null, 'â'), this.relayTo),
+      h('div.nd-relay-pickers', null, this.relayFrom, h('span.nd-relay-arrow', null, '→'), this.relayTo),
       h('div.nd-set-buttons', { style: 'margin-top:8px' }, addBtn, bothBtn, scan),
       status,
       rule(),
@@ -1722,7 +1722,7 @@ export class SettingsView {
     const palette = ['var(--nd-relay-1)', 'var(--nd-relay-2)', 'var(--nd-relay-3)', 'var(--nd-relay-4)'];
     const ellipsize = (s: string, px: number, size: number) => {
       const max = Math.max(3, Math.floor(px / (size * 0.56)));
-      return s.length > max ? `${s.slice(0, max - 1)}â€¦` : s;
+      return s.length > max ? `${s.slice(0, max - 1)}…` : s;
     };
     const label = (text: string, x: number, y: number, w: number, size = 11, anchor: 'middle' | 'start' = 'middle', fill = dim, weight = 400) =>
       svg.append(
@@ -1960,7 +1960,7 @@ export class SettingsView {
   }
 
   private pluginCard(p: PluginInfoDto): HTMLDivElement {
-    const meta = [p.version ? `v${p.version}` : '', p.author, p.homepage ?? ''].filter(Boolean).join(' Â· ') +
+    const meta = [p.version ? `v${p.version}` : '', p.author, p.homepage ?? ''].filter(Boolean).join(' · ') +
       (p.permissions.length ? `\n${f('store.detail.permissions', this.permissionText(p.permissions))}` : '');
     const enable = toggle(p.enabled, async (on) => {
       try {
@@ -2168,7 +2168,7 @@ export class SettingsView {
   private updatePlugins(entries: StoreEntryDto[]): Promise<void> {
     return this.storeWork(async () => {
       if (!entries.length) return t('store.upToDate');
-      if (!window.confirm(`${f('store.updateAsk', entries.length)}\n\n${entries.map((e) => `${e.name}  â ${e.version}`).join('\n')}`)) return '';
+      if (!window.confirm(`${f('store.updateAsk', entries.length)}\n\n${entries.map((e) => `${e.name}  → ${e.version}`).join('\n')}`)) return '';
       return updateAllPlugins(entries);
     });
   }
@@ -2313,7 +2313,7 @@ export class SettingsView {
   }
 
   private onlineCard(e: StoreEntryDto): HTMLDivElement {
-    const meta = [`v${e.version}`, e.author, e.size > 0 ? formatBytes(e.size) : '', e.source].filter(Boolean).join(' Â· ') +
+    const meta = [`v${e.version}`, e.author, e.size > 0 ? formatBytes(e.size) : '', e.source].filter(Boolean).join(' · ') +
       (e.permissions.length ? `\n${f('store.detail.permissions', this.permissionText(e.permissions))}` : '');
     const installed = this.bundle.plugins.find((p) => p.id === e.id);
     let action: HTMLElement;
@@ -2339,7 +2339,7 @@ export class SettingsView {
   }
 
   private onlineThemeCard(e: ThemeEntryDto): HTMLDivElement {
-    const meta = [e.version ? `v${e.version}` : '', e.author, e.size > 0 ? formatBytes(e.size) : ''].filter(Boolean).join(' Â· ');
+    const meta = [e.version ? `v${e.version}` : '', e.author, e.size > 0 ? formatBytes(e.size) : ''].filter(Boolean).join(' · ');
     const mine = e.installed || this.bundle.themes.some((x) => x.id === e.id && !x.isBuiltIn);
     let action: HTMLElement;
     if (!mine) {
@@ -2381,7 +2381,7 @@ export class SettingsView {
       cards.map((c) => {
         const tag = c.supported ? t('set.card.recognized') : t('set.card.unrecognized');
         const hw = c.id.replace(/^PCI\\/i, '');
-        return [c.id, `${c.name || c.id} (${hw}) Â· ${tag}`] as const;
+        return [c.id, `${c.name || c.id} (${hw}) · ${tag}`] as const;
       }),
       svc.manualCard || current?.id || '',
     );
@@ -2673,11 +2673,11 @@ export class SettingsView {
         this.close();
         return;
       }
-      if (!res.saved) this.say(`âœ ${t('store.failed')}`, 'error');
+      if (!res.saved) this.say(`✕ ${t('store.failed')}`, 'error');
       else if (res.hotkeyTaken) this.say(f('set.hotkeyTaken', showHotkey(this.hotkeyKeys)), 'warn', 4000);
-      else this.say(`âœ ${t('set.saved')}`);
+      else this.say(`✓ ${t('set.saved')}`);
     } catch (err) {
-      this.say(`âœ ${errorText(err) || t('store.failed')}`, 'error', 4000);
+      this.say(`✕ ${errorText(err) || t('store.failed')}`, 'error', 4000);
     } finally {
       this.saveButton.disabled = false;
     }

@@ -1105,7 +1105,7 @@ async fn run(
                     s.update_status = if p.percent == 100 {
                         L::t("update.verifying")
                     } else if p.percent > 0 {
-                        format!("{} Â· {:.1} MB/s", L::f("store.downloadingPct",
+                        format!("{} · {:.1} MB/s", L::f("store.downloadingPct",
                             &[&download.tag, &p.percent]), p.bytes_per_second as f64 / 1_000_000.)
                     } else {
                         L::f("store.downloading", &[&download.tag])
@@ -1140,7 +1140,7 @@ async fn run(
                 match cmd {
                     Action::App(slot,rev,id,values)=>{
                         if let Ok((owner,msg))=s.apps.dispatch(slot,rev,&id,&values){
-                            if !d.core.page_command(owner,&msg){s.error="æä»¶é¡µé¢å·²å¤±æˆï¼Œè¯·éæ°æå¼€".into();}
+                            if !d.core.page_command(owner,&msg){s.error="插件页面已失效，请重新打开".into();}
                         }
                     }
                     Action::Race(msg)=>{
@@ -1382,7 +1382,7 @@ async fn run(
                     Action::Transfer("send_to_devices",args) if s.race["dir"]==0
                         && race.matches_staged(&d,&s,&args)
                         && !tr.race_recipient(&args["deviceIds"],s.race["protocol"].as_str().unwrap_or(""))=>{
-                            s.error="è¯·é€æ©ä¸€å°ä½¿ç¨æœ¬è½®ç«žé€Ÿåè®®çšè®¾å¤".into();
+                            s.error="请选择一台使用本轮竞速协议的设备".into();
                         }
                     Action::Transfer(name, args) => match tr.command(&d, name, &args) {
                         Ok(_) => {
@@ -1796,7 +1796,7 @@ async fn run(
                         if s.wifi != raw {
                             s.wifi = raw;
                             if race.mode_changed(&s) {
-                                race.fail(&d, &mut s, "ç½ç»œæ¨¡å¼åçŸå˜åŒï¼Œè¯·éè·".into());
+                                race.fail(&d, &mut s, "网络模式发生变化，请重跑".into());
                             }
                             dirty = true;
                         }
@@ -1880,7 +1880,7 @@ async fn run(
                     if !s.race.is_null(){
                         let enabled=tr.race_protocols();
                         if !enabled.as_array().is_some_and(|items| items.contains(&s.race["protocol"])){
-                            if race.active(){race.fail(&d,&mut s,"æ€é€åè®®å·²å³é­ï¼Œè¯·éæ°é€æ©".into());}
+                            if race.active(){race.fail(&d,&mut s,"所选协议已关闭，请重新选择".into());}
                             s.race["protocol"]=enabled[0].clone();
                         }
                         s.race["protocols"]=enabled;

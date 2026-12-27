@@ -583,7 +583,7 @@ RX_DRAIN_NEW = NL.join([
     '  }',
     '  const bool rx_stuck = sh.active > 0;',
     '  if (rx_stuck)',
-    '    _logger->error("RX: {} URB(s) still in flight after cancel â€ leaking them "',
+    '    _logger->error("RX: {} URB(s) still in flight after cancel — leaking them "',
     '                   "and their buffers rather than hang or free live memory",',
     '                   sh.active.load());',
     '  if (!rx_stuck)',

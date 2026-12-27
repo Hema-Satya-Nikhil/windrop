@@ -7,7 +7,7 @@ use serde_json::{Value, json};
 
 const REPO: &str = "HEMA-SATYA-NIKHIL/Windrop";
 pub const QUESTION: &str =
-    "ä½ ä¼šç¨ GitHub æäº¤æˆè¡¥å Issue åï¼Ÿè¯·åžç­ã€Œä¼šã€ã€Œä¸ä¼šã€æˆã€Œæšä¸åé¦ˆã€ã€";
+    "你会用 GitHub 提交或补充 Issue 吗？请回答「会」「不会」或「暂不反馈」。";
 
 pub fn draft(kind: &str, answer: &str, snapshot: &Value) -> Result<Value, &'static str> {
     let report = Windrop_mcp::report::render(snapshot);
@@ -19,7 +19,7 @@ pub fn draft(kind: &str, answer: &str, snapshot: &Value) -> Result<Value, &'stat
     }
     if kind == "report" || !matches!(answer, "yes" | "no") {
         return Ok(json!({"kind":"report","report":report,"question":QUESTION,
-            "next":"åˆå±ç¤ºç¨åºçŸæˆçš Markdown åŽŸå§æŠ¥åŠã€åˆæžå™åœ¨æŠ¥åŠå¤ã€éœ€è¦åé¦ˆæ¶åç¬é® questionï¼Œç­å¾æ˜Žç¡®åžç­ã€ä¸è¦æ¿ç¨æˆ·é€ã€æšä¸åé¦ˆå°±åœæ­¢ã€"}));
+            "next":"先展示程序生成的 Markdown 原始报告。分析写在报告外。需要反馈时单独问 question，等待明确回答。不要替用户选。暂不反馈就停止。"}));
     }
     if answer == "no" {
         return Ok(json!({"kind":"group","report":report,"next":include_str!("group.md")}));
@@ -29,19 +29,19 @@ pub fn draft(kind: &str, answer: &str, snapshot: &Value) -> Result<Value, &'stat
     }
     let (title, template, fields) = match kind {
         "issue" => (
-            "é®é¢˜åé¦ˆ",
+            "问题反馈",
             "issues/new?template=bug_report.yml",
-            "çˆæœ¬ã€ç½å¡ã€åçŸäºä»€ä¹ˆï¼ˆæ¹åã€å¤çŽ°æ­¥éª¤ã€é¢æœŸä¸Žå®žé™ç»æžœï¼ã€è¯Šæ­æŠ¥åŠ",
+            "版本、网卡、发生了什么（方向、复现步骤、预期与实际结果）、诊断报告",
         ),
         "new_card" => (
-            "[card] ç½å¡é€é",
+            "[card] 网卡适配",
             "issues/new?template=new_card.yml",
-            "å®Œæ´ç¡¬ä»¶ IDã€ç½å¡åŒçµèåžå·ã€Windows çˆæœ¬ã€é€éç®æ ã€èƒ½å¦ååŠ©å®žæµã€è¯Šæ­æŠ¥åŠ",
+            "完整硬件 ID、网卡和电脑型号、Windows 版本、适配目标、能否协助实测、诊断报告",
         ),
         "pull_request" => (
-            "ä¿®å¤",
+            "修复",
             "compare",
-            "å³è Issueã€å¤çŽ°æ­¥éª¤ã€æ ¹å ã€æ¹åŠ¨ã€ä¿®å¤ååŽç»æžœã€åžå½æµè¯",
+            "关联 Issue、复现步骤、根因、改动、修复前后结果、回归测试",
         ),
         _ => return Err("Choose report, group, issue, new_card or pull_request"),
     };
@@ -91,7 +91,7 @@ pub fn credit(a: &Value) -> Result<Value, &'static str> {
         return Ok(json!({"url":url,"reference":format!("#{pr}")}));
     }
     Ok(
-        json!({"url":url,"reference":format!("å³è #{pr} Â· @{login} è¯·å¸®å¿™å¤æ ¸ä»¥ä¸åžå½ï¼š"),"commit":sha}),
+        json!({"url":url,"reference":format!("关联 #{pr} · @{login} 请帮忙复核以下回归："),"commit":sha}),
     )
 }
 #[cfg(test)]
@@ -133,7 +133,7 @@ mod tests {
         ] {
             let d = draft(kind, "yes", &s).unwrap();
             assert!(d["url"].as_str().unwrap().ends_with(suffix));
-            assert!(d["body"].as_str().unwrap().contains("æŽéšœæŠ¥åŠ"));
+            assert!(d["body"].as_str().unwrap().contains("排障报告"));
         }
     }
     #[test]

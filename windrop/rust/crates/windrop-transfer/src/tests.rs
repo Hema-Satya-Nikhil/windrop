@@ -16,16 +16,16 @@ fn incoming_names() {
     for (raw, expected) in [
         (r"folder\nested/photo.jpg. ", "photo.jpg"),
         ("aux.txt", "_aux.txt"),
-        ("LPTÂ².txt", "_LPTÂ².txt"),
-        ("COMÂ¹", "_COMÂ¹"),
-        ("comÂ³ .abc", "_comÂ³ .abc"),
+        ("LPT².txt", "_LPT².txt"),
+        ("COM¹", "_COM¹"),
+        ("com³ .abc", "_com³ .abc"),
         ("CONIN$.txt", "_CONIN$.txt"),
         ("conout$", "_conout$"),
         ("COM0", "COM0"),
         ("com10", "com10"),
         ("photo\u{202e}gpj.exe", "photogpj.exe"),
-        ("e\u{301}:\u{600}\u{0}?", "Ã©__"),
-        ("ðŸ¨â€ðŸ©â€ðŸ§.jpg", "ðŸ¨â€ðŸ©â€ðŸ§.jpg"),
+        ("e\u{301}:\u{600}\u{0}?", "é__"),
+        ("👨‍👩‍👧.jpg", "👨‍👩‍👧.jpg"),
         ("a\u{200c}b", "a\u{200c}b"),
     ] {
         assert_eq!(sanitize_incoming_name(raw), expected)
@@ -40,7 +40,7 @@ fn incoming_names() {
     );
     let prefix = "a".repeat(194);
     assert_eq!(
-        sanitize_incoming_name(&format!("{prefix}ðŸ±{}.txt", "b".repeat(30))),
+        sanitize_incoming_name(&format!("{prefix}🐱{}.txt", "b".repeat(30))),
         prefix + ".txt"
     );
     assert_eq!(
@@ -48,7 +48,7 @@ fn incoming_names() {
         199
     );
     assert_eq!(
-        sanitize_incoming_name(&("ðŸ±".repeat(200) + ".txt"))
+        sanitize_incoming_name(&("🐱".repeat(200) + ".txt"))
             .encode_utf16()
             .count(),
         198
@@ -140,7 +140,7 @@ fn timestamps_roundtrip() {
     );
     for invalid in [
         "2024-02-30T02:03:04Z",
-        "çŒ«çŒ«çŒ«çŒ«çŒ«çŒ«çŒ«çŒ«çŒ«",
+        "猫猫猫猫猫猫猫猫猫",
         "2020-01-01T00:00:00+-9999999999999999:00",
     ] {
         assert!(FileTimestamps::parse_iso_utc(invalid).is_none())

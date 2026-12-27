@@ -167,8 +167,8 @@ internal static class DeviceRosterSelfTest
               "a discovered xiaomi-lyra peer did not adopt its pending xlyra request");
 
         var mac = new Device { Id = "m", Name = "PC", Model = "MacBookPro18,3" };
-        var phone = new Device { Id = "p", Name = "Phone", Model = "LocalSend Â· Xiaomi" };
-        foreach (var model in new[] { "LocalSend Â· Windows", "LocalSend Â· Computer" })
+        var phone = new Device { Id = "p", Name = "Phone", Model = "LocalSend · Xiaomi" };
+        foreach (var model in new[] { "LocalSend · Windows", "LocalSend · Computer" })
         {
             var pc = new Device { Id = "w", Name = "PC", Model = model };
             Check(pc.DeviceKind == "desktop" && pc.Glyph == mac.Glyph, "a LocalSend PC does not have a computer icon");

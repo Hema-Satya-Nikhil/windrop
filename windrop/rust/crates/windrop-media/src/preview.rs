@@ -359,9 +359,9 @@ pub fn parse_bilibili_title(html: &str) -> Option<String> {
     })?;
 
     for suffix in [
-        "_åå©åå©_bilibili",
-        "-åå©åå©",
-        " - åå©åå©",
+        "_哔哩哔哩_bilibili",
+        "-哔哩哔哩",
+        " - 哔哩哔哩",
         "_bilibili",
     ] {
         if title.len() >= suffix.len()
@@ -372,8 +372,8 @@ pub fn parse_bilibili_title(html: &str) -> Option<String> {
         }
     }
     if title.is_empty()
-        || title.contains("è§é¢åŽ»åªäºå¢")
-        || title.starts_with("åå©åå©")
+        || title.contains("视频去哪了呢")
+        || title.starts_with("哔哩哔哩")
     {
         return None;
     }

@@ -40,11 +40,11 @@ pub(super) fn protocol_name(id: &str) -> &str {
         "airdrop" => "AirDrop",
         "localsend" => "LocalSend",
         "quickshare" => "Quick Share",
-        "mta" => "OPPO äºä¼ ",
-        "xiaomi" => "å°ç±³æ«ç ",
-        "xiaomi-lyra" => "å°ç±³ Lyra",
-        "huaweishare" => "åŽä¸ºåˆäº«",
-        _ => "æœªå¯ç¨",
+        "mta" => "OPPO 互传",
+        "xiaomi" => "小米扫码",
+        "xiaomi-lyra" => "小米 Lyra",
+        "huaweishare" => "华为分享",
+        _ => "未启用",
     }
 }
 
@@ -109,11 +109,11 @@ pub(super) fn bind(state: &live::Snapshot, groups: &mut Vec<Value>) {
                 "card" => {
                     if state.wifi["card"].is_string() {
                         let mode = match get(&state.wifi, "effectiveMode") {
-                            "concurrent" => "åŒæ¶æ¨¡å¼",
-                            "ondemand" => "æŒéœ€æ¨¡å¼",
-                            _ => "ä»åä¸Žç»¼åˆæŽå",
+                            "concurrent" => "同时模式",
+                            "ondemand" => "按需模式",
+                            _ => "仅参与综合排名",
                         };
-                        row["hint"] = json!(format!("{} Â· {mode}", get(&state.wifi, "card")))
+                        row["hint"] = json!(format!("{} · {mode}", get(&state.wifi, "card")))
                     }
                 }
                 "file" => {
@@ -134,11 +134,11 @@ pub(super) fn bind(state: &live::Snapshot, groups: &mut Vec<Value>) {
                                     .iter()
                                     .map(|(k, v)| format!("{k} {v}"))
                                     .collect::<Vec<_>>()
-                                    .join(" Â· ")
+                                    .join(" · ")
                             })
                             .unwrap_or_default();
                         row["hint"] = json!(format!(
-                            "å¬å¼€æœ¬è½®ç½å¡åžå·ã€ååè®®åæ°ä¸Žæ çº¿é€é¡¹ã€{id}ï¼š{params}"
+                            "公开本轮网卡型号、各协议参数与无线选项。{id}：{params}"
                         ));
                     }
                 }
@@ -148,9 +148,9 @@ pub(super) fn bind(state: &live::Snapshot, groups: &mut Vec<Value>) {
                 if let Some(b) = row["buttons"].as_array().and_then(|a| a.first()) {
                     if b["native"] == "arm" {
                         row["hint"] = if b["dir"] == 0 {
-                            json!("æ«ç ä»æ¯æŒæŽ¥æ¶ï¼Œåé€è¯·é€å°ç±³ Lyraã€")
+                            json!("扫码仅支持接收，发送请选小米 Lyra。")
                         } else {
-                            json!("å°æ ·æœ¬æ¾åˆ°ææœºä¸Šï¼Œåžåˆ°ä¸»é¡µç¹ã€Œæ˜¾ç¤ºäºŒç»´ç ã€ï¼Œæ«ç ååžåŽŸæä»¶ã€")
+                            json!("将样本放到手机上，回到主页点「显示二维码」，扫码发回原文件。")
                         };
                     }
                 }
@@ -170,12 +170,12 @@ pub(super) fn bind(state: &live::Snapshot, groups: &mut Vec<Value>) {
                         _ => false,
                     };
                     if op == "protocol" {
-                        if b["id"] == "xiaomi" && b["label"] == "å°ç±³äºä¼ " {
-                            b["label"] = json!("å°ç±³æ«ç ");
+                        if b["id"] == "xiaomi" && b["label"] == "小米互传" {
+                            b["label"] = json!("小米扫码");
                         }
                         b["primary"] = json!(r["protocol"] == b["id"] && enabled(&b["id"]));
                         if !enabled(&b["id"]) {
-                            b["label"] = json!(format!("{} Â· æœªå¼€å¯", get(b, "label")))
+                            b["label"] = json!(format!("{} · 未开启", get(b, "label")))
                         }
                     } else if op == "submit" && preview.is_object() && b["withProfile"].is_string()
                     {

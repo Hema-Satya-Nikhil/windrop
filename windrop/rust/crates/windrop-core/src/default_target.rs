@@ -104,7 +104,7 @@ impl DefaultTarget {
     }
 
     pub fn label(&self) -> String {
-        format!("{} Â· {}", self.name, Self::protocol_label(&self.protocol))
+        format!("{} · {}", self.name, Self::protocol_label(&self.protocol))
     }
 
     pub fn protocol_label(protocol: &str) -> String {

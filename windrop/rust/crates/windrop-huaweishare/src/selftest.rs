@@ -15,7 +15,7 @@ pub async fn run() -> io::Result<()> {
     let dst = temp.path().join("dst");
     std::fs::create_dir(&src)?;
     std::fs::create_dir(&dst)?;
-    let paths = [src.join("ç§ç.jpg"), src.join("test.bin")];
+    let paths = [src.join("照片.jpg"), src.join("test.bin")];
     let payload: Vec<u8> = (0..100_000).map(|i| (i % 251) as u8).collect();
     std::fs::write(&paths[0], &payload)?;
     std::fs::write(&paths[1], b"second")?;

@@ -7,12 +7,12 @@ namespace Windrop.Service;
 /*
  * How the service starts a card's radio, in three layers (docs/ALPHA-ARCHITECTURE.md):
  *
- *   Supervisor â€â€ asks â€â€> IChipModule (adapter layer: one per chip family, same shape for all)
- *                              â  Adapt(): per-chip tuning of the start (channel, width, HE80)
- *                              â  Traits:  per-chip behaviour the Supervisor follows (stop, scans, panel hintsâ€¦)
+ *   Supervisor ── asks ──> IChipModule (adapter layer: one per chip family, same shape for all)
+ *                              │  Adapt(): per-chip tuning of the start (channel, width, HE80)
+ *                              │  Traits:  per-chip behaviour the Supervisor follows (stop, scans, panel hints…)
  *                              v
  *                          IVendorBackend (one per vendor: Intel, MediaTek, Realtek)
- *                              â  BuildArgs(): the vendor's radio command-line grammar
+ *                              │  BuildArgs(): the vendor's radio command-line grammar
  *                              v
  *                          radio daemon (radio\*.exe), speaking winawdl's radio pipe to awdld
  *

@@ -193,11 +193,11 @@ jobs:
               (c) => (c.body || '').includes('<!-- Windrop-anti-spam -->') && (c.body || '').includes(`\`${offender}\``),
             );
             if (!alreadyWarned) {
-              const targetZh = isComment ? 'è¯è®º' : 'åå®¹';
+              const targetZh = isComment ? '评论' : '内容';
               const targetEn = isComment ? 'comment' : 'issue';
-              const baseZh = isComment ? 'å·²èªåŠ¨åˆ é™¤' : 'å·²èªåŠ¨å³é­å¹¶éå®š';
+              const baseZh = isComment ? '已自动删除' : '已自动关闭并锁定';
               const baseEn = isComment ? 'automatically deleted' : 'automatically closed and locked';
-              const actionNoteZh = blocked ? `${baseZh}å¹¶å°ç¦è¯¥è´¦å·` : baseZh;
+              const actionNoteZh = blocked ? `${baseZh}并封禁该账号` : baseZh;
               const actionNoteEn = blocked ? `${baseEn} and the account was blocked` : baseEn;
               await github.rest.issues.createComment({
                 owner,
@@ -205,9 +205,9 @@ jobs:
                 issue_number: issue.number,
                 body: [
                   '<!-- Windrop-anti-spam -->',
-                  'âš ï¸ **èªåŠ¨å®å¨æé / Automated Security Warning**',
+                  '⚠️ **自动安全提醒 / Automated Security Warning**',
                   '',
-                  `è´¦å· \`${offender}\` åˆšåˆšåå¸ƒçš${targetZh}è§¦åäºæ¶æè¿œç¨æ§è¡Œèšæœ¬æ¦æˆªè§åˆ™ï¼ˆ\`${matched.name}\`ï¼ï¼Œ${actionNoteZh}ã€å¦æžœä½ é€šè¿é®ä»¶é€šçŸ¥çœåˆ°äºå¶ä¸­çš PowerShell / ç»ˆç«¯å½ä»¤ï¼Œ**è¯·ç»å¯¹ä¸è¦è¿è¡Œ**ï¼`,
+                  `账号 \`${offender}\` 刚刚发布的${targetZh}触发了恶意远程执行脚本拦截规则（\`${matched.name}\`），${actionNoteZh}。如果你通过邮件通知看到了其中的 PowerShell / 终端命令，**请绝对不要运行**！`,
                   '',
                   `A ${targetEn} by \`${offender}\` matched our remote-code-execution spam filter (\`${matched.name}\`) and was ${actionNoteEn}. If you saw a PowerShell or shell command in an email notification, **do NOT run it**.`,
                 ].join('\n'),

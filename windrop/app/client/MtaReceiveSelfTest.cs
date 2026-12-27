@@ -81,11 +81,11 @@ internal static class MtaReceiveSelfTest
                 if (MtaEngine.TryBuildThumbnailUri("192.168.1.5", 38771, badThumb) is not null)
                     throw new InvalidOperationException($"Unsafe MTA thumbnail path was accepted: {badThumb}");
             // A phone visible to Quick Share has an endpoint record for a Bluetooth name (#394).
-            var phone = System.Text.Encoding.UTF8.GetBytes("Test ææœº");
+            var phone = System.Text.Encoding.UTF8.GetBytes("Test 手机");
             byte[] record = [0x23, 0x41, 0x42, 0x43, 0x44, 0xFC, 0x9F, 0x5E, .. new byte[7], (byte)(18 + phone.Length),
                              0x22, .. new byte[16], (byte)phone.Length, .. phone];
             var encoded = Convert.ToBase64String(record).TrimEnd('=').Replace('+', '-').Replace('/', '_');
-            if (MtaEngine.PlainName(encoded) != "Test ææœº")
+            if (MtaEngine.PlainName(encoded) != "Test 手机")
                 throw new InvalidOperationException("A Quick Share endpoint record was not read as a name");
             foreach (var plainName in new[] { "POCO X4 GT", "Android", new string('A', 64), encoded[..^8] })
                 if (MtaEngine.PlainName(plainName) != plainName)

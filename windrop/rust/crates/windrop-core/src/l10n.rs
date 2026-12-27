@@ -341,7 +341,7 @@ mod tests {
 
     #[test]
     fn setup_prompt_names_the_local_command_in_every_locale() {
-        let path = Path::new(r"D:\Apps\çŒ« ä¼ é€\Windrop-mcp.exe");
+        let path = Path::new(r"D:\Apps\猫 传送\Windrop-mcp.exe");
         for &(code, _) in SUPPORTED_LOCALES {
             let text = L::f_for(code, "mcp.setupPrompt", &[&path.display()]);
             for token in ["`Windrop`", "`stdio`", "`--stdio`", "`overview`"] {
@@ -357,26 +357,26 @@ mod tests {
         assert_eq!(langs, 10);
         assert_eq!(count, 1067);
         assert_eq!(L::t_for("en", "set.media.split"), "Mixed");
-        assert_eq!(L::t_for("zh", "set.media.split"), "æ··åˆ");
+        assert_eq!(L::t_for("zh", "set.media.split"), "混合");
         assert_eq!(L::t_for("en", "send.unconfirmed"),
             "No final receipt. Check with the receiver before sending again.");
         assert_eq!(L::t_for("zh", "send.unconfirmed"),
-            "æä»¶å·²ååºï¼Œæœªæ¶åˆ°åžæ§ã€è¯·åˆç¡®è®¤å¯¹æ¹æ˜¯å¦æ¶åˆ°ã€");
-        assert_eq!(L::t_for("zh", "perm.ancs"), "è¯»å iPhone é€šçŸ¥ï¼ˆANCSï¼");
-        assert_eq!(L::t_for("zh", "set.tab.race"), "ç«žé€Ÿ");
-        assert_eq!(L::t_for("ja", "set.tab.race"), "ãƒ¬ãƒ¼ã¹");
-        assert_eq!(L::t_for("th", "set.tab.appleid"), "à¸šà¸±à¸à¸Šà¸µ\u{2009}");
-        assert_eq!(L::t_for("th", "accept"), "à¸£à¸±à¸š");
-        assert_eq!(L::t_for("zh", "set.tab.mcp"), "AI åŠ©æ");
-        assert_eq!(L::t_for("ja", "mcp.copy"), "ã³ãƒãƒ¼");
-        assert_eq!(L::t_for("zh", "set.uiFont"), "çŒé¢å­ä½");
-        assert_eq!(L::t_for("zh", "about.capture"), "æŠåæ¥å¿");
+            "文件已发出，未收到回执。请先确认对方是否收到。");
+        assert_eq!(L::t_for("zh", "perm.ancs"), "读取 iPhone 通知（ANCS）");
+        assert_eq!(L::t_for("zh", "set.tab.race"), "竞速");
+        assert_eq!(L::t_for("ja", "set.tab.race"), "レース");
+        assert_eq!(L::t_for("th", "set.tab.appleid"), "บัญชี\u{2009}");
+        assert_eq!(L::t_for("th", "accept"), "รับ");
+        assert_eq!(L::t_for("zh", "set.tab.mcp"), "AI 助手");
+        assert_eq!(L::t_for("ja", "mcp.copy"), "コピー");
+        assert_eq!(L::t_for("zh", "set.uiFont"), "界面字体");
+        assert_eq!(L::t_for("zh", "about.capture"), "抓取日志");
         assert_eq!(L::t_for("en", "about.updates"), "Update settings");
 
         assert_eq!(L::t_for("en", "verb"), "Send with Windrop");
-        assert_eq!(L::t_for("zh", "verb"), "ç¨ Windrop åé€");
+        assert_eq!(L::t_for("zh", "verb"), "用 Windrop 发送");
         assert_eq!(L::f_for("en", "send.sending", &[&0.5]), "Sending 50%");
-        assert_eq!(L::f_for("zh", "done.items", &[&3]), "3 ä¸ªé¡¹ç®");
+        assert_eq!(L::f_for("zh", "done.items", &[&3]), "3 个项目");
 
         let dir = tempfile::tempdir().unwrap();
         let out = dir.path().join("en.json");

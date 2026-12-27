@@ -351,7 +351,7 @@ impl Ui {
                 (
                     "iPhone",
                     "IMG_0042.jpg".to_string(),
-                    format!("{} Â· Live Photo Â· 3.3 MB Â· 14:37", L::f("hist.from", &[&"iPhone"])),
+                    format!("{} · Live Photo · 3.3 MB · 14:37", L::f("hist.from", &[&"iPhone"])),
                     false,
                     false,
                     false,
@@ -359,7 +359,7 @@ impl Ui {
                 (
                     "iPhone",
                     "b23.tv/BV1xx411c7mD".to_string(),
-                    format!("{} Â· 14:37", L::f("hist.from", &[&"iPhone"])),
+                    format!("{} · 14:37", L::f("hist.from", &[&"iPhone"])),
                     false,
                     false,
                     true,
@@ -368,7 +368,7 @@ impl Ui {
                     "MacBook Air",
                     L::f("what.videos", &[&1]),
                     format!(
-                        "{} Â· 14:37 Â· {}",
+                        "{} · 14:37 · {}",
                         L::f("hist.from", &[&"MacBook Air"]),
                         L::t("main.incomplete")
                     ),
@@ -379,7 +379,7 @@ impl Ui {
                 (
                     "iPad Pro",
                     "Plan.pdf".to_string(),
-                    format!("{} Â· 1.2 MB Â· 14:37", L::f("hist.to", &[&"iPad Pro"])),
+                    format!("{} · 1.2 MB · 14:37", L::f("hist.to", &[&"iPad Pro"])),
                     true,
                     false,
                     false,
@@ -412,7 +412,7 @@ impl Ui {
                     peer: r.peer.clone(),
                     name: r.name.clone(),
                     detail: format!(
-                        "{} Â· {}",
+                        "{} · {}",
                         if r.is_sent() {
                             L::f("hist.to", &[&r.peer])
                         } else {
@@ -604,7 +604,7 @@ impl Render for Ui {
                 0.6 + 0.4 * ((self.start.elapsed().as_secs_f32() - 0.25) / 2.75).clamp(0., 1.);
             self.state.devices[0]["ask"]["progress"] = serde_json::json!(pct);
             self.state.devices[0]["ask"]["status"] =
-                serde_json::json!(format!("{} Â· 46.2 MB/s", L::f("req.receivingPct", &[&pct])));
+                serde_json::json!(format!("{} · 46.2 MB/s", L::f("req.receivingPct", &[&pct])));
             motion::sync(&mut self.tracks, &self.state.devices);
         }
         let size = w.viewport_size();
@@ -666,7 +666,7 @@ impl Render for Ui {
             )));
         let mut root=root;
         if mac {
-            for (i,(color,glyph)) in [(0xff5f57,"Ã"),(0xfebc2e,"âˆ"),(0x28c840,"+")].into_iter().enumerate(){
+            for (i,(color,glyph)) in [(0xff5f57,"×"),(0xfebc2e,"−"),(0x28c840,"+")].into_iter().enumerate(){
                 let dot=at(12.+i as f32*18.,header_y+14.,12.,12.).rounded_full().bg(gpui::rgb(color));
                 root=if i==2 && self.page==Main{root.child(dot.opacity(0.45))}else{
                     root.child(click(dot.child(center(6.,6.,12.,glyph,10.,0x272727)
@@ -798,7 +798,7 @@ fn main() {
         }
         if !background || cx.windows().is_empty() {
             if ui.demo && args.iter().any(|a| a=="--demo-rail") {
-                for (id, name, icon) in [("phone","é€šçŸ¥äºè","phone"),("notes","Notes","note")] {
+                for (id, name, icon) in [("phone","通知互联","phone"),("notes","Notes","note")] {
                     let page = serde_json::json!({"schema":"nekopage/1","route":"home","icon":icon,
                         "sections":[{"rows":[{"title":name}]}]});
                     let _ = ui.state.apps.mount(&format!("plugin:demo.{id}"), name, &page, false);

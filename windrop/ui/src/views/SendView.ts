@@ -191,7 +191,7 @@ export class SendView {
     this.radar.update(state);
 
     const s = state.settings;
-    const hotkey = s.hotkey && s.hotkeyKeys ? ` Â· ${s.hotkeyKeys.replace(/\s+/g, '')}` : '';
+    const hotkey = s.hotkey && s.hotkeyKeys ? ` · ${s.hotkeyKeys.replace(/\s+/g, '')}` : '';
     setText(this.hint, t('send.hint') + hotkey);
     this.hint.title = this.hint.textContent ?? '';
     setText(this.moreButton, t('send.more'));
@@ -216,7 +216,7 @@ export class SendView {
 
   private renderBanner(): void {
     const s = this.defaultAuto;
-    const names = (s?.pendingNames ?? []).join('ã€');
+    const names = (s?.pendingNames ?? []).join('、');
     let text = '';
     let action = '';
     let warn = false;
@@ -233,7 +233,7 @@ export class SendView {
       action = t('def.dismiss');
       warn = true;
     } else if (s?.phase === 'blocked' && s.reasons?.length) {
-      text = s.reasons.join('ï¼');
+      text = s.reasons.join('；');
       action = t('def.dismiss');
       warn = true;
     }

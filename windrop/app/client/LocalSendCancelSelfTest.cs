@@ -12,7 +12,7 @@ internal static class LocalSendCancelSelfTest
         {
             Require(IncomingFileName.Sanitize(@"folder\nested/photo.jpg. ") == "photo.jpg", "Windows leaf or suffix was lost");
             Require(IncomingFileName.Sanitize("aux.txt") == "_aux.txt", "Windows device name was not replaced");
-            Require(IncomingFileName.Sanitize("LPTÂ².txt") == "_LPTÂ².txt", "Windows superscript device name was not replaced");
+            Require(IncomingFileName.Sanitize("LPT².txt") == "_LPT².txt", "Windows superscript device name was not replaced");
             Require(IncomingFileName.Sanitize(" . ", "xiaomi-file") == "xiaomi-file", "Empty name lost the caller's fallback");
             Require(IncomingFileName.Sanitize("photo\u202Egpj.exe") == "photogpj.exe", "Bidi override kept in a name");
             const string family = "\U0001F468\u200D\U0001F469\u200D\U0001F467.jpg";

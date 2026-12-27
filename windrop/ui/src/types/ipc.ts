@@ -2,7 +2,7 @@
 // Copyright (c) 2026 HEMA SATYA NIKHIL
 // Windrop - Native File Transfer for Windows
 // All rights reserved.
-// The Tauri v2 IPC contract between ui/ and Windrop-desktop (SPEC Â§3.4, Â§3.5).
+// The Tauri v2 IPC contract between ui/ and Windrop-desktop (SPEC §3.4, §3.5).
 // Field names are the camelCase serde projection of the Rust DTOs; keep the two
 // sides in step when either changes.
 
@@ -145,7 +145,7 @@ export interface DeviceDto {
   model: string;
   address: string;
   protocol: string;
-  /** "AirDrop", "LocalSend", "OPPO Share", â€¦ */
+  /** "AirDrop", "LocalSend", "OPPO Share", … */
   protocolLabel: string;
   isMta: boolean;
   unsupported: boolean;
@@ -302,7 +302,7 @@ export interface AppStateDto {
   isElevated: boolean;
 }
 
-// ------------------------------------------------------------------ theme (Â§3.5)
+// ------------------------------------------------------------------ theme (§3.5)
 
 export type ThemeBaseSkin = 'fluent' | 'framed';
 export type TitleBarStyle = 'windows' | 'macos';
@@ -384,7 +384,7 @@ export interface WifiStateDto {
   ip?: string;
   gateway?: string;
   cardCannot?: boolean;
-  /** Raw service state ("on", "off", "no_adapter", â€¦). */
+  /** Raw service state ("on", "off", "no_adapter", …). */
   state: string;
   connected: string;
   scanning: boolean;
@@ -550,7 +550,7 @@ export interface PluginInfoDto {
   version: string;
   author: string;
   enabled: boolean;
-  /** "dotnet", "python", "native", â€¦ */
+  /** "dotnet", "python", "native", … */
   runtime: string;
   homepage?: string;
   permissions: string[];

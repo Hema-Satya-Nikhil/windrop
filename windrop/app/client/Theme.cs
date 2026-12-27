@@ -131,7 +131,7 @@ public sealed class ThemeArtResources
 }
 
 /// <summary>
-/// Unified definition for every Windrop theme â€ both built-in embedded
+/// Unified definition for every Windrop theme — both built-in embedded
 /// <c>.nekotheme</c> manifests and user-installed custom <c>.nekotheme</c>
 /// files (single JSON or ZIP theme packs with <c>assets/</c>, <c>fonts/</c>,
 /// and sandboxed <c>styles.xaml</c>).

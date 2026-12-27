@@ -91,7 +91,7 @@ fn ask(req: &Value) -> io::Result<Value> {
 }
 fn host(name: &str, args: &Value) -> Result<Value, &'static str> {
     let v = ask(&json!({"name":name,"arguments":args}))
-        .map_err(|_| "Open Windrop â AI assistant â Enable MCP, then retry.")?;
+        .map_err(|_| "Open Windrop → AI assistant → Enable MCP, then retry.")?;
     if v.get("error").is_some() {
         return Err(match v["error"].as_str() {
             Some("report_save_failed") => "Could not save. Use prepare_feedback with kind=group for the full report in chat.",
@@ -444,9 +444,9 @@ mod tests {
     use super::*;
     #[test]
     fn wiki() {
-        assert!(search("iPhone æœä¸åˆ°çµè")
+        assert!(search("iPhone 搜不到电脑")
             .iter()
-            .any(|v| v["section"] == "iPhone æœä¸åˆ°çµè"));
+            .any(|v| v["section"] == "iPhone 搜不到电脑"));
         assert!(workflow("radio-bringup")
             .unwrap()
             .starts_with("# Radio bring-up"));

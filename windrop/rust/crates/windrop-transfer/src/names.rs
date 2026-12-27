@@ -332,8 +332,8 @@ mod relative_path_tests {
 
     #[test]
     fn preserves_nested_dirs_and_hidden_leaf() {
-        let (dirs, leaf) = sanitize_incoming_relative_path("ç¸åŒ/2024/00000001.webp");
-        assert_eq!(dirs, vec!["ç¸åŒ", "2024"]);
+        let (dirs, leaf) = sanitize_incoming_relative_path("相册/2024/00000001.webp");
+        assert_eq!(dirs, vec!["相册", "2024"]);
         assert_eq!(leaf, "00000001.webp");
 
         let (dirs, leaf) = sanitize_incoming_relative_path(r"album\sub\.ehviewer");

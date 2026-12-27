@@ -118,7 +118,7 @@ def main():
         routes = ref / 'androp/Sources/network_routes.py'
         with routes.open('a', encoding='utf8') as f:
             f.write("\n\ndef private_ipv4(value):\n    return str(value) in ('127.0.0.1','127.0.0.2')\n")
-        paths = [base / x for x in ('test.bin','ç§ç ä½ å¥½.jpg','empty.txt','large.bin')]
+        paths = [base / x for x in ('test.bin','照片 你好.jpg','empty.txt','large.bin')]
         paths[0].write_bytes(bytes(range(256))*5000)
         paths[1].write_bytes(b'hello'*25)
         paths[2].write_bytes(b'')
