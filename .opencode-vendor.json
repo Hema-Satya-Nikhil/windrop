@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/diegaccio/opencode-agent-skills",
+  "ref": "03a26bff284de9d67563a00e2587ba2e61366c67",
+  "installedAt": "2026-12-27T13:02:22Z",
+  "paths": [
+    ".opencode/commands",
+    ".opencode/skills",
+    ".opencode/agents",
+    ".opencode/references"
+  ],
+  "notes": "Manually vendored (assets inspected before copy). plugins/session-bootstrap.js intentionally NOT installed (optional TUI prompt-reminder plugin; unnecessary because AGENTS.md provides project instructions natively). Upstream bootstrap script writes this manifest; format reproduced here."
+}
