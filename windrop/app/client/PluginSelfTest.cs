@@ -254,13 +254,13 @@ internal static class PluginSelfTest
             var names = System.Text.RegularExpressions.Regex.Matches(m2.Groups[1].Value, "'([a-z0-9]+)'").Select(x => x.Groups[1].Value);
             Check(m2.Success && names.SequenceEqual(Modules.All), "install.ps1's $NekoModules match Modules.All: " + string.Join(",", names));
         }
-        Check(own.All(x => x.Builtin && x.Api == PluginManifest.CurrentApi && x.Id == "org.Windrop." + x.Module), "built-in manifests");
+        Check(own.All(x => x.Builtin && x.Api == PluginManifest.CurrentApi && x.Id == "org.windrop." + x.Module), "built-in manifests");
         Check(own.All(x => x.DisplayName.Length > 0 && !x.DisplayName.StartsWith("store.item.", StringComparison.Ordinal)), "built-in names resolve");
         Check(PluginInstaller.ModuleFiles.TryGetValue(Modules.QuickShare, out var qsFiles) && qsFiles.SequenceEqual(["Windrop-quickshare.exe"]), "quick share files");
         Check(PluginInstaller.ModuleFiles.TryGetValue(Modules.Clash, out var clashFiles) && clashFiles.SequenceEqual(["Windrop-flclash-link.*"]), "clash files");
         Check(Rejects(Good.Replace("\"kind\"", "\"builtin\": true, \"kind\"")), "third party cannot be builtin");
         Check(Rejects(Good.Replace("\"A sample\"", "\"@store.title\"")), "third party cannot use Windrop strings");
-        Check(Rejects(Good.Replace("org.example.echo", "org.Windrop.echo")), "org.Windrop ids are reserved");
+        Check(Rejects(Good.Replace("org.example.echo", "org.windrop.echo")), "org.windrop ids are reserved");
 
         // api 2: permissions are enforced.
         var v2Json = Good.Replace("\"kind\"", "\"api\": 2, \"permissions\": [\"lan\", \"send-files\", \"notify\"], \"kind\"");
@@ -504,7 +504,7 @@ internal static class PluginSelfTest
         // The sample in docs/plugins (CI runs this from the repository root).
         var sample = Path.Combine("docs", "plugins", "folder-drop", "plugin.json");
         if (File.Exists(sample))
-            try { Check(PluginManifest.Parse(File.ReadAllText(sample)).Id == "org.Windrop.sample.folder-drop", "sample plugin id"); }
+            try { Check(PluginManifest.Parse(File.ReadAllText(sample)).Id == "org.windrop.sample.folder-drop", "sample plugin id"); }
             catch (FormatException ex) { Check(false, "sample plugin: " + ex.Message); }
 
         // api 3 (NPP-User v3): integration kind, capabilities, dynamic-network, service-state, send-urls, radio-yield.

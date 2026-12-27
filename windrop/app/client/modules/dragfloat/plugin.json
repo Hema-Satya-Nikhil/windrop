@@ -1,7 +1,7 @@
 {
   "api": 3,
   "builtin": true,
-  "id": "org.Windrop.dragfloat",
+  "id": "org.windrop.dragfloat",
   "module": "dragfloat",
   "name": "@store.item.dragfloat",
   "description": "@store.item.dragfloat.hint",

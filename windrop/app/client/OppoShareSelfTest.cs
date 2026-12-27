@@ -35,7 +35,7 @@ internal static class OppoShareSelfTest
             File.WriteAllText(file, """{ "modules": ["mta", "radar"] }""");
             Modules.Load(file);
             Check(Modules.Has(Modules.Mta) && !Modules.Has(Modules.LocalSend), "the installed module");
-            var manifest = Modules.Manifests.Single(m => m.Id == "org.Windrop.mta");
+            var manifest = Modules.Manifests.Single(m => m.Id == "org.windrop.mta");
             Check(manifest.DisplayName.StartsWith("OPPO ", StringComparison.Ordinal), $"the module is listed as {manifest.DisplayName}");
 
             foreach (var code in new[] { "zh", "zh-Hant", "en", "fr", "es", "ja", "ko", "ru", "uk" })

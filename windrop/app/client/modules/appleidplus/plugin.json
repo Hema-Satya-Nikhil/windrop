@@ -1,7 +1,7 @@
 {
   "api": 3,
   "builtin": true,
-  "id": "org.Windrop.appleidplus",
+  "id": "org.windrop.appleidplus",
   "module": "appleidplus",
   "name": "@store.item.appleidplus",
   "description": "@store.item.appleidplus.hint",

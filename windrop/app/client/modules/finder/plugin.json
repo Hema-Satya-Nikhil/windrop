@@ -1,7 +1,7 @@
 {
   "api": 3,
   "builtin": true,
-  "id": "org.Windrop.finder",
+  "id": "org.windrop.finder",
   "module": "finder",
   "name": "@store.item.finder",
   "description": "@store.item.finder.hint",

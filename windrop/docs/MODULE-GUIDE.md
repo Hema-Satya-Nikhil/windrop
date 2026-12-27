@@ -30,7 +30,7 @@ Copy-Item rust/target/debug/examples/folder-drop.exe docs/plugins/folder-drop/ -
 - æŽ¥æ¶ï¼šæ¾è¿ã€Œæ¶ä»¶ç®±ã€çšæä»¶ä¼šä½œä¸ºæŽ¥æ¶è¯·æ±åºçŽ°ï¼
 - æ¼ç¤ºäº settings æ®µï¼ˆä¸€ä¸ªå¼€å³ã€ä¸€ä¸ªæä»¶å¤¹é€æ©ï¼åŒ `notify` è°ƒç¨ã€
 
-æ¹ `plugin.json` éŒçš `id`ï¼ˆä¾å¦ `com.yourname.myshare`ï¼Œ`org.Windrop.` å¼€å¤´çšç™ç»™å®˜æ¹ï¼ã€`name`ã€`description`ã€`publisher`ã€
+æ¹ `plugin.json` éŒçš `id`ï¼ˆä¾å¦ `com.yourname.myshare`ï¼Œ`org.windrop.` å¼€å¤´çšç™ç»™å®˜æ¹ï¼ã€`name`ã€`description`ã€`publisher`ã€
 
 ### 3. å™æ¸å
 
@@ -189,7 +189,7 @@ cargo build --locked --manifest-path rust/Cargo.toml -p Windrop-transfer --examp
 Copy-Item rust/target/debug/examples/folder-drop.exe docs/plugins/folder-drop/ -Force
 ```
 
-Copy [`docs/plugins/folder-drop`](plugins/folder-drop). It needs no network: sending copies files into an outbox folder, files put into an inbox folder arrive as requests, and it shows a settings section (a switch and a folder) and the `notify` call. Change `id` (for example `com.yourname.myshare`; `org.Windrop.` is reserved), `name`, `description` and `publisher`.
+Copy [`docs/plugins/folder-drop`](plugins/folder-drop). It needs no network: sending copies files into an outbox folder, files put into an inbox folder arrive as requests, and it shows a settings section (a switch and a folder) and the `notify` call. Change `id` (for example `com.yourname.myshare`; `org.windrop.` is reserved), `name`, `description` and `publisher`.
 
 ### 3. The manifest
 

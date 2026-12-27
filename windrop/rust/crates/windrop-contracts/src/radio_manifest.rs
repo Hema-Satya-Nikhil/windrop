@@ -721,12 +721,12 @@ mod tests {
     #[test]
     fn parses_all_repo_radio_manifests() {
         let cases = [
-            ("iwxradio", "Windrop-iwxradio", "Windrop-radio.exe"),
-            ("iwmradio", "Windrop-iwmradio", "Windrop-radio-iwm.exe"),
-            ("mtradio", "Windrop-mtradio", "Windrop-radio-mt.exe"),
-            ("mtkradio", "Windrop-mtkradio", "Windrop-radio-mtk.exe"),
-            ("rtw89radio", "Windrop-rtw89radio", "Windrop-radio-rtw89.exe"),
-            ("qcaradio", "Windrop-qcaradio", "Windrop-radio-qca.exe"),
+            ("iwxradio", "windrop-iwxradio", "Windrop-radio.exe"),
+            ("iwmradio", "windrop-iwmradio", "Windrop-radio-iwm.exe"),
+            ("mtradio", "windrop-mtradio", "Windrop-radio-mt.exe"),
+            ("mtkradio", "windrop-mtkradio", "Windrop-radio-mtk.exe"),
+            ("rtw89radio", "windrop-rtw89radio", "Windrop-radio-rtw89.exe"),
+            ("qcaradio", "windrop-qcaradio", "Windrop-radio-qca.exe"),
         ];
         for (dir, id, exe) in cases {
             let manifest = repo_manifest(dir);

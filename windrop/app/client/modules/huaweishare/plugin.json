@@ -1,7 +1,7 @@
 {
   "api": 3,
   "builtin": true,
-  "id": "org.Windrop.huaweishare",
+  "id": "org.windrop.huaweishare",
   "module": "huaweishare",
   "name": "@store.item.huaweishare",
   "description": "@store.item.huaweishare.hint",

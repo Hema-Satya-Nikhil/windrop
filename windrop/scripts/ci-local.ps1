@@ -87,7 +87,7 @@ if (-not $Quick) {
   if ($admin) {
     Step 'install, update and remove a third-party module' {
       $exe = (Resolve-Path 'build\stage\Windrop.exe').Path
-      $id = 'org.Windrop.sample.folder-drop'
+      $id = 'org.windrop.sample.folder-drop'
       $root = Join-Path (Split-Path $exe) 'plugins'
       $work = New-Item -ItemType Directory (Join-Path $env:TEMP ('Windrop-module-op-' + [Guid]::NewGuid().ToString('N')))
       function Pack($version) {

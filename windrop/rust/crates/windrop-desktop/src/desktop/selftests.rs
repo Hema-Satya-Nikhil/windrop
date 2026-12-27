@@ -60,7 +60,7 @@ fn worker(protocol: &str) -> Test {
 }
 fn sandbox_check(root: &Path) -> Test {
     use Windrop_core::sandbox::{capabilities_for, derive_container_sid};
-    let id = format!("org.Windrop.sandbox-{}", uuid::Uuid::new_v4().simple());
+    let id = format!("org.windrop.sandbox-{}", uuid::Uuid::new_v4().simple());
     check!(derive_container_sid(&id)?.starts_with("S-1-15-2-"));
     check!(capabilities_for(|p| p == "lan", false) == ["S-1-15-3-3"]);
     check!(capabilities_for(|p| p == "notify", false).is_empty());

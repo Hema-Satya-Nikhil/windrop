@@ -377,9 +377,9 @@ mod tests {
     fn relay_bus_and_firewall_spec() {
         let bus = RelayBus::new();
         let mut rx = bus.subscribe();
-        bus.publish("org.Windrop.localsend", "peer", serde_json::json!({"id": "1"}));
+        bus.publish("org.windrop.localsend", "peer", serde_json::json!({"id": "1"}));
         let ev = rx.try_recv().unwrap();
-        assert_eq!(ev.source_module, "org.Windrop.localsend");
+        assert_eq!(ev.source_module, "org.windrop.localsend");
         let fw = lan_firewall_spec("org.example.demo");
         assert!(fw.rule_name.contains("org.example.demo"));
         assert!(fw.remote_subnets.contains(&"192.168.0.0/16".to_string()));

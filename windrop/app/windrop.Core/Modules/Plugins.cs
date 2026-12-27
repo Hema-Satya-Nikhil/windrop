@@ -268,8 +268,8 @@ public sealed record PluginManifest(
 
         var id = Str(o, "id");
         if (!IdPattern.IsMatch(id)) throw new FormatException($"plugin.json: id \"{id}\" must be 3-64 of a-z 0-9 . -");
-        if (!builtin && id.StartsWith("org.Windrop.", StringComparison.Ordinal) && !id.StartsWith("org.Windrop.sample.", StringComparison.Ordinal))
-            throw new FormatException("plugin.json: ids under org.Windrop. are Windrop's own");
+        if (!builtin && id.StartsWith("org.windrop.", StringComparison.Ordinal) && !id.StartsWith("org.windrop.sample.", StringComparison.Ordinal))
+            throw new FormatException("plugin.json: ids under org.windrop. are Windrop's own");
         var version = Str(o, "version");
         if (!VersionPattern.IsMatch(version)) throw new FormatException($"plugin.json: version \"{version}\" must look like 1.2.3");
         var kind = Str(o, "kind");

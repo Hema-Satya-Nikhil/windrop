@@ -732,10 +732,10 @@ impl PluginManifest {
             )));
         }
         if !is_builtin
-            && id.starts_with("org.Windrop.")
-            && !id.starts_with("org.Windrop.sample.")
+            && id.starts_with("org.windrop.")
+            && !id.starts_with("org.windrop.sample.")
         {
-            return Err(bad("ids under org.Windrop. are Windrop's own"));
+            return Err(bad("ids under org.windrop. are Windrop's own"));
         }
 
         let version = req_string(obj, "version")?;
@@ -998,7 +998,7 @@ mod tests {
             assert_eq!(manifest.api, PluginManifest::CURRENT_API);
             assert!(manifest.builtin);
             assert!(!manifest.id.is_empty());
-            assert!(manifest.id.starts_with("org.Windrop."));
+            assert!(manifest.id.starts_with("org.windrop."));
             assert!(!manifest.module.is_empty(), "{} has no module", path.display());
             assert!(
                 PluginManifest::pick_text(&manifest.name, "en").is_some(),
@@ -1230,9 +1230,9 @@ mod tests {
 
     #[test]
     fn rejects_reserved_third_party_ids() {
-        let json = V2.replace("com.example.v2", "org.Windrop.evil");
+        let json = V2.replace("com.example.v2", "org.windrop.evil");
         assert!(PluginManifest::parse(&json, false).is_err());
-        let json = V1.replace("com.example.v1", "org.Windrop.sample.test");
+        let json = V1.replace("com.example.v1", "org.windrop.sample.test");
         assert!(PluginManifest::parse(&json, false).is_ok());
     }
 

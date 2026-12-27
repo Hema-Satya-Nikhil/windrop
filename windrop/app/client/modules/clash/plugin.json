@@ -1,7 +1,7 @@
 {
   "api": 3,
   "builtin": true,
-  "id": "org.Windrop.clash",
+  "id": "org.windrop.clash",
   "module": "clash",
   "name": "@store.item.clash",
   "description": "@store.item.clash.hint",

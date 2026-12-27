@@ -1,7 +1,7 @@
 {
   "api": 3,
   "builtin": true,
-  "id": "org.Windrop.list",
+  "id": "org.windrop.list",
   "module": "list",
   "name": "@store.item.view.list",
   "description": "@store.item.view.list.hint",

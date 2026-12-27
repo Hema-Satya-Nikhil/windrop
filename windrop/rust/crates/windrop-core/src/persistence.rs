@@ -246,7 +246,7 @@ mod upgrade_parity {
         let data=temp.path().join("用户数据");
         let app=temp.path().join("Program Files/Windrop");
         let paths=AppPaths::new(&data,&app);
-        let id="org.Windrop.sample.folder-drop";
+        let id="org.windrop.sample.folder-drop";
         let plugin=paths.plugins.join(id);
         fs::create_dir_all(&plugin).unwrap();
         let identity=data.join("appleid/identity");

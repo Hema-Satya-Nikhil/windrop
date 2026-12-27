@@ -91,7 +91,7 @@ Decouples `WindropService` from specific chipset code so new PCIe or USB Wi-Fi a
 ```json
 {
   "api": 1,
-  "id": "org.Windrop.radio.rtw89",
+  "id": "org.windrop.radio.rtw89",
   "kind": "radio",
   "vendor": "Realtek",
   "name": { "en": "Realtek RTL8922AE Radio", "zh": "çžæ˜± RTL8922AE æ çº¿çµé©±åŠ¨" },

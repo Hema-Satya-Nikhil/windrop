@@ -1,7 +1,7 @@
 {
   "api": 3,
   "builtin": true,
-  "id": "org.Windrop.radar",
+  "id": "org.windrop.radar",
   "module": "radar",
   "name": "@store.item.view.radar",
   "description": "@store.item.view.radar.hint",

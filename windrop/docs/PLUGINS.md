@@ -58,7 +58,7 @@ complete module that needs no network: start from it.
 | Field | Rules |
 |---|---|
 | `api` | `2` or `3` for this format (`3` requires `"minWindrop": "3.0.0"` or later and adds `"kind": "integration"`, `capabilities`, and `service-state` / `send-urls` / `network-events`). Left out means `1`, the format of 2.7.5-beta-1: such a module may still send and receive files but has no calls and no permission checks beyond that. The store accepts only api 2 or 3. |
-| `id` | 3â€64 characters of `a-z 0-9 . -`, reverse-DNS style. The install folder is named after it. `org.Windrop.` is reserved for Windrop's own modules (`org.Windrop.sample.` excepted). |
+| `id` | 3â€64 characters of `a-z 0-9 . -`, reverse-DNS style. The install folder is named after it. `org.windrop.` is reserved for Windrop's own modules (`org.windrop.sample.` excepted). |
 | `name`, `description` | A string, or texts by language (`en`, `zh`, `zh-Hant`, `ja`, `ko`, `fr`, `es`). English is the fallback. |
 | `version`, `minWindrop` | `1.2` to `1.2.3.4`. A module is not loaded by an older Windrop. |
 | `kind` | `transport` (a share protocol), or `integration` on `api` 3+. Windrop's own modules may also be `ui` or `account`. |

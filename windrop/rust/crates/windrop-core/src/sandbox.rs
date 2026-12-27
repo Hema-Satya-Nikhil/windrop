@@ -176,7 +176,7 @@ mod tests {
     #[test]
     fn container_name_respects_64_char_limit() {
         assert_eq!(container_name("org.example.demo"), "Windrop.module.org.example.demo");
-        let long_id = "org.Windrop.very.long.module.identifier.that.exceeds.sixty.four.chars";
+        let long_id = "org.windrop.very.long.module.identifier.that.exceeds.sixty.four.chars";
         let cname = container_name(long_id);
         assert_eq!(cname.len(), 64);
         assert!(cname.starts_with("Windrop.module."));
@@ -211,8 +211,8 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn derives_deterministic_windows_appcontainer_sid() {
-        let sid1 = derive_container_sid("org.Windrop.sample.folder-drop").unwrap();
-        let sid2 = derive_container_sid("org.Windrop.sample.folder-drop").unwrap();
+        let sid1 = derive_container_sid("org.windrop.sample.folder-drop").unwrap();
+        let sid2 = derive_container_sid("org.windrop.sample.folder-drop").unwrap();
         assert_eq!(sid1, sid2);
         assert!(sid1.starts_with("S-1-15-2-"), "unexpected SID: {sid1}");
     }
