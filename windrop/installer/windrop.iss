@@ -24,7 +24,7 @@ OutputBaseFilename=Windrop-{#AppVersion}-setup
 OutputDir=..\build
 SolidCompression=yes
 WizardStyle=modern
-SetupIconFile=../app/assets/Windrop.ico
+SetupIconFile=../app/assets/windrop.ico
 UninstallDisplayIcon={app}\Windrop.exe
 CloseApplications=yes
 ; [Run] starts the new version in the chosen mode; do not let Setup restart

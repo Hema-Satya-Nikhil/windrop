@@ -1,5 +1,5 @@
 ﻿<p align="center">
-  <img src="app/assets/Windrop.png" width="128" alt="Windrop">
+  <img src="app/assets/windrop.png" width="128" alt="Windrop">
 </p>
 
 <h1 align="center">Windrop</h1>
@@ -449,7 +449,7 @@ Support depends on testing the target card on Windows. A different chip, bus or 
 
 1. Requirements: **Windows 10 2004+ / Windows 11 x64**, a supported Wi-Fi card, Bluetooth enabled.
 2. Download `Windrop-<version>-setup.exe` from **[Releases](../../releases/latest)** or the official website **[Windrop.windrop.dev](https://Windrop.windrop.dev/en/)** and run it. *(`v3.3+` installers are only ~**19 MB** and fetch only your card's Wi-Fi firmware with SHA-256 verification on first install. Installers are signed via SignPath â€ currently using a test certificate, see [Code signing policy](docs/CODE-SIGNING.md); if Windows SmartScreen prompts, click **More info â Run anyway**. See the [privacy notice](docs/PRIVACY.md) for full network transparency.)*
-3. Click the purple cat in the tray and turn on **Allow receiving**. On your iPhone, set AirDrop to **Everyone for 10 Minutes** (or sign in with Apple ID for **Contacts Only**).
+3. Click the Windrop icon in the tray and turn on **Allow receiving**. On your iPhone, set AirDrop to **Everyone for 10 Minutes** (or sign in with Apple ID for **Contacts Only**).
 4. To enable **OPPO Share**, **Xiaomi Share**, **Quick Share**, **Huawei Share**, **LocalSend**, or **Relay rules**, open **Settings â Sharing & relay**. (From preview 2.7.4 a new install has only AirDrop: turn the module on in **Settings â Plugins** first; updates keep everything you had.)
 
 **Something broke?** Start menu â **Windrop - restore Windows Wi-Fi** returns your Wi-Fi card to Windows immediately. More: [Troubleshooting](docs/SUPPORT.md).
