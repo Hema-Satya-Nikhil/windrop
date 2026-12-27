@@ -128,6 +128,25 @@ jobs:
           Get-Item $radio | Select-Object FullName, Length
           Get-FileHash $radio -Algorithm SHA256
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build and typecheck the embedded desktop UI
+        working-directory: windrop/ui
+        shell: pwsh
+        run: |
+          npm ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw "npm ci failed: $LASTEXITCODE" }
+          npm run typecheck
+          if ($LASTEXITCODE -ne 0) { throw "npm typecheck failed: $LASTEXITCODE" }
+          npm run build
+          if ($LASTEXITCODE -ne 0) { throw "npm build failed: $LASTEXITCODE" }
+          if (-not (Test-Path -LiteralPath ".\dist\index.html" -PathType Leaf)) {
+            throw "Embedded UI not built: windrop\ui\dist is missing — Tauri (Windrop-desktop) requires this"
+          }
+
       - name: Build Rust desktop and service binaries
         run: |
           .\scripts\build-rust-client.ps1

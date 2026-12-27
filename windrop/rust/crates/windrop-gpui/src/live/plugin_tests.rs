@@ -44,7 +44,7 @@ fn bar_menu_dialog_rpc() {
         let root = paths.plugins.join(id);
         std::fs::create_dir_all(&root).unwrap();
         let mut manifest: Value = serde_json::from_str(include_str!(
-            "../../../../../docs/plugins/folder-drop/plugin.json"
+            "fixtures/folder-drop/plugin.json"
         ))
         .unwrap();
         manifest["api"] = json!(3);
@@ -126,6 +126,29 @@ pub(super) async fn exercise(d: &Desktop, id: &str, probe: &Probe) {
     d.plugin_ui.lock().unwrap().retain_granted(&[]);
     assert!(d.plugin_action(&action("tray", "run")).is_err());
     assert!(d.plugin_ui.lock().unwrap().snapshot().0.is_empty());
+}
+
+#[test]
+fn fixture_manifest_validates() {
+    // Test the crate-owned fixture parses correctly both in legacy (api=2) and
+    // overridden (api=3) mode. The test exercises real PluginManifest validation.
+    const FIXTURE: &str = include_str!("fixtures/folder-drop/plugin.json");
+
+    // As-is: api=2, builtin=false (third-party), legacy kind, no v3 permissions
+    let parsed = Windrop_contracts::plugin_manifest::PluginManifest::parse(FIXTURE, false)
+        .expect("fixture should parse as a valid non-builtin manifest (api=2)");
+    assert_eq!(parsed.api, 2, "fixture api should be 2");
+    assert_eq!(parsed.Kind.as_str(), "transport", "fixture kind should be transport");
+
+    // Build the same JSON and override it for api=3 (as done in `bar_menu_dialog_rpc`)
+    let mut manifest: Value = serde_json::from_str(FIXTURE).unwrap();
+    manifest["api"] = json!(3);
+    manifest["id"] = json!("org.example.qa.ui");
+    manifest["permissions"] = json!(["send-files", "receive-files", "ui-bar", "ui-menu", "dialog"]);
+    let overridden_json = serde_json::to_string(&manifest).unwrap();
+    let parsed_override = Windrop_contracts::plugin_manifest::PluginManifest::parse(&overridden_json, false)
+        .expect("overridden fixture should parse with api=3 + v3 permissions");
+    assert_eq!(parsed_override.api, 3, "overridden manifest api should be 3");
 }
 
 

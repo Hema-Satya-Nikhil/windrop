@@ -15,6 +15,15 @@ if (-not (Test-Path -LiteralPath $lockFile -PathType Leaf)) {
   & $cargo generate-lockfile --manifest-path "$repo\rust\Cargo.toml"
   if ($LASTEXITCODE -ne 0) { throw "cargo generate-lockfile failed ($LASTEXITCODE)" }
 }
+
+# Tauri builds require the frontend. Ensure the embedded UI exists before Rust compiles.
+if (-not $Wpf) {
+  $uiDist = Join-Path $repo 'windrop\ui\dist\index.html'
+  if (-not (Test-Path -LiteralPath $uiDist -PathType Leaf)) {
+    throw "Embedded UI not built: $uiDist missing`n  Tauri (Windrop-desktop) requires this file as its frontendDist`n  Remediate: cd $repo\windrop\ui; npm ci --no-audit --no-fund; npm run build"
+  }
+}
+
 Push-Location "$repo\rust"
 try {
   $buildArgs = @('build','--release','--locked','--workspace')

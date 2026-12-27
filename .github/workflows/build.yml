@@ -383,6 +383,21 @@ jobs:
           workspaces: rust
           cache-bin: 'false'
           save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: windrop/ui/package-lock.json
+      - name: Build and typecheck the embedded desktop UI
+        working-directory: windrop/ui
+        shell: pwsh
+        run: |
+          npm ci --no-audit --no-fund && npm run typecheck && npm run build
+          if ($LASTEXITCODE -ne 0) { throw "UI build failed: $LASTEXITCODE" }
+          if (-not (Test-Path -LiteralPath ".\dist\index.html" -PathType Leaf)) {
+            throw "Embedded UI not built: windrop\ui\dist is missing"
+          }
       - name: Build native release binaries
         shell: pwsh
         run: ./scripts/build-rust-client.ps1
