@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+
+# Temp/scratch artifacts at repo root
+*.patch
+ps_*.log

@@ -1,4 +1,4 @@
-﻿{
+{
   "asOf": "2026-12-22",
   "cards": [
     {"vendor":"Intel","name":"AX201 · Qu/QuZ","ids":["8086:02F0","8086:06F0","8086:34F0","8086:3DF0","8086:4DF0","8086:43F0","8086:A0F0"],"tier":"diamond","mode":"both","zh":"常见 CNVi 版本，勿与 SoF/HR2 混用。","en":"Common CNVi, not SoF/HR2.","refs":[]},

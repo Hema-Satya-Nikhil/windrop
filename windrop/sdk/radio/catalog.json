@@ -1,4 +1,4 @@
-﻿{
+{
   "bindings": {
     "PCI:0B48:7922": {
       "backend": "mtkradio",

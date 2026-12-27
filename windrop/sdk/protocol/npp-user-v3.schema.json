@@ -1,4 +1,4 @@
-﻿{
+{
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://Windrop.org/schemas/npp-user-v3.schema.json",
   "title": "Windrop User Plugin Manifest (NPP-User v3)",
