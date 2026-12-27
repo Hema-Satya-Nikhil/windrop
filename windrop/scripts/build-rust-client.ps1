@@ -20,7 +20,7 @@ try {
   $buildArgs = @('build','--release','--locked','--workspace')
   if ($wpf) { $buildArgs += @('--exclude','Windrop-desktop','--exclude','Windrop-plugin-host') }
   else {
-    $buildArgs = @('build','--release','--locked','-p','Windrop-gpui','-p','Windrop-mcp','-p','Windrop-engine',
+    $buildArgs = @('build','--release','--locked','-p','Windrop-gpui','-p','Windrop-desktop','-p','Windrop-mcp','-p','Windrop-engine',
                    '-p','Windrop-plugin-host','-p','Windrop-huaweishare','-p','Windrop-flclash-shim')
   }
   & $cargo @buildArgs

@@ -391,6 +391,20 @@ pub(super) fn run(args: &[String]) -> Result<bool, Box<dyn std::error::Error>> {
         }
         "theme" => {
             check!(theme::builtins().len() == 9);
+            // v3.6.8 regression: the shipped .nekotheme files carry a UTF-8 BOM
+            // and the shared parser must strip it, or builtins() panics and the
+            // client crashes at startup. Pin the built-in id set and required
+            // fields so theme content cannot silently drift either.
+            let mut ids: Vec<&str> = theme::builtins()
+                .iter()
+                .map(|t| t["id"].as_str().unwrap_or_default())
+                .collect();
+            ids.sort_unstable();
+            check!(ids == ["", "blue", "colourful", "comic", "indigo", "ink", "macos", "rose", "teal"]);
+            for builtin in theme::builtins() {
+                check!(builtin["schemaVersion"].is_u64());
+                check!(builtin["name"].is_object());
+            }
             let path = root.join("test.nekotheme");
             fs::write(
                 &path,

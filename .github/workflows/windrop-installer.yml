@@ -147,6 +147,15 @@ jobs:
             Stop-Transcript | Out-Null
           }
 
+      - name: Run desktop backend tests (GPUI + Tauri)
+        shell: pwsh
+        run: |
+          # Unit tests for both desktop backends, including the v3.6.8 theme
+          # BOM regression tests in the shared parser (windrop-desktop's
+          # theme_shared.rs is compiled into both via include!).
+          cargo test --release --manifest-path .\rust\Cargo.toml -p Windrop-gpui -p Windrop-desktop
+          if ($LASTEXITCODE -ne 0) { throw "Desktop backend tests failed ($LASTEXITCODE)" }
+
       - name: Verify installer and write checksum
         run: |
           $files = @(
@@ -168,6 +177,37 @@ jobs:
           Write-Host "Installer: $($files[0].FullName)"
           Write-Host "Size: $($files[0].Length) bytes"
           Write-Host "SHA256: $($hash.Hash)"
+
+      - name: Smoke-test packaged client startup (Windrop.exe --demo)
+        shell: pwsh
+        run: |
+          $exe = ".\build\stage\Windrop.exe"
+          if (!(Test-Path -LiteralPath $exe)) { throw "Missing staged client: $exe" }
+          $out = ".\build\client-demo-stdout.log"
+          $err = ".\build\client-demo-stderr.log"
+          foreach ($f in @($out, $err)) { if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force -ErrorAction SilentlyContinue } }
+          # Launch the packaged client for real on this clean Windows runner.
+          # A startup crash (e.g. the v3.6.7 theme-BOM panic, exit 101) exits
+          # within seconds; surviving the grace window means the app came up.
+          $proc = Start-Process -FilePath $exe -ArgumentList '--demo' -WindowStyle Hidden -PassThru -RedirectStandardOutput $out -RedirectStandardError $err
+          $graceSeconds = 60
+          $exitedEarly = $false
+          for ($i = 0; $i -lt $graceSeconds; $i++) {
+            Start-Sleep -Seconds 1
+            $proc.Refresh()
+            if ($proc.HasExited) { $exitedEarly = $true; break }
+          }
+          if ($exitedEarly) {
+            $proc.Refresh()
+            $stdout = if (Test-Path -LiteralPath $out) { (Get-Content -LiteralPath $out -Raw) } else { '' }
+            $stderr = if (Test-Path -LiteralPath $err) { (Get-Content -LiteralPath $err -Raw) } else { '' }
+            throw "Windrop.exe --demo exited early with code $($proc.ExitCode). stdout: $stdout stderr: $stderr"
+          }
+          $proc.Refresh()
+          Write-Host "Windrop.exe --demo survived ${graceSeconds}s; MainWindowTitle='$($proc.MainWindowTitle)'"
+          try { $proc.CloseMainWindow() | Out-Null } catch { }
+          if (!$proc.WaitForExit(10000)) { $proc.Kill() }
+          Write-Host "Packaged client launch smoke test: PASS"
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4

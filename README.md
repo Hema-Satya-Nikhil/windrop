@@ -46,7 +46,7 @@ Windrop is not just a file-copy window. It combines:
 > **Hardware compatibility matters.** AirDrop support depends on the exact Wi-Fi adapter, chipset variant, firmware and operating mode. Not every Windows PC or Wi-Fi card supports every Windrop feature. Check the [supported-card and compatibility guide](windrop/docs/COMPATIBILITY.md) before installing or changing adapter settings.
 
 > [!NOTE]
-> The current public release is **v3.6.7 Preview**. Preview releases can include experimental hardware support. Read the release notes and compatibility status before using experimental adapters for important transfers.
+> The current public release is **v3.6.8 Preview**. Preview releases can include experimental hardware support. Read the release notes and compatibility status before using experimental adapters for important transfers.
 
 ## What you can do with Windrop
 
@@ -143,7 +143,7 @@ If your adapter is not supported for AirDrop, some LAN-sharing modules may still
 ### Download
 
 1. Open the [Windrop GitHub Releases page](https://github.com/Hema-Satya-Nikhil/windrop/releases).
-2. Select the release you want. The current v3.6.7 build is labelled **Preview / Pre-release**.
+2. Select the release you want. The current v3.6.8 build is labelled **Preview / Pre-release**.
 3. Download the Windows installer named <code>Windrop-&lt;version&gt;-setup.exe</code>.
 4. Download the accompanying SHA-256 checksum file and verify the installer before running it.
 5. Run the installer and approve the Windows administrator prompt.

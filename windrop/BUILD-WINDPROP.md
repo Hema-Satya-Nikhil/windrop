@@ -1,7 +1,7 @@
 ﻿# Windrop â€” Build & Run Instructions
 
 **Project:** Windrop  
-**Version:** 3.6.7  
+**Version:** 3.6.8  
 **Author:** HEMA SATYA NIKHIL  
 **License:** GPL-2.0-only  
 **Platform:** Windows 10 2004+ / Windows 11 x64  
@@ -87,7 +87,7 @@ This compiles all 28 Rust crates and produces `Windrop-engine.exe` plus protocol
 powershell -ExecutionPolicy Bypass -File "F:\windrop\windrop\scripts\build-installer.ps1"
 ```
 
-Output: `installer\Windrop-3.6.7-setup.exe` (~19 MB)
+Output: `installer\Windrop-3.6.8-setup.exe` (~19 MB)
 
 ---
 
@@ -110,7 +110,7 @@ Or run the built executable directly:
 
 1. Build the C# client in Visual Studio (Release)
 2. Build the Rust engine via GitHub Actions
-3. Run the installer: `installer\Windrop-3.6.7-setup.exe`
+3. Run the installer: `installer\Windrop-3.6.8-setup.exe`
 4. Launch Windrop from the Start menu or system tray
 5. Click the purple cat icon in the tray â†’ **Allow Receiving**
 6. On your iPhone, set AirDrop to **Everyone for 10 Minutes**

@@ -6,6 +6,17 @@
 
 ---
 
+## v3.6.8 (Preview / 预览版)
+
+### English
+
+- **Startup crash fix**: the nine built-in `.nekotheme` themes ship with a UTF-8 BOM, which `serde_json` rejects — the shared theme parser panicked at launch and `Windrop.exe` exited with code 101 (reproduced with `--demo`). The parser now strips an optional leading BOM before parsing, and both desktop backends (GPUI and Tauri) share this one fixed code path. Theme content, ordering, IDs, styling and localization are unchanged.
+- **Startup regression gates**: every installer build now runs the packaged client's `--theme-selftest` (all nine built-in themes must parse), and a CI smoke step launches `Windrop.exe --demo` on a clean Windows runner and fails the build if the process exits early.
+- **Clearer diagnostics**: a corrupt built-in theme now reports the theme name and the parse error instead of a bare `.expect()` panic.
+- **CI coverage**: the installer build now release-builds both desktop backends (GPUI and Tauri), runs their unit test suites, and smoke-tests the packaged client's startup on a clean Windows runner.
+
+---
+
 ## v3.6.7 (Preview / 预览版)
 
 ### English

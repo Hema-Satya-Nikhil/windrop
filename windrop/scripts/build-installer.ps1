@@ -259,6 +259,16 @@ if ($LASTEXITCODE -ne 0) { throw 'Rust Windrop-cli manifest verification failed'
   foreach ($managed in 'coreclr.dll','hostfxr.dll','PresentationFramework.dll','Windrop.dll','Windrop-plugin-host.dll') {
     if (Test-Path -LiteralPath "$stage\$managed") { throw "Managed desktop artifact in staging: $managed" }
   }
+  # Packaged-client startup regression (v3.6.8): the GPUI client parses every
+  # built-in .nekotheme at launch; a UTF-8 BOM used to panic it with exit 101.
+  # Windrop.exe is a windows-subsystem binary, so wait via Start-Process.
+  $themeLog = Join-Path "$repo\build" 'theme-selftest.log'
+  if (Test-Path -LiteralPath $themeLog) { Remove-Item -LiteralPath $themeLog -Force -ErrorAction SilentlyContinue }
+  $themeProc = Start-Process -FilePath "$stage\Windrop.exe" -ArgumentList '--theme-selftest' -WindowStyle Hidden -PassThru -Wait -RedirectStandardError $themeLog
+  if ($themeProc.ExitCode -ne 0) {
+    $detail = if (Test-Path -LiteralPath $themeLog) { (Get-Content -LiteralPath $themeLog -Raw).Trim() } else { '' }
+    throw "Windrop theme self-test failed (exit $($themeProc.ExitCode)) $detail"
+  }
 }
 Copy-Item "$repo\installer\install.ps1", "$repo\installer\uninstall.ps1", "$repo\installer\setup-tap.ps1",
           "$repo\installer\appleid-plus-trust.ps1",

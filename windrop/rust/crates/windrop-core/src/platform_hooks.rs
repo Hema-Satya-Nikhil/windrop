@@ -11,7 +11,7 @@ use std::path::Path;
 
 /// Canonical product version matching `installer/Windrop.iss` `#define AppVersion`.
 /// Never use crate Cargo `0.1.0` for `minWindrop` or `Updater` comparisons.
-pub const APP_VERSION: &str = "3.6.7";
+pub const APP_VERSION: &str = "3.6.8";
 
 /// Windows DPAPI encryption seam for `ModuleSettings` (`secret` fields).
 pub trait DpapiCipher: Send + Sync {
